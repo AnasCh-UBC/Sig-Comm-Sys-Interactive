@@ -2424,7 +2424,6 @@ window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]
       <div class="env-play-readout" id="envPlayReadout">
         The circuit is ready.
       </div>
-    
     </div>
 
 
@@ -2433,7 +2432,7 @@ window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]
       <div class="grid">
         <div class="tile">
           <p>A coherent AM demodulator multiplies \(x(t)\) by a LO using a balanced modulator, then applies a LPF.</p> 
-          <p>Carrier recovery is essential for this process:</p>
+          <p class="sub">Carrier recovery is essential for this process.</p>
         </div>
         <div class="tile">
           <!-- Coherent Demodulator Block Diagram -->
@@ -2509,12 +2508,6 @@ window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]
                     <!-- Orthogonal path from right of carrier recovery (x = 224, y = 166) -> right to x = 276 -> straight up into bottom of balanced mod. -->
                     <polyline points="224,166 276,166 276,89.5" fill="none" stroke="#1e293b" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow-default)" class="sig-path path-carrier"></polyline>
                   </svg>
-            <figcaption style="margin-top:0.75rem;font-size:0.95rem;color:#334155;">
-              <strong style="color:#0f172a;">Figure 1.</strong> Coherent Demodulator: incoming signal
-              <span style="font-family:'STIX Two Text','Times New Roman',serif;color:#0f172a;"><i>r</i>(<i>t</i>)</span>
-              feeds both the <strong>balanced mod.</strong> and the <strong>carrier recovery</strong> branch, followed by an
-              <strong>LPF</strong> to recover <span style="font-family:'STIX Two Text','Times New Roman',serif;color:#0f172a;"><i>m</i>(<i>t</i>)</span>.
-            </figcaption>
           </figure>
         </div>
       </div>
