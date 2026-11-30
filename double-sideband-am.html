@@ -3111,6 +3111,7 @@ window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]
 
     // Highlight the positive half-cycle of the AM waveform.
     ctx.strokeStyle = '#fffc3d';
+    ctx.save();
     ctx.setLineDash([8, 6]); // 8px dash, 6px gap
     ctx.lineWidth = 2.8;
     ctx.beginPath();
@@ -3132,6 +3133,7 @@ window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]
       }
     }
     ctx.stroke();
+    ctx.restore();
 
     // Capacitor voltage trace.
     ctx.strokeStyle = '#ff0000';
