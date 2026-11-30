@@ -2172,21 +2172,9 @@ window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]
       </div>
     </div>
 
-
-    <style>
-      .env-static-circuit .env-svg-label {
-        font-size: 12px;
-      }
-    
-      .env-static-circuit .env-svg-small {
-        font-size: 10px;
-      }
-    </style>
-    
     <div class="card">
       <h3>A simple envelope detector circuit</h3>
       <p>A simple envelope detector uses a diode (rectifier) followed by a parallel RC as a LPF.</p>
-    
       <div class="grid" style="align-items: center;">
         <div class="tile" style="min-width: 0;">
           <ul>
@@ -2194,88 +2182,91 @@ window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]
             <li>When the input falls below the capacitor voltage, the diode becomes reverse-biased and the capacitor discharges through R.</li>
           </ul>
         </div>
-    
         <div class="diagram">
-          <svg class="env-static-circuit"
-               viewBox="0 0 520 265"
-               role="img"
-               aria-label="Diode RC envelope detector circuit">
-    
-            <!-- Input voltage source, centered in the left vertical branch -->
-            <path d="M55 115V142M55 192V220" class="env-wire"/>
-            <circle cx="55" cy="167" r="25" class="env-wire"/>
-            <path d="M39 167 Q47 151 55 167 T71 167"
-                  class="env-source-wave"/>
-    
-            <text x="5" y="171" text-anchor="start"
-                  class="env-svg-label">AM input</text>
-    
-            <foreignObject x="25" y="194" width="60" height="24">
-              <div xmlns="http://www.w3.org/1999/xhtml"
-                   class="env-svg-small"
-                   style="width:100%; height:100%; display:flex;
-                          align-items:center; justify-content:center;">
+          <svg class="mod" viewBox="0 0 520 285"
+                role="img" aria-label="Diode RC envelope detector circuit">
+        
+            <!-- Input source -->
+            <circle cx="55" cy="115" r="25" class="ln"/>
+            <path d="M39 115 Q47 99 55 115 T71 115"
+                  class="ln"/>
+        
+            <foreignObject x="15" y="58" width="80" height="28">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+                AM input
+              </div>
+            </foreignObject>
+        
+            <foreignObject x="25" y="143" width="60" height="28">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
                 \(r(t)\)
               </div>
             </foreignObject>
-    
+        
             <!-- Input wire -->
-            <path d="M55 115H180" class="env-wire"/>
-    
+            <path d="M80 115H180" class="ln"/>
+        
             <!-- Diode -->
-            <path d="M180 97L180 133L211 115Z" class="env-diode"/>
-            <path d="M215 96V134" class="env-wire"/>
-            <path d="M215 115H310" class="env-wire"/>
-    
-            <text x="195" y="77" text-anchor="middle"
-                  class="env-svg-label">Diode</text>
-    
-            <!-- Output node and horizontal wire -->
-            <circle cx="310" cy="115" r="4" class="env-node"/>
-            <path d="M310 115H455" class="env-wire"/>
-    
-            <!-- Output voltage label -->
-            <foreignObject x="265" y="75" width="90" height="32">
-              <div xmlns="http://www.w3.org/1999/xhtml"
-                   class="env-svg-label"
-                   style="width:100%; height:100%; display:flex;
-                          align-items:center; justify-content:center;">
+            <path d="M180 97L180 133L211 115Z"
+                  fill="none" stroke="var(--dAcc)" stroke-width="2"/>
+            <path d="M215 96V134" class="ln"/>
+            <path d="M215 115H310" class="ln"/>
+        
+            <foreignObject x="165" y="62" width="60" height="28">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+                Diode
+              </div>
+            </foreignObject>
+        
+            <!-- Output node and wire -->
+            <circle cx="310" cy="115" r="4" class="node"/>
+            <path d="M310 115H455" class="ln"/>
+        
+            <!-- Output voltage -->
+            <foreignObject x="270" y="75" width="90" height="32">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
                 \(v_{\mathrm{out}}(t)\)
               </div>
             </foreignObject>
-    
-            <!-- Capacitor branch -->
-            <path d="M350 115V158" class="env-wire"/>
-            <path d="M330 158H370M330 170H370" class="env-wire"/>
-            <path d="M350 170V220" class="env-wire"/>
-            <text x="382" y="168" class="env-svg-label">C</text>
-    
-            <!-- Resistor branch -->
-            <path d="M455 115V137" class="env-wire"/>
+        
+            <!-- Capacitor -->
+            <path d="M350 115V158" class="ln"/>
+            <path d="M330 158H370M330 170H370" class="ln"/>
+            <path d="M350 170V220" class="ln"/>
+        
+            <foreignObject x="372" y="150" width="30" height="32">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+                \(C\)
+              </div>
+            </foreignObject>
+        
+            <!-- Resistor -->
+            <path d="M455 115V137" class="ln"/>
             <path d="M455 137L445 145L465 153L445 161L465 169L445 177L465 185L455 193"
-                  class="env-wire"/>
-            <path d="M455 193V220" class="env-wire"/>
-            <text x="480" y="168" class="env-svg-label">R</text>
-    
-            <!-- Ground connections -->
-            <path d="M55 220H455" class="env-wire"/>
+                  class="ln"/>
+            <path d="M455 193V220" class="ln"/>
+        
+            <foreignObject x="468" y="150" width="30" height="32">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+                \(R\)
+              </div>
+            </foreignObject>
+        
+            <!-- Ground and return wire -->
+            <path d="M55 140V220H455" class="ln"/>
             <path d="M382 220V232M365 232H399M371 238H393M377 244H387"
-                  class="env-wire"/>
-    
+                  class="ln"/>
+        
           </svg>
         </div>
       </div>
-    
-      <b>Choosing the detector time constant:</b>
-      The discharge time must be long compared with a carrier period but short compared
-      with the message variation:
-      \(\frac{1}{f_c}\ll RC\ll\frac{1}{W}\).
-    
-      <p class="sub">
-        Too small an \(RC\) causes fast discharge and ripple.
-        Too large an \(RC\) causes the output to change too slowly and can make it nearly constant.
-      </p>
+      <b>Choosing the detector time constant:</b> The discharge time must be long compared with a carrier period but short compared 
+      with the message variation: \(\frac{1}{f_c}\ll RC\ll\frac{1}{W}\).
+      <p class="sub">Too small an \(RC\) causes fast discharge and ripple. Too large an \(RC\) causes the output to change 
+        too slowly and can make it nearly constant.</p>
     </div>
+
+
 
     <div class="wd env-play-demo" id="envPlayDemo">
       <div class="cap">Interactive 5.1</div>
