@@ -2054,8 +2054,8 @@ window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]
         <div class="tile">
           <p>A balanced modulator consists of:</p>
             <ul>
-              <li>a conventional AM modulator driven by \(m(t)\)</li>
-              <li>a conventional AM modulator driven by \(-m(t)\)</li>
+              <li>Two conventional AM modulators, one driven by \(m(t)\)
+                and one by \(-m(t)\)</li>
               <li>a subtractor circuit to subtract their outputs, which cancels the carrier and produces a DSB-SC signal.</li>
             </ul> 
         </div>
@@ -2197,15 +2197,15 @@ window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]
                 AM input
               </div>
             </foreignObject>
-        
+
             <foreignObject x="25" y="195" width="60" height="28">
               <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
                 \(r(t)\)
               </div>
             </foreignObject>
         
-            <!-- Input wire -->
-            <path d="M80 167.5H180" class="ln"/>
+            <!-- Input wire: connects source directly to diode -->
+            <path d="M80 115H180" class="ln"/>
         
             <!-- Diode -->
             <path d="M180 97L180 133L211 115Z"
@@ -2254,8 +2254,7 @@ window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]
             </foreignObject>
         
             <!-- Ground and return wire -->
-            <path d="M55 192.5V220H455" class="ln"/>
-        
+            <path d="M55 115V142M55 192.5V220H455" class="ln"/>
           </svg>
         </div>
       </div>
