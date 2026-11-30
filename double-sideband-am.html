@@ -2216,9 +2216,8 @@ window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]
               </div>
             </foreignObject>
         
-            <!-- Input wire: source to diode, connected at y=115 -->
-            <path d="M55 115V142.5M80 167.5V220" class="ln"/>
-            <path d="M80 115H180" class="ln"/>
+            <!-- Input wire: source top (55, 142.5) -> up to (55, 115) -> across to diode (180, 115) -->
+            <path d="M55 142.5V115H180" class="ln"/>
         
             <!-- Diode -->
             <path d="M180 97L180 133L211 115Z"
@@ -2441,77 +2440,82 @@ window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]
           <p class="sub">Carrier recovery is essential for this process.</p>
         </div>
         <div class="tile">
-          <!-- Coherent Demodulator Block Diagram -->
-          <style>
-            .math-text { font-family: "STIX Two Text", "Times New Roman", Georgia, serif; font-size: 21px; fill: #0f172a; }
-            .math-italic { font-style: italic; }
-            .block-label { font-family: system-ui, -apple-system, sans-serif; font-size: 15px; font-weight: 500; fill: #0f172a; }
-          </style>
-          <svg id="coherent-demodulator-svg" viewBox="0 0 490 198" class="w-full h-auto max-w-[490px]" role="img" aria-label="Coherent Demodulator block diagram with balanced modulator and carrier recovery">
+          <svg class="mod" viewBox="0 0 540 210"
+               xmlns="http://www.w3.org/2000/svg"
+               role="img"
+               aria-label="Coherent demodulator block diagram with balanced modulator and carrier recovery"
+               style="display:block;width:100%;max-width:540px;height:auto;margin:0 auto;">
+        
             <defs>
-              <!-- Crisp textbook stealth arrowheads -->
-              <marker id="arrow-default" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7.5" markerHeight="6" orient="auto">
-                <path d="M 0 0.8 L 9 4 L 0 7.2 L 2.2 4 Z" fill="#1e293b"></path>
-              </marker>
-              <marker id="arrow-main" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7.5" markerHeight="6" orient="auto">
-                <path d="M 0 0.8 L 9 4 L 0 7.2 L 2.2 4 Z" fill="#0284c7"></path>
-              </marker>
-              <marker id="arrow-carrier" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7.5" markerHeight="6" orient="auto">
-                <path d="M 0 0.8 L 9 4 L 0 7.2 L 2.2 4 Z" fill="#d97706"></path>
+              <marker id="coherentArrow" viewBox="0 0 10 8"
+                      refX="8.5" refY="4" markerWidth="7" markerHeight="6"
+                      orient="auto">
+                <path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/>
               </marker>
             </defs>
         
-            <!-- =====================================================================
-                 MAIN HORIZONTAL SIGNAL PATH (y = 54)
-                 ===================================================================== -->
-            <!-- Input Node: r(t) at x = 34 -->
-            <text x="34" y="61" text-anchor="middle" class="math-text sig-label path-main path-carrier">
-              <tspan class="math-italic">r</tspan>(<tspan class="math-italic">t</tspan>)
-            </text>
+            <!-- Received signal input -->
+            <foreignObject x="0" y="39" width="65" height="38">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+                \(r(t)\)
+              </div>
+            </foreignObject>
         
-            <!-- Branch junction dot on r(t) line at x = 70, y = 54 -->
-            <circle cx="70" cy="54" r="3.2" fill="#1e293b" class="sig-path sig-path-dot path-carrier"></circle>
+            <!-- Branch junction -->
+            <circle class="node" cx="70" cy="58" r="3.2"/>
         
-            <!-- Horizontal arrow: r(t) -> balanced mod. (x = 176..312) -->
-            <line x1="60" y1="54" x2="172.5" y2="54" stroke="#1e293b" stroke-width="1.75" marker-end="url(#arrow-default)" class="sig-path path-main"></line>
+            <!-- Input to balanced modulator -->
+            <path class="ln" d="M70 58H176"
+                  marker-end="url(#coherentArrow)"/>
         
-            <!-- Rectangular Block: balanced mod. centered at (244, 54) -->
-            <g class="sig-node path-main path-carrier">
-              <rect x="176" y="30" width="136" height="48" rx="4.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.75"></rect>
-              <text x="244" y="59" text-anchor="middle" class="block-label">balanced mod.</text>
-            </g>
+            <!-- Balanced modulator -->
+            <rect class="node" x="180" y="32" width="136" height="52" rx="5"/>
+            <foreignObject x="180" y="32" width="136" height="52">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                   style="font-size:16px;">
+                Balanced modulator
+              </div>
+            </foreignObject>
         
-            <!-- Horizontal arrow: balanced mod. -> LPF (x = 348..424) -->
-            <line x1="312" y1="54" x2="344.5" y2="54" stroke="#1e293b" stroke-width="1.75" marker-end="url(#arrow-default)" class="sig-path path-main"></line>
+            <!-- Balanced modulator to LPF -->
+            <path class="ln" d="M316 58H350"
+                  marker-end="url(#coherentArrow)"/>
         
-            <!-- Rectangular Block: LPF centered at (386, 54) -->
-            <g class="sig-node path-main">
-              <rect x="348" y="30" width="76" height="48" rx="4.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.75"></rect>
-              <text x="386" y="59" text-anchor="middle" class="block-label">LPF</text>
-            </g>
+            <!-- Low-pass filter -->
+            <rect class="node" x="350" y="32" width="76" height="52" rx="5"/>
+            <foreignObject x="350" y="32" width="76" height="52">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                   style="font-size:16px;">
+                LPF
+              </div>
+            </foreignObject>
         
-            <!-- Horizontal arrow: LPF -> m(t) -->
-            <line x1="424" y1="54" x2="452.5" y2="54" stroke="#1e293b" stroke-width="1.75" marker-end="url(#arrow-default)" class="sig-path path-main"></line>
+            <!-- Output -->
+            <path class="ln" d="M426 58H470"
+                  marker-end="url(#coherentArrow)"/>
+            <foreignObject x="470" y="39" width="65" height="38">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+                \(m(t)\)
+              </div>
+            </foreignObject>
         
-            <!-- Output Node: m(t) at x = 474 -->
-            <text x="474" y="61" text-anchor="middle" class="math-text sig-label path-main">
-              <tspan class="math-italic">m</tspan>(<tspan class="math-italic">t</tspan>)
-            </text>
+            <!-- Carrier recovery branch -->
+            <path class="ln" d="M70 58V150H92"
+                  marker-end="url(#coherentArrow)"/>
         
-            <!-- =====================================================================
-                 CARRIER RECOVERY BRANCH (below main path, y = 148)
-                 ===================================================================== -->
-            <!-- Orthogonal branch down from r(t) line (x = 70, y = 54) into left side of carrier recovery (x = 92, y = 148) -->
-            <polyline points="70,54 70,148 88.5,148" fill="none" stroke="#1e293b" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#arrow-default)" class="sig-path path-carrier"></polyline>
+            <!-- Carrier recovery block -->
+            <rect class="node" x="92" y="124" width="128" height="52" rx="5"/>
+            <foreignObject x="92" y="124" width="128" height="52">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                   style="font-size:16px;">
+                Carrier recovery
+              </div>
+            </foreignObject>
         
-            <!-- Rectangular Block: carrier recovery centered at (156, 148) -->
-            <g class="sig-node path-carrier">
-              <rect x="92" y="124" width="128" height="48" rx="4.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.75"></rect>
-              <text x="156" y="153" text-anchor="middle" class="block-label">carrier recovery</text>
-            </g>
+            <!-- Recovered carrier to balanced modulator -->
+            <path class="ln" d="M220 150H248V84"
+                  marker-end="url(#coherentArrow)"/>
         
-            <!-- Orthogonal path from right of carrier recovery (x = 220, y = 148) -> right to x = 244 -> straight up into bottom of balanced mod. -->
-            <polyline points="220,148 244,148 244,81.5" fill="none" stroke="#1e293b" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#arrow-default)" class="sig-path path-carrier"></polyline>
           </svg>
         </div>
       </div>
@@ -2524,7 +2528,7 @@ window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]
 
   <section id="self-check">
     <h2><small>05</small> Self-assessment</h2>
-    <p class="quiz-intro">Check your understanding of modulation, DSB-SC, conventional AM, and practical demodulation.</p>
+    <p class="quiz-intro">Check your understanding of modulation, DSB-SC AM, conventional AM, and practical demodulation.</p>
     <div class="quiz-grid" id="quiz">
       <div class="quiz-card" data-answer="b" data-explain="Modulation shifts a lowpass message to a band around the carrier frequency so it can use a designated communication band.">
         <h3>1. Why is modulation used?</h3>
