@@ -412,8 +412,8 @@ function axes(ctx,w,h,p,x0,x1,y0,y1,xticks,yticks,xlabel,ylabel,showX=true,showX
 function trace(ctx,fn,a,b,n,X,Y,color,width=2.3,clipTop=0,clipBottom=10000){ctx.save();ctx.beginPath();ctx.rect(X(a),clipTop,X(b)-X(a),clipBottom-clipTop);ctx.clip();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();for(let i=0;i<=n;i++){const x=a+(b-a)*i/n,y=fn(x);if(!Number.isFinite(y))continue;if(i===0)ctx.moveTo(X(x),Y(y));else ctx.lineTo(X(x),Y(y));}ctx.stroke();ctx.restore();}
 function drawStacked(canvas, rows) {
   const {c, w, h} = setup(canvas);
-  const gap = 16, top = 20, bottom = 43;
-  const labelSpace = 24;
+  const gap = 6, top = 20, bottom = 43;
+  const labelSpace = 20;
   const axisSpace = 22;
   const rh = (h - top - bottom - gap * (rows.length - 1)) / rows.length;
 
@@ -421,7 +421,7 @@ function drawStacked(canvas, rows) {
     const y = top + i * (rh + gap);
     const p = panel(c, w, h, y, rh ? h - (y + rh) : bottom);
 
-    // Reserve a separate area for the label above the plot.
+    // Plot area starts below the label.
     p.t = y + labelSpace;
     p.b = y + rh - axisSpace;
     p.ph = p.b - p.t;
@@ -435,8 +435,9 @@ function drawStacked(canvas, rows) {
       i === rows.length - 1
     );
 
-    trace(c, r.fn, r.x0, r.x1, 1200, g.X, g.Y,
-      r.color, 2.3, p.t, p.b
+    trace(
+      c, r.fn, r.x0, r.x1, 1200,
+      g.X, g.Y, r.color, 2.3, p.t, p.b
     );
 
     if (r.label) {
