@@ -171,42 +171,29 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 </div>
 
 <div class="card"><h3>Instantaneous phase and frequency</h3>
-    <div class="grid">
-        <div class="eq">
-            The <b>instantaneous phase</b> of \(x(t)\) is \(2\pi f_ct+\phi(t)\).
-            <p class="sub">It is the angle of the cosine at a given time instance \(t\).</p>    
-        </div>
-        <div class="eq">
-            The <b>instantaneous frequency</b> of \(x(t)\) is 
-            \[\frac{1}{2\pi}\frac{d}{dt}(2\pi f_c t+\phi(t))=f_c+\frac{1}{2\pi}\frac{d}{dt}\phi(t).\]
-            <p class="sub">The instanteous frequency of a sinusoidal signal is the variation of its phase with respect to time.</p>
-        </div>
+    <div class="eq">
+        The <b>instantaneous phase</b> of \(x(t)\) is \[2\pi f_ct+\phi(t).\]
+        <p class="sub">It is the angle of the cosine signal at a given time instance \(t\).</p> 
+        <p>We call the term \(\phi(t)\) the phase deviation, since it is the deviation from the nominal phase \(2\pi f_c t\).</p>   
     </div>
-</div>
-
-<div class="card"><h3>Phase and frequency deviation</h3>
-    <div class="grid">
-        <div class="tile">
-            We call \(\phi(t)\) the phase deviation.
-            <p class="sub">It is the deviation from the nominal phase \(2\pi f_c t\).</p>
-        </div>
-        <div class="tile">
-            We call the term \(\frac{1}{2\pi}\frac{d}{dt}\phi(t)\) the frequency deviation, denoted \(\Delta_f(t)\).</p>
-            <p class="sub">It is the deviation from the nominal frequency \(f_c\).</p>
-        </div>
+    <div class="eq">
+        The <b>instantaneous frequency</b> of \(x(t)\) is 
+        \[\frac{1}{2\pi}\frac{d}{dt}(2\pi f_c t+\phi(t))=f_c+\frac{1}{2\pi}\frac{d}{dt}\phi(t).\]
+        <p class="sub">It is the variation of the instantaneous phase with respect to time.</p>
+        <p>We call the term \(\Delta_f(t)=\frac{1}{2\pi}\frac{d}{dt}\phi(t)\) the frequency deviation, since it 
+            is the deviation from the nominal frequency \(f_c\).</p>
     </div>
 </div>
 
 <div clas="card"><h3>Relation to PM and FM</h3>
     <div class="grid">
-        <div class="tile"> In <b>phase modulation (PM),</b> the instantaneous phase is 
+        <div class="tile"> In <b>phase modulation (PM),</b> the phase deviation is 
             proportional to the message: \(\phi(t)=k_pm(t)\), where \(k_p\) is the <b>phase deviation constant.</b>
         </div>
         <div class="tile"> In <b>frequency modulation (FM),</b> the frequency deviation is
             proportional to the message: \(\Delta_f(t)=k_fm(t)\), wher \(k_f\) is the <b>frequency deviation constant.</b>
         </div>
-        <p class="sub">Note that this means that while \(\phi(t)=k_p m(t)\) under PM, 
-            \(\phi(t)=2\pi k_f\int_{-\infty}^t m(\tau)d\tau\) under FM.</p>
+        <p class="sub">Note that this means that \(\phi(t)=2\pi k_f\int_{-\infty}^t m(\tau)d\tau\) under FM.</p>
     </div>
 </div>
 
