@@ -413,7 +413,7 @@ function trace(ctx,fn,a,b,n,X,Y,color,width=2.3,clipTop=0,clipBottom=10000){ctx.
 function drawStacked(canvas, rows) {
   const {c, w, h} = setup(canvas);
   const gap = 6, top = 20, bottom = 43;
-  const labelSpace = 20;
+  const labelSpace = 10;
   const axisSpace = 22;
   const rh = (h - top - bottom - gap * (rows.length - 1)) / rows.length;
 
