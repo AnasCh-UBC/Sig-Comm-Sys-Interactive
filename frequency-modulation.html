@@ -33,24 +33,24 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 }
 
 #fmDemo .ctl label {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  grid-template-rows: auto auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  column-gap: 5px;
+  gap: 5px;
   white-space: nowrap;
+  min-width: 0;
 }
 
 #fmDemo .ctl label output {
-  grid-column: 2;
-  grid-row: 1;
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 #fmDemo .ctl label input[type="range"] {
-  grid-column: 1 / -1;
-  grid-row: 2;
+  flex: 0 0 100%;
   width: 100%;
   min-width: 0;
+  margin: 5px 0 0;
 }
 
 @media (max-width: 650px) {
