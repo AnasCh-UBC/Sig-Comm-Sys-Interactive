@@ -17,6 +17,10 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 .wd{border:1px solid var(--ln);background:var(--card);border-radius:12px;padding:14px 16px;margin:16px 0;box-shadow:0 8px 22px rgba(0,0,0,.12)}.wd h3{margin:.2em 0 .5em;font-size:1.02rem}.cap{color:var(--acc);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}.wd canvas{display:block;width:100%;height:auto;border:1px solid rgba(85,200,242,.38);border-radius:8px;background:#05090f}.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 18px;margin-top:8px}.ctl label{display:block;margin:8px 0 2px;font-size:.88rem;color:var(--mut)}.ctl input[type=range]{width:100%;accent-color:var(--blue)}.ctl select,.ctl input[type=number]{width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--fg);font:inherit}.note{font-size:.9rem;color:var(--mut);margin:9px 0 0;line-height:1.55}.readout{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.readout span{border:1px solid var(--ln);background:var(--card);border-radius:7px;padding:6px 10px;font-size:.86rem}.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btn-row button{background:var(--acc);color:white;border:1px solid var(--acc);border-radius:7px;padding:7px 12px;cursor:pointer;font:inherit;font-size:.85rem}.btn-row button.secondary{background:transparent;color:var(--acc)}.diagram{overflow-x:auto;padding:10px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);margin:12px 0}.mod{--dFg:var(--fg);--dAcc:var(--acc)}.mod .ln{stroke:var(--dAcc);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.mod .hd{fill:var(--dAcc)}.mod .node{fill:color-mix(in srgb,var(--dAcc) 14%,var(--card));stroke:var(--dAcc);stroke-width:2}.mod .lbl{color:var(--dFg);height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;white-space:nowrap}.quiz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.quiz-card{border:1px solid var(--ln);border-radius:12px;padding:15px;background:var(--card)}.quiz-card h3{margin-top:0;color:var(--acc)}.quiz-question{border:0;border-top:1px solid var(--ln);padding:12px 0;margin:0;min-width:0}.quiz-question legend{font-weight:650;padding:0 0 8px}.quiz-option{display:block;padding:5px 8px;border-radius:6px;font-size:.9rem;cursor:pointer}.quiz-option:hover{background:color-mix(in srgb,var(--blue) 8%,var(--card))}.quiz-option input{accent-color:var(--blue);margin-right:7px}.quiz-feedback{font-size:.84rem;margin:7px 0 0;color:var(--mut);min-height:1.2em}.quiz-feedback.correct{color:#62d6a3}.quiz-feedback.incorrect{color:#ff9c9c}.quiz-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.quiz-actions button{background:var(--acc);color:white;border:1px solid var(--acc);border-radius:7px;padding:7px 12px;cursor:pointer;font:inherit;font-size:.85rem}.quiz-actions button.secondary{background:transparent;color:var(--acc)}.quiz-score{font-size:.88rem;color:var(--acc);font-weight:650}.section-kicker{color:var(--acc);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:5px}details summary{cursor:pointer;color:var(--acc);font-weight:650;margin-top:8px}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}footer{border-top:1px solid var(--ln);padding:20px;text-align:center;color:var(--mut);font-size:.85rem;margin-top:35px}
 @media(max-width:700px){header{align-items:flex-start;flex-wrap:wrap}.site-title{flex-basis:100%}.header-right{width:100%;justify-content:flex-start;flex-wrap:wrap}.ctl{grid-template-columns:1fr}.quiz-grid{grid-template-columns:1fr}.wd{padding:12px}.toc{columns:1}}
 
+#fmDemo {
+  width: 100%;
+}
+
 #fmDemo .ctl {
   display: grid;
   grid-template-columns: repeat(4, minmax(130px, 1fr));
@@ -24,6 +28,8 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
   width: 100%;
   min-width: 560px;
   align-items: end;
+  padding-left: 8px;
+  padding-right: 8px;
 }
 
 #fmDemo .ctl label {
@@ -285,7 +291,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 </div>
 
 <div class="card"><h3>Modulation index</h3>
-    The modulation index of FM is defined as \(\beta=\frac{\Delta_{f,max}}{W}=\frac{k_f\max|m(t)|}{W}\), 
+    The modulation index of FM is defined as \(\beta=\frac{\Delta_{f,max}}{W}=\frac{k_f\max_t|m(t)|}{W}\), 
     where \(W\) is the bandwidth of \(m(t)\).
     <p class="sub">This can be interpreted as the normalized maximum frequency deviation (normalized to the message bandwidth).</p>
 </div>
@@ -293,7 +299,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 <div class="callout"><h3>Example</h3>
     For a sinusoidal message \(m(t)=a\cos(2\pi f_mt)\), integration gives \(\frac{a}{2\pi f_m}\sin(2\pi f_m t)\). Thus, 
     \[x(t)=A_c\cos\left(2\pi f_ct+\frac{k_fa}{f_m}\sin(2\pi f_mt)\right).\]
-    <p class="sub">The bandwidth \(W=f_m\), the maximum frequency deviation is \(\Delta_{f,max}=k_fa\), 
+    <p class="sub">The bandwidth is \(W=f_m\), the maximum frequency deviation is \(\Delta_{f,max}=k_fa\), 
         and the modulation index is \(\beta=\frac{k_f a}{f_m}\).</p>
 </div>
 
