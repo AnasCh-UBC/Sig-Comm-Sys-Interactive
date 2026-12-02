@@ -33,24 +33,24 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 }
 
 #fmDemo .ctl label {
-  min-width: 0;
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-rows: auto auto;
   align-items: center;
   column-gap: 5px;
   white-space: nowrap;
 }
 
 #fmDemo .ctl label output {
-  text-align: right;
-  white-space: nowrap;
+  grid-column: 2;
+  grid-row: 1;
 }
 
-#fmDemo .ctl input[type="range"] {
+#fmDemo .ctl label input[type="range"] {
   grid-column: 1 / -1;
+  grid-row: 2;
   width: 100%;
   min-width: 0;
-  margin-top: 5px;
 }
 
 @media (max-width: 650px) {
@@ -315,7 +315,8 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     <div class="readout" id="fmReadout"></div>
 </div>
 
-<div class="card"><h3>Worked example</h3><p>Let \(m(t)=\cos(\pi t)\), \(k_f=3\), and \(f_c=5\) Hz. Then \(f_m=0.5\) Hz and</p><div class="eq">\[\Delta f(t)=3\cos(\pi t),\qquad f_i(t)=5+3\cos(\pi t).\]</div><p>The instantaneous frequency varies between 2 Hz and 8 Hz, while the amplitude of \(x(t)\) remains constant.</p></div>
+<!--<div class="card"><h3>Worked example</h3><p>Let \(m(t)=\cos(\pi t)\), \(k_f=3\), and \(f_c=5\) Hz. Then \(f_m=0.5\) Hz and</p><div class="eq">\[\Delta f(t)=3\cos(\pi t),\qquad f_i(t)=5+3\cos(\pi t).\]</div><p>The instantaneous frequency varies between 2 Hz and 8 Hz, while the amplitude of \(x(t)\) remains constant.</p></div>
+-->
 <div class="wd" id="activityDemo"><div class="cap">Interactive 7.3 · Slide activity</div><h3>From a piecewise message to phase and FM waveform</h3><p>Use the piecewise message from the lecture activity: \(m(t)=1\) for \(0\leq t&lt;1\), \(m(t)=-1\) for \(1\leq t&lt;2\), and zero otherwise. Plot \(\phi(t)=2\pi\int_{-\infty}^{t}m(\tau)d\tau\) and \(x(t)=\cos(10\pi t+\phi(t))\).</p><canvas id="activityCanvas" width="900" height="430"></canvas><div class="btn-row"><button id="activityRun">▶ Play</button><button class="secondary" id="activityReset">Reset</button></div><p class="note" id="activityTime">Simulation time: 0.00 s</p></div>
 </section>
 
