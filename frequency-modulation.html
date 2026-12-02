@@ -19,7 +19,21 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 </style>
 </head>
 <body>
-<header><div class="site-title">APSC 270 · Signals &amp; Communication Systems</div><div class="header-right"><span class="lecture-nav-label">Lecture</span><select class="lecture-nav" aria-label="Lecture navigation" onchange="if(this.value)location.href=this.value"><option value="index.html">Course home</option><option value="preliminaries.html">Preliminaries</option><option value="introduction.html">Introduction</option><option value="review-of-signals.html">02 · Review of Signals</option><option value="review-of-systems.html">03 · Review of Systems</option><option value="fourier-series.html">04 · Fourier Series</option><option value="fourier-transform.html">05 · Fourier Transform</option><option value="double-sideband-am.html">06 · Double Sideband AM</option><option value="frequency-modulation.html" selected>07 · Frequency Modulation</option></select></div></header>
+<header><div class="site-title">APSC 270 · Signals &amp; Communication Systems</div>
+    <div class="header-right">
+        <label class="lecture-nav-label" for="lectureNav">Go to</label>
+    <select class="lecture-nav" aria-label="Lecture navigation" onchange="if(this.value)location.href=this.value">
+    <option value="index.html">Course home</option>
+    <option value="preliminaries.html">Preliminaries</option>
+    <option value="introduction.html">Lec 1 · Introduction</option>
+    <option value="review-of-signals.html">Lec 2 · Review of Signals</option>
+    <option value="review-of-systems.html">Lec 3 · Review of Systems</option>
+    <option value="fourier-series.html">Lec 4 · Fourier Series</option>
+    <option value="fourier-transform.html">Lec 5 · Fourier Transform</option>
+    <option value="double-sideband-am.html">Lec 6 · Double Sideband AM</option>
+    <option value="frequency-modulation.html" selected>Lec 7 · Frequency Modulation</option>
+</select></div>
+</header>
 <main class="wrap">
 <div class="over">Lecture 07 · Angle Modulation</div><h1>Frequency Modulation (FM)</h1>
 <p class="lede">In amplitude modulation, the carrier amplitude follows the message. 
@@ -51,8 +65,8 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 <div class="grid">
     <div class="tile"><h3>Amplitude modulation (AM)</h3>
         <p>The message changes the carrier amplitude:</p>
-        <div class="eq">\[x_{AM}(t)=A_c(1+a m(t))\cos(2\pi f_ct)\]</div>
-        <p class="sub">The envelope carries the information.</p>
+        <div class="eq">\[x(t)=A_c(1+a m(t))\cos(2\pi f_ct)\]</div>
+        <p class="sub">The angle remains equal to \(2\pi f_c t\).</p>
     </div>
     <div class="tile"><h3>Angle modulation</h3>
         <p>The message changes the carrier angle:</p>
@@ -76,7 +90,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
             Consider the signal \(m(t)\) shown in the figure, and let \(x(t)=\cos(2\pi f_c t+\phi(t))\) where \(\phi(t)=2\pi\int_{-\infty}^tm(\tau)d\tau\). 
             <p>Plot \(\phi(t)\) and \(x(t)\).</p>
         </div>
-        <div class="diagram" style="width:100%; min-width:0; overflow:hidden; padding:6px; display:flex; justify-content:center; background:#ffbca6;">
+        <div class="diagram" style="width:100%; min-width:0; overflow:hidden; padding:6px; display:flex; justify-content:center; background:#ffe0d6;">
             <svg viewBox="0 0 620 310"
                  role="img"
                  aria-label="Piecewise message signal"
@@ -89,7 +103,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
               </defs>
           
               <!-- Light background surrounding the plot -->
-              <rect x="0" y="0" width="620" height="310" fill="#ffbca6"/>
+              <rect x="0" y="0" width="620" height="310" fill="#ffe0d6"/>
           
               <!-- Black plotting area -->
               <rect x="70" y="30" width="510" height="220"
@@ -195,27 +209,25 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
             The frequency deviation is proportional to the message: 
             \(\Delta_f(t)=k_fm(t)\), wher \(k_f\) is the <b>frequency deviation constant.</b>
         </div>
-        <p class="sub">Note that this means that \(\phi(t)=2\pi k_f\int_{-\infty}^t m(\tau)d\tau\) under FM.</p>
     </div>
+    <p class="sub">Note that this means that \(\phi(t)=2\pi k_f\int_{-\infty}^t m(\tau)d\tau\) under FM.</p>
 </div>
 
 <div class="wd" id="angleDemo">
     <div class="cap">Interactive 7.1</div><h3>Compare AM, FM, and PM waveforms</h3>
-    <p class="sub">Change the message frequency and modulation strength. 
+    <p>Change the message frequency and modulation strength. 
         Notice that AM changes the envelope, while FM and PM preserve the carrier amplitude.</p>
     <div class="ctl"><label>Modulation type<select id="angleType">
-        <option value="fm">Frequency modulation (FM)</option>
+        <option value="am">Amplitude modulation (AM)</option>
         <option value="pm">Phase modulation (PM)</option>
-        <option value="am">Amplitude modulation (AM)</option></select></label>
+        <option value="fm">Frequency modulation (FM)</option></select></label>
         <label>Message frequency, \(f_m\): <output id="angleFmVal">1.0 Hz</output>
             <input id="angleFm" type="range" min="0.3" max="2" step="0.1" value="1"></label>
         <label>Modulation strength: <output id="angleBetaVal">2.0</output>
             <input id="angleBeta" type="range" min="0.2" max="6" step="0.1" value="2"></label>
     </div>
-    <canvas id="angleCanvas" width="900" height="330"></canvas>
+    <canvas id="angleCanvas" width="900" height="300"></canvas>
     <div class="readout" id="angleReadout"></div>
-    <p class="note">The carrier frequency and time window are fixed so that the effect of changing the message
-        and modulation strength is easy to compare.</p>
 </div>
 </section>
 
