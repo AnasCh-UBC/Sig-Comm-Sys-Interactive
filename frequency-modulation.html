@@ -496,7 +496,7 @@ function updateFM(){
 
   drawStacked($('fmCanvas'),[
     {
-      x0:t0,x1:t1,y0:-1.6,y1:1.6,
+      x0:t0,x1:t1,y0:-2,y1:2,
       fn:t=>a*Math.cos(TAU*fm*t),
       color:colors.green,
       xlab:'t (s)',ylab:'m(t)',
@@ -512,7 +512,7 @@ function updateFM(){
       label:'Instantaneous frequency'
     },
     {
-      x0:t0,x1:t1,y0:-1.5,y1:1.5,
+      x0:t0,x1:t1,y0:-2,y1:2,
       fn:t=>Math.cos(TAU*fc*t+beta*Math.sin(TAU*fm*t)),
       color:colors.cyan,
       xlab:'t (s)',ylab:'x(t)',
