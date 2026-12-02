@@ -253,7 +253,18 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     \[x(t)=A_c\cos\left(2\pi f_ct+\frac{k_fa}{f_m}\sin(2\pi f_mt)\right).\]
 </div>
 
-<div class="wd" id="fmDemo"><div class="cap">Interactive 7.2</div><h3>Explore an FM signal in time</h3><p>Compare the message, instantaneous frequency, and FM carrier. The carrier cycles become closer together when the message is positive and farther apart when it is negative.</p><div class="ctl"><label>Message amplitude, \(a\): <output id="fmAVal">1.0</output><input id="fmA" type="range" min="0.2" max="1.5" step="0.1" value="1"></label><label>Message frequency, \(f_m\): <output id="fmFmVal">1.0 Hz</output><input id="fmFm" type="range" min="0.25" max="1.5" step="0.05" value="1"></label><label>Frequency deviation constant, \(k_f\): <output id="fmKVal">3.0 Hz/unit</output><input id="fmK" type="range" min="0.5" max="8" step="0.1" value="3"></label><label>Carrier frequency, \(f_c\): <output id="fmFcVal">8 Hz</output><input id="fmFc" type="range" min="5" max="14" step="0.5" value="8"></label></div><canvas id="fmCanvas" width="900" height="510"></canvas><div class="readout" id="fmReadout"></div><p class="note">The instantaneous frequency is plotted directly as \(f_i(t)=f_c+k_fm(t)\). The phase of the FM waveform is obtained by integrating the message.</p></div>
+<div class="wd" id="fmDemo"><div class="cap">Interactive 7.2</div><h3>Explore an FM signal in time for \(m(t)=a\cos(2\pi f_m t)\)</h3>
+    <p class="sub">Note now the carrier cycles faster when the message is positive and slower when it is negative.</p>
+    <div class="ctl">
+        <label>\(a\): <output id="fmAVal">1.0</output><input id="fmA" type="range" min="0.2" max="1.5" step="0.1" value="1"></label>
+        <label>\(f_m\): <output id="fmFmVal">1.0 Hz</output><input id="fmFm" type="range" min="0.25" max="1.5" step="0.05" value="1"></label>
+        <label>\(k_f\): <output id="fmKVal">3.0 Hz/unit</output><input id="fmK" type="range" min="0.5" max="8" step="0.1" value="3"></label>
+        <label>\(f_c\): <output id="fmFcVal">8 Hz</output><input id="fmFc" type="range" min="5" max="14" step="0.5" value="8"></label>
+    </div>
+    <canvas id="fmCanvas" width="900" height="410"></canvas>
+    <div class="readout" id="fmReadout"></div>
+</div>
+
 <div class="card"><h3>Worked example</h3><p>Let \(m(t)=\cos(\pi t)\), \(k_f=3\), and \(f_c=5\) Hz. Then \(f_m=0.5\) Hz and</p><div class="eq">\[\Delta f(t)=3\cos(\pi t),\qquad f_i(t)=5+3\cos(\pi t).\]</div><p>The instantaneous frequency varies between 2 Hz and 8 Hz, while the amplitude of \(x(t)\) remains constant.</p></div>
 <div class="wd" id="activityDemo"><div class="cap">Interactive 7.3 · Slide activity</div><h3>From a piecewise message to phase and FM waveform</h3><p>Use the piecewise message from the lecture activity: \(m(t)=1\) for \(0\leq t&lt;1\), \(m(t)=-1\) for \(1\leq t&lt;2\), and zero otherwise. Plot \(\phi(t)=2\pi\int_{-\infty}^{t}m(\tau)d\tau\) and \(x(t)=\cos(10\pi t+\phi(t))\).</p><canvas id="activityCanvas" width="900" height="430"></canvas><div class="btn-row"><button id="activityRun">▶ Play</button><button class="secondary" id="activityReset">Reset</button></div><p class="note" id="activityTime">Simulation time: 0.00 s</p></div>
 </section>
