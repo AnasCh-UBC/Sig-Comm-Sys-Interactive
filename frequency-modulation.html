@@ -215,8 +215,8 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 
 <div class="wd" id="angleDemo">
     <div class="cap">Interactive 7.1</div><h3>Compare AM, FM, and PM waveforms</h3>
-    <p>Change the message frequency and modulation strength. 
-        Notice that AM changes the envelope, while FM and PM preserve the carrier amplitude.</p>
+    <p class="sub">Change the message frequency and modulation strength. 
+        Notice how AM changes the carrier amplitude, while FM and PM preserve it.</p>
     <div class="ctl"><label>Modulation type<select id="angleType">
         <option value="am">Amplitude modulation (AM)</option>
         <option value="pm">Phase modulation (PM)</option>
@@ -231,11 +231,28 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 </div>
 </section>
 
+
+
+
 <section id="fm"><h2><small>3</small> Frequency modulation (FM)</h2>
-<div class="eq">\[x_{FM}(t)=A_c\cos\left(2\pi f_ct+2\pi k_f\int_{-\infty}^{t}m(\tau)\,d\tau\right)\]</div>
-<p>For FM, the instantaneous frequency and frequency deviation are</p><div class="eq">\[f_i(t)=f_c+k_fm(t),\qquad \Delta f(t)=k_fm(t).\]</div>
-<p>The maximum frequency deviation is</p><div class="eq">\[\Delta f_{\max}=k_f\max_t|m(t)|.\]</div>
-<p>For a sinusoidal message \(m(t)=a\cos(2\pi f_mt)\), integration gives</p><div class="eq">\[x(t)=A_c\cos\left(2\pi f_ct+\frac{k_fa}{f_m}\sin(2\pi f_mt)\right).\]</div>
+<div class="card"><h3>General expression</h3>
+    <div class="eq">
+        The general expression of an FM signal is
+        \[x(t)=A_c\cos\left(2\pi f_ct+2\pi k_f\int_{-\infty}^{t}m(\tau)\,d\tau\right)\]
+        where \(m(t)\) is the message signal. 
+    </div>
+    <ul>
+        <li>The instantaneous frequency is \(f_i(t)=f_c+k_fm(t).\)</li>
+        <li>The frequency deviation is \(\Delta_f(t)=k_fm(t).\)</li>
+        <li>The <b>maximum frequency deviation</b> is \(\Delta_{f,max}=k_f\max_t|m(t)|.\)</li>
+    </ul>
+</div>
+
+<div class="callout"><h3>Example</h3>
+    For a sinusoidal message \(m(t)=a\cos(2\pi f_mt)\), integration gives \(\frac{a}{2\pi f_m}\sin(2\pi f_m t)\). Thus, 
+    \[x(t)=A_c\cos\left(2\pi f_ct+\frac{k_fa}{f_m}\sin(2\pi f_mt)\right).\]
+</div>
+
 <div class="wd" id="fmDemo"><div class="cap">Interactive 7.2</div><h3>Explore an FM signal in time</h3><p>Compare the message, instantaneous frequency, and FM carrier. The carrier cycles become closer together when the message is positive and farther apart when it is negative.</p><div class="ctl"><label>Message amplitude, \(a\): <output id="fmAVal">1.0</output><input id="fmA" type="range" min="0.2" max="1.5" step="0.1" value="1"></label><label>Message frequency, \(f_m\): <output id="fmFmVal">1.0 Hz</output><input id="fmFm" type="range" min="0.25" max="1.5" step="0.05" value="1"></label><label>Frequency deviation constant, \(k_f\): <output id="fmKVal">3.0 Hz/unit</output><input id="fmK" type="range" min="0.5" max="8" step="0.1" value="3"></label><label>Carrier frequency, \(f_c\): <output id="fmFcVal">8 Hz</output><input id="fmFc" type="range" min="5" max="14" step="0.5" value="8"></label></div><canvas id="fmCanvas" width="900" height="510"></canvas><div class="readout" id="fmReadout"></div><p class="note">The instantaneous frequency is plotted directly as \(f_i(t)=f_c+k_fm(t)\). The phase of the FM waveform is obtained by integrating the message.</p></div>
 <div class="card"><h3>Worked example</h3><p>Let \(m(t)=\cos(\pi t)\), \(k_f=3\), and \(f_c=5\) Hz. Then \(f_m=0.5\) Hz and</p><div class="eq">\[\Delta f(t)=3\cos(\pi t),\qquad f_i(t)=5+3\cos(\pi t).\]</div><p>The instantaneous frequency varies between 2 Hz and 8 Hz, while the amplitude of \(x(t)\) remains constant.</p></div>
 <div class="wd" id="activityDemo"><div class="cap">Interactive 7.3 · Slide activity</div><h3>From a piecewise message to phase and FM waveform</h3><p>Use the piecewise message from the lecture activity: \(m(t)=1\) for \(0\leq t&lt;1\), \(m(t)=-1\) for \(1\leq t&lt;2\), and zero otherwise. Plot \(\phi(t)=2\pi\int_{-\infty}^{t}m(\tau)d\tau\) and \(x(t)=\cos(10\pi t+\phi(t))\).</p><canvas id="activityCanvas" width="900" height="430"></canvas><div class="btn-row"><button id="activityRun">▶ Play</button><button class="secondary" id="activityReset">Reset</button></div><p class="note" id="activityTime">Simulation time: 0.00 s</p></div>
