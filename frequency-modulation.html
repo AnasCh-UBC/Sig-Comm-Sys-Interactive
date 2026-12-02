@@ -532,6 +532,9 @@ function updateFM(){
 );
 updateFM();
 ['fmA','fmFm','fmK','fmFc'].forEach(id=>$(id).addEventListener('input',updateFM));updateFM();
+
+
+
 // Piecewise slide activity
 let actTime = 0, actRun = false, actFrame = null, last = 0;
 
@@ -593,8 +596,8 @@ function drawActivity() {
   const rows = [
     {
       fn: msg,
-      y0: -1.3,
-      y1: 1.3,
+      y0: -2,
+      y1: 2,
       label: 'm(t)',
       color: colors.green
     },
@@ -607,8 +610,8 @@ function drawActivity() {
     },
     {
       fn: t => Math.cos(TAU*actFc*t + phaseAct(t)),
-      y0: -1.3,
-      y1: 1.3,
+      y0: -2,
+      y1: 2,
       label: 'x(t)',
       color: colors.cyan
     }
