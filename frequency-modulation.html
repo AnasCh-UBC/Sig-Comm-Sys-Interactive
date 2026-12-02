@@ -74,9 +74,9 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     <div class="grid">
         <div><h3>Warming up exercise</h3>
             Consider the signal \(m(t)\) shown in the figure, and let \(x(t)=\cos(2\pi f_c t+\phi(t))\) where \(\phi(t)=2\pi\int_{-\infty}^tm(\tau)d\tau\). 
-Plot \(\phi(t)\) and \(x(t)\).
+            <p>Plot \(\phi(t)\) and \(x(t)\).</p>
         </div>
-        <div class="diagram" style="width:100%; min-width:0; overflow:hidden; padding:6px; display:flex; justify-content:center; background:#f1f5f9;">
+        <div class="diagram" style="width:100%; min-width:0; overflow:hidden; padding:6px; display:flex; justify-content:center; background:#d1f2ff;">
             <svg viewBox="0 0 620 310"
                  role="img"
                  aria-label="Piecewise message signal"
@@ -171,16 +171,30 @@ Plot \(\phi(t)\) and \(x(t)\).
 </div>
 
 <div class="card"><h3>Instantaneous phase and frequency</h3>
-    <div class="eq">The <b>instantaneous phase</b> of \(x(t)\) is \(2\pi f_ct+\phi(t)\).</div>
-    <p class="sub">It is the angle of the cosine at a given time instance \(t\).</p>
-    <div class="eq">The <b>instantaneous frequency</b> of \(x(t)\) is 
-        \[\frac{1}{2\pi}\frac{d}{dt}(2\pi f_c t+\phi(t))=f_c+\frac{1}{2\pi}\frac{d}{dt}\phi(t).\]</div>
-    <p class="sub">The instanteous frequency of a sinusoidal signal is the variation of its phase with respect to time.</p>
+    <div class="grid">
+        <div class="eq">
+            The <b>instantaneous phase</b> of \(x(t)\) is \(2\pi f_ct+\phi(t)\).
+            <p class="sub">It is the angle of the cosine at a given time instance \(t\).</p>    
+        </div>
+        <div class="eq">
+            The <b>instantaneous frequency</b> of \(x(t)\) is 
+            \[\frac{1}{2\pi}\frac{d}{dt}(2\pi f_c t+\phi(t))=f_c+\frac{1}{2\pi}\frac{d}{dt}\phi(t).\]
+            <p class="sub">The instanteous frequency of a sinusoidal signal is the variation of its phase with respect to time.</p>
+        </div>
+    </div>
 </div>
 
-<div class="card"><h3>Frequency deviation</h3>
-    <p>We call the term \(\frac{1}{2\pi}\frac{d}{dt}\phi(t)\) the frequency deviation, denoted \(\Delta_f(t)\).</p>
-    <p class="sub">It is the deviation from the nominal frequency \(f_c\).</p>
+<div class="card"><h3>Phase and frequency deviation</h3>
+    <div class="grid">
+        <div class="tile">
+            We call \(\phi(t)\) the phase deviation.
+            <p class="sub">It is the deviation from the nominal phase \(2\pi f_c t\).</p>
+        </div>
+        <div class="tile">
+            We call the term \(\frac{1}{2\pi}\frac{d}{dt}\phi(t)\) the frequency deviation, denoted \(\Delta_f(t)\).</p>
+            <p class="sub">It is the deviation from the nominal frequency \(f_c\).</p>
+        </div>
+    </div>
 </div>
 
 <div clas="card"><h3>Relation to PM and FM</h3>
