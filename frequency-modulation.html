@@ -76,7 +76,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
             Consider the signal \(m(t)\) shown in the figure, and let \(x(t)=\cos(2\pi f_c t+\phi(t))\) where \(\phi(t)=2\pi\int_{-\infty}^tm(\tau)d\tau\). 
             <p>Plot \(\phi(t)\) and \(x(t)\).</p>
         </div>
-        <div class="diagram" style="width:100%; min-width:0; overflow:hidden; padding:6px; display:flex; justify-content:center; background:#d1f2ff;">
+        <div class="diagram" style="width:100%; min-width:0; overflow:hidden; padding:6px; display:flex; justify-content:center; background:#ffbca6;">
             <svg viewBox="0 0 620 310"
                  role="img"
                  aria-label="Piecewise message signal"
@@ -89,7 +89,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
               </defs>
           
               <!-- Light background surrounding the plot -->
-              <rect x="0" y="0" width="620" height="310" fill="#d1f2ff"/>
+              <rect x="0" y="0" width="620" height="310" fill="#ffbca6"/>
           
               <!-- Black plotting area -->
               <rect x="70" y="30" width="510" height="220"
@@ -172,26 +172,28 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 
 <div class="card"><h3>Instantaneous phase and frequency</h3>
     <div class="eq">
-        The <b>instantaneous phase</b> of \(x(t)\) is \[2\pi f_ct+\phi(t).\]
+        The <b>instantaneous phase</b> of \(x(t)\) is \(2\pi f_ct+\phi(t).\)
         <p class="sub">It is the angle of the cosine signal at a given time instance \(t\).</p> 
-        <p>We call the term \(\phi(t)\) the phase deviation, since it is the deviation from the nominal phase \(2\pi f_c t\).</p>   
+        <p>We call the term \(\phi(t)\) the <b>phase deviation</b>, since it is the deviation from the phase \(2\pi f_c t\).</p>   
     </div>
     <div class="eq">
         The <b>instantaneous frequency</b> of \(x(t)\) is 
-        \[\frac{1}{2\pi}\frac{d}{dt}(2\pi f_c t+\phi(t))=f_c+\frac{1}{2\pi}\frac{d}{dt}\phi(t).\]
+        \(\frac{1}{2\pi}\frac{d}{dt}(2\pi f_c t+\phi(t))=f_c+\frac{1}{2\pi}\frac{d}{dt}\phi(t).\)
         <p class="sub">It is the variation of the instantaneous phase with respect to time.</p>
-        <p>We call the term \(\Delta_f(t)=\frac{1}{2\pi}\frac{d}{dt}\phi(t)\) the frequency deviation, since it 
-            is the deviation from the nominal frequency \(f_c\).</p>
+        <p>We call the term \(\Delta_f(t)=\frac{1}{2\pi}\frac{d}{dt}\phi(t)\) the <b>frequency deviation</b>, since it 
+            is the deviation from \(f_c\).</p>
     </div>
 </div>
 
-<div clas="card"><h3>Relation to PM and FM</h3>
+<div class="card"><h3>Relation to PM and FM</h3>
     <div class="grid">
-        <div class="tile"> In <b>phase modulation (PM),</b> the phase deviation is 
-            proportional to the message: \(\phi(t)=k_pm(t)\), where \(k_p\) is the <b>phase deviation constant.</b>
+        <div class="tile"><h3>Phase modulation (PM)</h3> 
+            The phase deviation is proportional to the message: 
+            \(\phi(t)=k_pm(t)\), where \(k_p\) is the <b>phase deviation constant.</b>
         </div>
-        <div class="tile"> In <b>frequency modulation (FM),</b> the frequency deviation is
-            proportional to the message: \(\Delta_f(t)=k_fm(t)\), wher \(k_f\) is the <b>frequency deviation constant.</b>
+        <div class="tile"><h3>frequency modulation (FM)</h3> 
+            The frequency deviation is proportional to the message: 
+            \(\Delta_f(t)=k_fm(t)\), wher \(k_f\) is the <b>frequency deviation constant.</b>
         </div>
         <p class="sub">Note that this means that \(\phi(t)=2\pi k_f\int_{-\infty}^t m(\tau)d\tau\) under FM.</p>
     </div>
