@@ -282,9 +282,17 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     </ul>
 </div>
 
+<div class="card"><h3>Modulation index</h3>
+    The modulation index of FM is defined as \(\beta=\frac{\Delta_{f,max}}{W}=\frac{k_f\max|m(t)|}{W}\), 
+    where \(W\) is the bandwidth of \(m(t)\).
+    <p class="sub">This can be interpreted as the normalized maximum frequency deviation (normalized to the message bandwidth).</p>
+</div>
+
 <div class="callout"><h3>Example</h3>
     For a sinusoidal message \(m(t)=a\cos(2\pi f_mt)\), integration gives \(\frac{a}{2\pi f_m}\sin(2\pi f_m t)\). Thus, 
     \[x(t)=A_c\cos\left(2\pi f_ct+\frac{k_fa}{f_m}\sin(2\pi f_mt)\right).\]
+    <p class="sub">The bandwidth \(W=f_m\), the maximum frequency deviation is \(\Delta_{f,max}=k_fa\), 
+        and the modulation index is \(\beta=\frac{k_f a}{f_m}\).</p>
 </div>
 
 <div class="wd" id="fmDemo"><div class="cap">Interactive 7.2</div><h3>Explore an FM signal in time for \(m(t)=a\cos(2\pi f_m t)\)</h3>
