@@ -311,7 +311,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
         <label>\(k_f\): <output id="fmKVal">3.0 Hz/unit</output><input id="fmK" type="range" min="0.5" max="8" step="0.1" value="3"></label>
         <label>\(f_c\): <output id="fmFcVal">8 Hz</output><input id="fmFc" type="range" min="5" max="14" step="0.5" value="8"></label>
     </div>
-    <canvas id="fmCanvas" width="900" height="350"></canvas>
+    <canvas id="fmCanvas" width="900" height="330"></canvas>
     <div class="readout" id="fmReadout"></div>
 </div>
 
@@ -333,7 +333,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       </label>
     </div>
   
-    <canvas id="activityCanvas" width="900" height="430"></canvas>
+    <canvas id="activityCanvas" width="900" height="330"></canvas>
   
     <div class="btn-row">
       <button id="activityRun">▶ Play</button>
@@ -527,26 +527,14 @@ function updateActivityEquation() {
   }
 
   eq.innerHTML = `
-    <div><b>Message signal:</b>
-      \\[
-        m(t)=
-        \\begin{cases}
-        1, & 0\\leq t<1\\\\
-        -1, & 1\\leq t<2\\\\
-        0, & \\text{otherwise}
-        \\end{cases}
-      \\]
-    </div>
     <div><b>FM signal:</b>
-      \\[
+      \\(
         x(t)=\\cos\\left(
         2\\pi(${actFc.toFixed(1)})t+
         2\\pi(${actK.toFixed(1)})
         \\int_0^t m(\\tau)\\,d\\tau
         \\right)
-      \\]
-    </div>
-    <div><b>Peak frequency deviation:</b>
+      \\). <b>Peak frequency deviation:</b>
       \\(\\Delta f_{\\max}=k_f= ${actK.toFixed(1)}\\;\\text{Hz}\\)
     </div>
   `;
