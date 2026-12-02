@@ -22,15 +22,141 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 <header><div class="site-title">APSC 270 · Signals &amp; Communication Systems</div><div class="header-right"><span class="lecture-nav-label">Lecture</span><select class="lecture-nav" aria-label="Lecture navigation" onchange="if(this.value)location.href=this.value"><option value="index.html">Course home</option><option value="preliminaries.html">Preliminaries</option><option value="introduction.html">Introduction</option><option value="review-of-signals.html">02 · Review of Signals</option><option value="review-of-systems.html">03 · Review of Systems</option><option value="fourier-series.html">04 · Fourier Series</option><option value="fourier-transform.html">05 · Fourier Transform</option><option value="double-sideband-am.html">06 · Double Sideband AM</option><option value="frequency-modulation.html" selected>07 · Frequency Modulation</option></select></div></header>
 <main class="wrap">
 <div class="over">Lecture 07 · Angle Modulation</div><h1>Frequency Modulation (FM)</h1>
-<p class="lede">In amplitude modulation, the carrier amplitude follows the message. In angle modulation, the message changes the carrier's instantaneous frequency or phase while its envelope remains constant.</p>
-<div class="meta"><div><b>Central idea</b>Encode information in the instantaneous frequency or phase of a carrier.</div><div><b>Key tools</b>Instantaneous frequency, modulation index, Bessel functions, Carson's rule.</div><div><b>Applications</b>FM broadcasting, wireless links, and phase-locked-loop demodulation.</div></div>
-<div class="card"><h3>On this page</h3><ol class="toc"><li><a href="#overview"><b>01</b> AM vs. FM and PM</a></li><li><a href="#angle"><b>02</b> Angle modulation</a></li><li><a href="#fm"><b>03</b> Frequency modulation</a></li><li><a href="#spectrum"><b>04</b> FM spectrum and Bessel functions</a></li><li><a href="#bandwidth"><b>05</b> Effective bandwidth</a></li><li><a href="#generation"><b>06</b> FM generation</a></li><li><a href="#demodulation"><b>07</b> FM demodulation and PLL</a></li><li><a href="#pm"><b>08</b> Phase modulation</a></li><li><a href="#quiz"><b>09</b> Self-assessment</a></li></ol></div>
+<p class="lede">In amplitude modulation, the carrier amplitude follows the message. 
+    In angle modulation, the message changes the carrier's instantaneous frequency 
+    or phase while its envelope remains constant. FM is on type of angle modulation.</p>
+
+<div class="meta">
+    <div><b>Instructor</b>Dr. Anas Chaaban, P.Eng.<br>UBC School of Engineering</div>
+    <div><b>Course</b>APSC 270 · Signals and Communication Systems</div>
+    <div><b>Focus</b>Frequency modulation, instantaneous frequency, modulation index, Bessel functions, Carson's rule.</div>
+</div>
+
+
+<div class="card"><h3>Contents</h3>
+    <ol class="toc">
+        <li><a href="#overview"><b>1</b> AM vs. FM and PM</a></li>
+        <li><a href="#angle"><b>2</b> Angle modulation</a></li>
+        <li><a href="#fm"><b>3</b> Frequency modulation</a></li>
+        <li><a href="#spectrum"><b>4</b> FM spectrum and Bessel functions</a></li>
+        <li><a href="#bandwidth"><b>5</b> Effective bandwidth</a></li>
+        <li><a href="#generation"><b>6</b> FM generation</a></li>
+        <li><a href="#demodulation"><b>7</b> FM demodulation and PLL</a></li>
+        <li><a href="#pm"><b>8</b> Phase modulation</a></li>
+        <li><a href="#quiz"><b>9</b> Self-assessment</a></li>
+    </ol>
+</div>
 
 <section id="overview"><h2><small>01</small> AM vs. FM and PM</h2>
-<div class="grid"><div class="tile"><h3>Amplitude modulation (AM)</h3><p>The message changes the carrier amplitude:</p><div class="eq">\[x_{AM}(t)=A_c[1+k_am(t)]\cos(2\pi f_ct)\]</div><p>The envelope carries the information.</p></div><div class="tile"><h3>Angle modulation</h3><p>The message changes the carrier angle:</p><div class="eq">\[x(t)=A_c\cos\big(2\pi f_ct+\phi(t)\big)\]</div><p>The envelope remains constant at \(A_c\).</p></div></div>
-<p>Angle modulation includes two related methods:</p><ul><li><b>Frequency modulation (FM):</b> the message controls the instantaneous frequency.</li><li><b>Phase modulation (PM):</b> the message controls the instantaneous phase.</li></ul>
-<div class="eq">\[\text{FM and PM advantages: constant envelope and improved noise immunity compared with AM.}\]</div>
-<p class="sub">The historical development of FM involved John R. Carson's bandwidth analysis and Edwin Armstrong's later demonstrations of its noise advantages.</p>
+<div class="grid">
+    <div class="tile"><h3>Amplitude modulation (AM)</h3>
+        <p>The message changes the carrier amplitude:</p>
+        <div class="eq">\[x_{AM}(t)=A_c(1+a m(t))\cos(2\pi f_ct)\]</div>
+        <p class="sub">The envelope carries the information.</p>
+    </div>
+    <div class="tile"><h3>Angle modulation</h3>
+        <p>The message changes the carrier angle:</p>
+        <div class="eq">\[x(t)=A_c\cos\big(2\pi f_ct+\phi(t)\big)\]</div>
+        <p class="sub">The envelope remains constant at \(A_c\).</p>
+    </div>
+</div>
+
+<div class="card"><h3>FM and PM</h3>
+    <p>Angle modulation includes two related methods:</p>
+    <ul>
+        <li><b>Frequency modulation (FM):</b> The message controls the instantaneous frequency.</li>
+        <li><b>Phase modulation (PM):</b> The message controls the instantaneous phase.</li>
+    </ul>
+    <p>Advantages compared to AM: Constant envelope and improved noise immunity.</p>
+</div>
+
+<div class="callout"><h3>Warming up example</h3>
+Consider the signal \(m(t)\) shown below, and let \(x(t)=\cos(2\pi f_c t+\phi(t))\) where \(\phi(t)=2\pi\int_{-\infty}^tm(\tau)d\tau\). 
+Plot \(\phi(t)\) and \(x(t)\).
+<div class="diagram" style="width:100%; min-width:0; overflow:hidden; padding:10px;">
+    <svg viewBox="0 0 620 310"
+         role="img"
+         aria-label="Piecewise message signal: zero before zero, plus one from zero to one, minus one from one to two, and zero afterward"
+         style="display:block; width:100%; height:auto;">
+  
+      <defs>
+        <clipPath id="fmMessageClip">
+          <rect x="70" y="30" width="510" height="220"/>
+        </clipPath>
+      </defs>
+  
+      <!-- Plot background -->
+      <rect x="70" y="30" width="510" height="220"
+            fill="#05090f" stroke="#64748b" stroke-width="1"/>
+  
+      <!-- Grid -->
+      <g stroke="#334155" stroke-width="0.7" opacity="0.75">
+        <path d="
+          M70 30V250 M133.75 30V250 M197.5 30V250
+          M261.25 30V250 M325 30V250 M388.75 30V250
+          M452.5 30V250 M516.25 30V250 M580 30V250
+          M70 30H580 M70 66.67H580 M70 103.33H580
+          M70 140H580 M70 176.67H580 M70 213.33H580
+          M70 250H580"/>
+      </g>
+  
+      <!-- Axes -->
+      <g stroke="#cbd5e1" stroke-width="1.2">
+        <path d="M70 140H580"/>
+        <path d="M197.5 30V250"/>
+      </g>
+  
+      <!-- Signal -->
+      <g clip-path="url(#fmMessageClip)">
+        <path d="M70 140
+                 H197.5
+                 V66.67
+                 H325
+                 V213.33
+                 H452.5
+                 V140
+                 H580"
+              fill="none"
+              stroke="#55c8f2"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+              stroke-linecap="square"/>
+      </g>
+  
+      <!-- X-axis tick labels -->
+      <g fill="#cbd5e1" font-size="12" text-anchor="middle">
+        <text x="70" y="270">−1</text>
+        <text x="133.75" y="270">−0.5</text>
+        <text x="197.5" y="270">0</text>
+        <text x="261.25" y="270">0.5</text>
+        <text x="325" y="270">1</text>
+        <text x="388.75" y="270">1.5</text>
+        <text x="452.5" y="270">2</text>
+        <text x="516.25" y="270">2.5</text>
+        <text x="580" y="270">3</text>
+      </g>
+  
+      <!-- Y-axis tick labels -->
+      <g fill="#cbd5e1" font-size="12" text-anchor="end">
+        <text x="60" y="34">1.5</text>
+        <text x="60" y="70.67">1</text>
+        <text x="60" y="107.33">0.5</text>
+        <text x="60" y="144">0</text>
+        <text x="60" y="180.67">−0.5</text>
+        <text x="60" y="217.33">−1</text>
+        <text x="60" y="254">−1.5</text>
+      </g>
+  
+      <!-- Axis titles -->
+      <g fill="#e2e8f0" font-size="14">
+        <text x="325" y="298" text-anchor="middle">t (s)</text>
+        <text x="18" y="140" text-anchor="middle"
+              transform="rotate(-90 18 140)">m(t)</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
 </section>
 
 <section id="angle"><h2><small>02</small> Angle modulation</h2>
