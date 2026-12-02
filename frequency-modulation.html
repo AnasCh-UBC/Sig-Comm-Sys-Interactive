@@ -279,7 +279,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 </div>
 
 <div class="wd" id="fmDemo"><div class="cap">Interactive 7.2</div><h3>Explore an FM signal in time for \(m(t)=a\cos(2\pi f_m t)\)</h3>
-    <p class="sub">Note now the carrier cycles faster when the message is positive and slower when it is negative.</p>
+    <p class="sub">Note how the carrier cycles faster when the message is positive and slower when it is negative.</p>
     <div class="ctl">
         <label>\(a\): <output id="fmAVal">1.0</output><input id="fmA" type="range" min="0.2" max="1.5" step="0.1" value="1"></label>
         <label>\(f_m\): <output id="fmFmVal">1.0 Hz</output><input id="fmFm" type="range" min="0.25" max="1.5" step="0.05" value="1"></label>
@@ -386,7 +386,60 @@ if(window.MathJax?.typesetPromise){
 }
 ['angleType','angleFm','angleBeta'].forEach(id=>$(id).addEventListener('input',updateAngle));updateAngle();
 // FM time plots
-function updateFM(){const a=+$('fmA').value,fm=+$('fmFm').value,k=+$('fmK').value,fc=+$('fmFc').value,beta=k*a/fm,dev=k*a;[['fmAVal',a.toFixed(1)],['fmFmVal',fm.toFixed(2)+' Hz'],['fmKVal',k.toFixed(1)+' Hz/unit'],['fmFcVal',fc.toFixed(1)+' Hz']].forEach(([id,v])=>$(id).textContent=v);const t0=0,t1=2/fm;drawStacked($('fmCanvas'),[{x0:t0,x1:t1,y0:-1.6,y1:1.6,fn:t=>a*Math.cos(TAU*fm*t),color:colors.green,xlab:'t (s)',ylab:'m(t)',label:'Message signal'},{x0:t0,x1:t1,y0:fc-dev-1,y1:fc+dev+1,fn:t=>fc+k*a*Math.cos(TAU*fm*t),color:colors.orange,xlab:'t (s)',ylab:'fᵢ(t) (Hz)',label:'Instantaneous frequency'},{x0:t0,x1:t1,y0:-1.5,y1:1.5,fn:t=>Math.cos(TAU*fc*t+beta*Math.sin(TAU*fm*t)),color:colors.cyan,xlab:'t (s)',ylab:'x(t)',label:'FM waveform'}]);readout($('fmReadout'),`<span>Peak deviation: <b>${dev.toFixed(2)} Hz</b></span><span>Modulation index: <b>β = ${beta.toFixed(2)}</b></span><span>Frequency range: <b>${(fc-dev).toFixed(2)}–${(fc+dev).toFixed(2)} Hz</b></span>`);}
+function updateFM(){
+  const a=+$('fmA').value,
+        fm=+$('fmFm').value,
+        k=+$('fmK').value,
+        fc=+$('fmFc').value,
+        beta=k*a/fm,
+        dev=k*a;
+
+  [['fmAVal',a.toFixed(1)],
+   ['fmFmVal',fm.toFixed(2)+' Hz'],
+   ['fmKVal',k.toFixed(1)+' Hz/unit'],
+   ['fmFcVal',fc.toFixed(1)+' Hz']
+  ].forEach(([id,v])=>$(id).textContent=v);
+
+  // Fixed time axis: independent of message frequency
+  const t0=0, t1=2;
+
+  drawStacked($('fmCanvas'),[
+    {
+      x0:t0,x1:t1,y0:-1.6,y1:1.6,
+      fn:t=>a*Math.cos(TAU*fm*t),
+      color:colors.green,
+      xlab:'t (s)',ylab:'m(t)',
+      label:'Message signal'
+    },
+    {
+      x0:t0,x1:t1,
+      y0:Math.max(0,fc-dev-1),
+      y1:fc+dev+1,
+      fn:t=>fc+k*a*Math.cos(TAU*fm*t),
+      color:colors.orange,
+      xlab:'t (s)',ylab:'fᵢ(t) (Hz)',
+      label:'Instantaneous frequency'
+    },
+    {
+      x0:t0,x1:t1,y0:-1.5,y1:1.5,
+      fn:t=>Math.cos(TAU*fc*t+beta*Math.sin(TAU*fm*t)),
+      color:colors.cyan,
+      xlab:'t (s)',ylab:'x(t)',
+      label:'FM waveform'
+    }
+  ]);
+
+  readout($('fmReadout'),`
+    <span>Peak deviation: <b>${dev.toFixed(2)} Hz</b></span>
+    <span>Modulation index: <b>β = ${beta.toFixed(2)}</b></span>
+    <span>Frequency range: <b>${(fc-dev).toFixed(2)}–${(fc+dev).toFixed(2)} Hz</b></span>
+  `);
+}
+
+['fmA','fmFm','fmK','fmFc'].forEach(id=>
+  $(id).addEventListener('input',updateFM)
+);
+updateFM();
 ['fmA','fmFm','fmK','fmFc'].forEach(id=>$(id).addEventListener('input',updateFM));updateFM();
 // Piecewise slide activity
 let actTime=0,actRun=false,actFrame=null,last=0;function msg(t){return t>=0&&t<1?1:t>=1&&t<2?-1:0;}function phaseAct(t){if(t<=0)return 0;if(t<1)return TAU*t;if(t<2)return TAU*(2-t);return 0;}function drawActivity(){const canvas=$('activityCanvas'),{c,w,h}=setup(canvas),gap=12,top=18,bottom=38,rh=(h-top-bottom-2*gap)/3;const rows=[{fn:msg,y0:-1.3,y1:1.3,label:'Message m(t)',color:colors.green},{fn:phaseAct,y0:-.5,y1:TAU+.5,label:'Phase φ(t) (rad)',color:colors.orange},{fn:t=>Math.cos(10*PI*t+phaseAct(t)),y0:-1.3,y1:1.3,label:'FM waveform x(t)',color:colors.cyan}];rows.forEach((r,i)=>{const y=top+i*(rh+gap),p={l:62,r:w-18,t:y,b:y+rh-22,pw:w-80,ph:rh-22};const g=axes(c,w,h,p,0,2,r.y0,r.y1,4,4,'t (s)',r.label,i===2,i===2);trace(c,r.fn,0,2,1400,g.X,g.Y,r.color,2.2,p.t,p.b);c.fillStyle=r.color;c.font='bold 12px Arial';c.textAlign='left';c.fillText(r.label,p.l+8,p.t+14);c.strokeStyle='#ffffff';c.setLineDash([5,4]);c.beginPath();c.moveTo(g.X(actTime),p.t);c.lineTo(g.X(actTime),p.b);c.stroke();c.setLineDash([]);});$('activityTime').textContent='Simulation time: '+actTime.toFixed(2)+' s';}function activityLoop(ts){if(!actRun)return;if(last)actTime=Math.min(2,actTime+(ts-last)/3500);last=ts;drawActivity();if(actTime>=2){actRun=false;$('activityRun').textContent='▶ Play';return;}actFrame=requestAnimationFrame(activityLoop);} $('activityRun').addEventListener('click',()=>{actRun=!actRun;$('activityRun').textContent=actRun?'Ⅱ Pause':'▶ Play';last=0;if(actRun)actFrame=requestAnimationFrame(activityLoop);else cancelAnimationFrame(actFrame);});$('activityReset').addEventListener('click',()=>{actRun=false;cancelAnimationFrame(actFrame);actTime=0;last=0;$('activityRun').textContent='▶ Play';drawActivity();});drawActivity();
