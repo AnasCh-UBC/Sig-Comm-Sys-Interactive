@@ -47,7 +47,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     </ol>
 </div>
 
-<section id="overview"><h2><small>01</small> AM vs. FM and PM</h2>
+<section id="overview"><h2><small>1</small> AM vs. FM and PM</h2>
 <div class="grid">
     <div class="tile"><h3>Amplitude modulation (AM)</h3>
         <p>The message changes the carrier amplitude:</p>
@@ -73,7 +73,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 <div class="callout">
     <div class="grid">
         <div><h3>Warming up exercise</h3>
-            Consider the signal \(m(t)\) shown below, and let \(x(t)=\cos(2\pi f_c t+\phi(t))\) where \(\phi(t)=2\pi\int_{-\infty}^tm(\tau)d\tau\). 
+            Consider the signal \(m(t)\) shown in the figure, and let \(x(t)=\cos(2\pi f_c t+\phi(t))\) where \(\phi(t)=2\pi\int_{-\infty}^tm(\tau)d\tau\). 
 Plot \(\phi(t)\) and \(x(t)\).
         </div>
         <div class="diagram" style="width:100%; min-width:0; overflow:hidden; padding:6px; display:flex; justify-content:center; background:#f1f5f9;">
@@ -89,7 +89,7 @@ Plot \(\phi(t)\) and \(x(t)\).
               </defs>
           
               <!-- Light background surrounding the plot -->
-              <rect x="0" y="0" width="620" height="310" fill="#f1f5f9"/>
+              <rect x="0" y="0" width="620" height="310" fill="#d1f2ff"/>
           
               <!-- Black plotting area -->
               <rect x="70" y="30" width="510" height="220"
@@ -163,17 +163,44 @@ Plot \(\phi(t)\) and \(x(t)\).
 
 </section>
 
-<section id="angle"><h2><small>02</small> Angle modulation</h2>
-<div class="eq">\[x(t)=A_c\cos\left(2\pi f_ct+\phi(t)\right)\]</div>
-<p>The instantaneous phase is \(2\pi f_ct+\phi(t)\). Differentiating the phase and dividing by \(2\pi\) gives the instantaneous frequency:</p>
-<div class="eq">\[f_i(t)=\frac{1}{2\pi}\frac{d}{dt}\left[2\pi f_ct+\phi(t)\right]=f_c+\frac{1}{2\pi}\frac{d\phi(t)}{dt}\]</div>
-<p>The frequency deviation is therefore</p><div class="eq">\[\Delta f(t)=\frac{1}{2\pi}\frac{d\phi(t)}{dt}.\]</div>
-<div class="grid"><div class="tile"><h3>Phase modulation</h3>\[\phi_{PM}(t)=k_pm(t)\]<p>The phase deviation is proportional to the message amplitude.</p></div><div class="tile"><h3>Frequency modulation</h3>\[\Delta f_{FM}(t)=k_fm(t)\]<p>The frequency deviation is proportional to the message amplitude.</p></div></div>
+<section id="angle"><h2><small>2</small> Angle modulation</h2>
+
+<div class="card"><h3>What is angle modulation?</h3>
+    The general expression of an angle modulated signal is \(x(t)=A_c\cos\left(2\pi f_ct+\phi(t)\right)\) where \(\phi(t)\) is a
+    time varying phase that depends on a message signal \(m(t)\).
+</div>
+
+<div class="card"><h3>Instantaneous phase and frequency</h3>
+    <div class="eq">The <b>instantaneous phase</b> of \(x(t)\) is \(2\pi f_ct+\phi(t)\).</div>
+    <p class="sub">It is the angle of the cosine at a given time instance \(t\).</p>
+    <div class="eq">The <b>instantaneous frequency</b> of \(x(t)\) is 
+        \[\frac{1}{2\pi}\frac{d}{dt}(2\pi f_c t+\phi(t))=f_c+\frac{1}{2\pi}\frac{d}{dt}\phi(t).\]</div>
+    <p class="sub">The instanteous frequency of a sinusoidal signal is the variation of its phase with respect to time.</p>
+</div>
+
+<div class="card"><h3>Frequency deviation</h3>
+    <p>We call the term \(\frac{1}{2\pi}\frac{d}{dt}\phi(t)\) the frequency deviation, denoted \(\Delta_f(t)\).</p>
+    <p class="sub">It is the deviation from the nominal frequency \(f_c\).</p>
+</div>
+
+<div clas="card"><h3>Relation to PM and FM</h3>
+    <div class="grid">
+        <div class="tile"> In <b>phase modulation (PM),</b> the instantaneous phase is 
+            proportional to the message: \(\phi(t)=k_pm(t)\), where \(k_p\) is the <b>phase deviation constant.</b>
+        </div>
+        <div class="tile"> In <b>frequency modulation (FM),</b> the frequency deviation is
+            proportional to the message: \(\Delta_f(t)=k_fm(t)\), wher \(k_f\) is the <b>frequency deviation constant.</b>
+        </div>
+        <p class="sub">Note that this means that while \(\phi(t)=k_p m(t)\) under PM, 
+            \(\phi(t)=2\pi k_f\int_{-\infty}^t m(\tau)d\tau\) under FM.</p>
+    </div>
+</div>
+
 <p>Combining these definitions gives the phase term for either type of angle modulation:</p><div class="eq">\[\phi(t)=\begin{cases}k_pm(t),&\text{PM},\\[3pt]2\pi k_f\displaystyle\int_{-\infty}^{t}m(\tau)\,d\tau,&\text{FM}.\end{cases}\]</div>
 <div class="wd" id="angleDemo"><div class="cap">Interactive 7.1</div><h3>Compare AM, FM, and PM waveforms</h3><p>Change the message frequency and modulation strength. Notice that AM changes the envelope, while FM and PM preserve the carrier amplitude.</p><div class="ctl"><label>Modulation type<select id="angleType"><option value="fm">Frequency modulation (FM)</option><option value="pm">Phase modulation (PM)</option><option value="am">Amplitude modulation (AM)</option></select></label><label>Message frequency, \(f_m\): <output id="angleFmVal">1.0 Hz</output><input id="angleFm" type="range" min="0.3" max="2" step="0.1" value="1"></label><label>Modulation strength: <output id="angleBetaVal">2.0</output><input id="angleBeta" type="range" min="0.2" max="6" step="0.1" value="2"></label></div><canvas id="angleCanvas" width="900" height="330"></canvas><div class="readout" id="angleReadout"></div><p class="note">The carrier frequency and time window are fixed so that the effect of changing the message and modulation strength is easy to compare.</p></div>
 </section>
 
-<section id="fm"><h2><small>03</small> Frequency modulation (FM)</h2>
+<section id="fm"><h2><small>3</small> Frequency modulation (FM)</h2>
 <div class="eq">\[x_{FM}(t)=A_c\cos\left(2\pi f_ct+2\pi k_f\int_{-\infty}^{t}m(\tau)\,d\tau\right)\]</div>
 <p>For FM, the instantaneous frequency and frequency deviation are</p><div class="eq">\[f_i(t)=f_c+k_fm(t),\qquad \Delta f(t)=k_fm(t).\]</div>
 <p>The maximum frequency deviation is</p><div class="eq">\[\Delta f_{\max}=k_f\max_t|m(t)|.\]</div>
@@ -183,7 +210,7 @@ Plot \(\phi(t)\) and \(x(t)\).
 <div class="wd" id="activityDemo"><div class="cap">Interactive 7.3 · Slide activity</div><h3>From a piecewise message to phase and FM waveform</h3><p>Use the piecewise message from the lecture activity: \(m(t)=1\) for \(0\leq t&lt;1\), \(m(t)=-1\) for \(1\leq t&lt;2\), and zero otherwise. Plot \(\phi(t)=2\pi\int_{-\infty}^{t}m(\tau)d\tau\) and \(x(t)=\cos(10\pi t+\phi(t))\).</p><canvas id="activityCanvas" width="900" height="430"></canvas><div class="btn-row"><button id="activityRun">▶ Play</button><button class="secondary" id="activityReset">Reset</button></div><p class="note" id="activityTime">Simulation time: 0.00 s</p></div>
 </section>
 
-<section id="spectrum"><h2><small>04</small> FM spectrum and Bessel functions</h2>
+<section id="spectrum"><h2><small>4</small> FM spectrum and Bessel functions</h2>
 <p>The exact FM spectrum contains infinitely many sidebands. For a sinusoidal message, it can be described using Bessel functions of the first kind, \(J_n(\beta_f)\).</p>
 <div class="eq">\[J_n(\beta)=\frac{1}{2\pi}\int_0^{2\pi}e^{j(\beta\sin u-nu)}\,du\]</div>
 <p>Useful properties include</p><div class="eq">\[J_{-n}(\beta)=(-1)^nJ_n(\beta),\qquad \sum_{n=-\infty}^{\infty}J_n^2(\beta)=1.\]</div>
@@ -194,13 +221,13 @@ Plot \(\phi(t)\) and \(x(t)\).
 <div class="grid"><div class="tile"><h3>Narrowband FM</h3><p>When \(\beta_f\ll1\), the carrier and first pair of sidebands dominate:</p><div class="eq">\[x(t)\approx A_c\cos(2\pi f_ct)+\frac{A_c\beta_f}{2}\left[\cos 2\pi(f_c+f_m)t-\cos 2\pi(f_c-f_m)t\right].\]</div><p>The effective bandwidth is approximately \(2f_m\), but narrowband FM offers limited noise-immunity improvement over AM.</p></div><div class="tile"><h3>Wideband FM</h3><p>When \(\beta_f\gg1\), many sideband pairs carry significant power. The occupied bandwidth is much larger than for narrowband FM.</p><p>Commercial FM broadcasting is a common wideband-FM application.</p></div></div>
 </section>
 
-<section id="bandwidth"><h2><small>05</small> Effective bandwidth and Carson's rule</h2>
+<section id="bandwidth"><h2><small>5</small> Effective bandwidth and Carson's rule</h2>
 <p>For a sinusoidal message, an effective bandwidth containing approximately 98% of the signal power is</p><div class="eq">\[B\approx2(\beta_f+1)f_m=2(\Delta f_{\max}+f_m).\]</div>
 <p>For an arbitrary message with bandwidth \(W\), Carson's rule gives</p><div class="eq">\[B\approx2(\beta_f+1)W,\qquad \beta_f=\frac{k_f\max_t|m(t)|}{W}=\frac{\Delta f_{\max}}{W}.\]</div>
 <div class="wd" id="carsonDemo"><div class="cap">Interactive 7.5</div><h3>Carson's rule calculator</h3><p>Change the message bandwidth and peak frequency deviation. The result updates the modulation index and estimated FM bandwidth.</p><div class="ctl"><label>Message bandwidth, \(W\): <output id="carsonWVal">3.0 kHz</output><input id="carsonW" type="range" min="0.5" max="10" step="0.5" value="3"></label><label>Peak frequency deviation, \(\Delta f_{\max}\): <output id="carsonDevVal">15 kHz</output><input id="carsonDev" type="range" min="1" max="75" step="1" value="15"></label></div><canvas id="carsonCanvas" width="900" height="230"></canvas><div class="readout" id="carsonReadout"></div><p class="note">Narrowband FM has \(\beta_f\ll1\); wideband FM has \(\beta_f\gg1\). In practice, broadcast FM commonly uses a peak deviation of 75 kHz and channel spacing of 200 kHz.</p></div>
 </section>
 
-<section id="generation"><h2><small>06</small> Implementation of an FM modulator</h2>
+<section id="generation"><h2><small>6</small> Implementation of an FM modulator</h2>
 <h3>Direct method: voltage-controlled oscillator</h3><p>A voltage-controlled oscillator (VCO) changes its oscillation frequency according to an applied voltage. One implementation uses a varactor diode whose capacitance changes with the message signal.</p>
 <div class="diagram"><svg class="mod" viewBox="0 0 620 150" style="display:block;width:100%;max-width:620px;height:auto;margin:auto" role="img" aria-label="Direct FM generation using a voltage-controlled oscillator"><defs><marker id="vcoArrow" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/></marker></defs><foreignObject x="0" y="45" width="70" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(m(t)\)</div></foreignObject><path class="ln" d="M70 62H190" marker-end="url(#vcoArrow)"/><rect class="node" x="190" y="35" width="170" height="54" rx="5"/><foreignObject x="190" y="35" width="170" height="54"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">Voltage-controlled oscillator</div></foreignObject><path class="ln" d="M360 62H500" marker-end="url(#vcoArrow)"/><foreignObject x="500" y="45" width="115" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(x_{FM}(t)\)</div></foreignObject><foreignObject x="210" y="105" width="130" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13px">frequency follows \(m(t)\)</div></foreignObject></svg></div>
 <p>For the LC tuning circuit, let \(C(t)=C_a+k_vm(t)\). Its resonance frequency is</p><div class="eq">\[f(t)=\frac{1}{2\pi\sqrt{L(C_a+k_vm(t))}}=\frac{f_c}{\sqrt{1+\frac{k_v}{C_a}m(t)}}.\]</div>
@@ -210,7 +237,7 @@ Plot \(\phi(t)\) and \(x(t)\).
 <p>A frequency multiplier changes</p><div class="eq">\[A_c\cos(2\pi f_ct+\phi(t))\quad\longrightarrow\quad A_c\cos(2\pi nf_ct+n\phi(t)).\]</div><p>Thus, the carrier frequency and phase deviation are both multiplied by \(n\). A mixer and bandpass filter can then shift the signal to a desired center frequency.</p>
 </section>
 
-<section id="demodulation"><h2><small>07</small> FM demodulation</h2>
+<section id="demodulation"><h2><small>7</small> FM demodulation</h2>
 <h3>Frequency discriminator</h3><p>A frequency discriminator converts frequency variations into amplitude variations. A differentiator produces</p><div class="eq">\[\frac{dx(t)}{dt}=-A_c\left(2\pi f_c+2\pi k_fm(t)\right)\sin\left(2\pi f_ct+2\pi k_f\int_{-\infty}^{t}m(\tau)\,d\tau\right).\]</div><p>The amplitude now depends on the message. An AM envelope detector can recover the message from this differentiated signal.</p>
 <div class="diagram"><svg class="mod" viewBox="0 0 650 145" style="display:block;width:100%;max-width:650px;height:auto;margin:auto" role="img" aria-label="Frequency discriminator block diagram"><defs><marker id="discArrow" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/></marker></defs><foreignObject x="0" y="43" width="65" height="35"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(x(t)\)</div></foreignObject><path class="ln" d="M65 60H125" marker-end="url(#discArrow)"/><rect class="node" x="125" y="34" width="105" height="52" rx="5"/><foreignObject x="125" y="34" width="105" height="52"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">Differentiator \(d/dt\)</div></foreignObject><path class="ln" d="M230 60H300" marker-end="url(#discArrow)"/><rect class="node" x="300" y="34" width="145" height="52" rx="5"/><foreignObject x="300" y="34" width="145" height="52"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">AM demodulator</div></foreignObject><path class="ln" d="M445 60H520" marker-end="url(#discArrow)"/><foreignObject x="520" y="43" width="120" height="35"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\hat m(t)\)</div></foreignObject></svg></div>
 <h3>Phase-locked loop (PLL)</h3><p>A PLL is a feedback loop that generates a carrier whose phase tracks the input. It contains a phase comparator, a loop filter, and a voltage-controlled oscillator.</p>
@@ -221,14 +248,14 @@ Plot \(\phi(t)\) and \(x(t)\).
 <div class="wd" id="pllDemo"><div class="cap">Interactive 7.6</div><h3>Conceptual PLL tracking</h3><p>Change the loop response to see how well the recovered output follows the message. A slower loop smooths rapid changes but introduces more tracking error.</p><div class="ctl"><label>Loop response: <output id="pllSpeedVal">5.0</output><input id="pllSpeed" type="range" min="1" max="20" step="0.5" value="5"></label><label>Message frequency: <output id="pllFreqVal">1.0 Hz</output><input id="pllFreq" type="range" min="0.2" max="4" step="0.1" value="1"></label></div><canvas id="pllCanvas" width="900" height="300"></canvas><div class="readout" id="pllReadout"></div><p class="note">This is a first-order tracking illustration, not a component-level PLL circuit simulation.</p></div>
 </section>
 
-<section id="pm"><h2><small>08</small> Phase modulation and its relation to FM</h2>
+<section id="pm"><h2><small>8</small> Phase modulation and its relation to FM</h2>
 <p>In PM, the phase deviation is proportional to the message:</p><div class="eq">\[x_{PM}(t)=A_c\cos\left(2\pi f_ct+k_pm(t)\right).\]</div>
 <p>Since FM integrates the message before applying it as phase deviation, FM and PM can be implemented using one another:</p>
 <div class="grid"><div class="tile"><h3>FM from a PM modulator</h3><p>Integrate the message, then apply it to a PM modulator.</p><div class="eq">\[m(t)\longrightarrow\int_{-\infty}^{t}m(\tau)d\tau\longrightarrow\text{PM mod.}\longrightarrow\text{FM signal}\]</div></div><div class="tile"><h3>PM from an FM modulator</h3><p>Differentiate the message, then apply it to an FM modulator.</p><div class="eq">\[m(t)\longrightarrow\frac{d}{dt}\longrightarrow\text{FM mod.}\longrightarrow\text{PM signal}\]</div></div></div>
 <p>Equivalently, feeding \(dm(t)/dt\) into an FM modulator produces a phase term proportional to \(m(t)\), which is PM.</p>
 </section>
 
-<section id="quiz"><h2><small>09</small> Self-assessment</h2><p>Check your understanding of angle modulation, FM spectra, bandwidth, and demodulation.</p>
+<section id="quiz"><h2><small>9</small> Self-assessment</h2><p>Check your understanding of angle modulation, FM spectra, bandwidth, and demodulation.</p>
 <div class="quiz-grid" id="fmQuiz">
 <div class="quiz-card"><h3>Question 1</h3><fieldset class="quiz-question"><legend>For FM, which quantity is proportional to the message signal?</legend><label class="quiz-option"><input type="radio" name="q1" value="a"> Carrier amplitude</label><label class="quiz-option"><input type="radio" name="q1" value="b"> Instantaneous frequency deviation</label><label class="quiz-option"><input type="radio" name="q1" value="c"> Carrier phase directly</label></fieldset><p class="quiz-feedback" id="f1"></p></div>
 <div class="quiz-card"><h3>Question 2</h3><fieldset class="quiz-question"><legend>For a sinusoidal message, the FM modulation index is</legend><label class="quiz-option"><input type="radio" name="q2" value="a"> \(k_fa f_m\)</label><label class="quiz-option"><input type="radio" name="q2" value="b"> \(k_fa/f_m\)</label><label class="quiz-option"><input type="radio" name="q2" value="c"> \(f_c/f_m\)</label></fieldset><p class="quiz-feedback" id="f2"></p></div>
