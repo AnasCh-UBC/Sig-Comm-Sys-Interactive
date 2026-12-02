@@ -199,8 +199,24 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     </div>
 </div>
 
-<p>Combining these definitions gives the phase term for either type of angle modulation:</p><div class="eq">\[\phi(t)=\begin{cases}k_pm(t),&\text{PM},\\[3pt]2\pi k_f\displaystyle\int_{-\infty}^{t}m(\tau)\,d\tau,&\text{FM}.\end{cases}\]</div>
-<div class="wd" id="angleDemo"><div class="cap">Interactive 7.1</div><h3>Compare AM, FM, and PM waveforms</h3><p>Change the message frequency and modulation strength. Notice that AM changes the envelope, while FM and PM preserve the carrier amplitude.</p><div class="ctl"><label>Modulation type<select id="angleType"><option value="fm">Frequency modulation (FM)</option><option value="pm">Phase modulation (PM)</option><option value="am">Amplitude modulation (AM)</option></select></label><label>Message frequency, \(f_m\): <output id="angleFmVal">1.0 Hz</output><input id="angleFm" type="range" min="0.3" max="2" step="0.1" value="1"></label><label>Modulation strength: <output id="angleBetaVal">2.0</output><input id="angleBeta" type="range" min="0.2" max="6" step="0.1" value="2"></label></div><canvas id="angleCanvas" width="900" height="330"></canvas><div class="readout" id="angleReadout"></div><p class="note">The carrier frequency and time window are fixed so that the effect of changing the message and modulation strength is easy to compare.</p></div>
+<div class="wd" id="angleDemo">
+    <div class="cap">Interactive 7.1</div><h3>Compare AM, FM, and PM waveforms</h3>
+    <p class="sub">Change the message frequency and modulation strength. 
+        Notice that AM changes the envelope, while FM and PM preserve the carrier amplitude.</p>
+    <div class="ctl"><label>Modulation type<select id="angleType">
+        <option value="fm">Frequency modulation (FM)</option>
+        <option value="pm">Phase modulation (PM)</option>
+        <option value="am">Amplitude modulation (AM)</option></select></label>
+        <label>Message frequency, \(f_m\): <output id="angleFmVal">1.0 Hz</output>
+            <input id="angleFm" type="range" min="0.3" max="2" step="0.1" value="1"></label>
+        <label>Modulation strength: <output id="angleBetaVal">2.0</output>
+            <input id="angleBeta" type="range" min="0.2" max="6" step="0.1" value="2"></label>
+    </div>
+    <canvas id="angleCanvas" width="900" height="330"></canvas>
+    <div class="readout" id="angleReadout"></div>
+    <p class="note">The carrier frequency and time window are fixed so that the effect of changing the message
+        and modulation strength is easy to compare.</p>
+</div>
 </section>
 
 <section id="fm"><h2><small>3</small> Frequency modulation (FM)</h2>
@@ -279,7 +295,30 @@ function trace(ctx,fn,a,b,n,X,Y,color,width=2.3,clipTop=0,clipBottom=10000){ctx.
 function drawStacked(canvas,rows){const {c,w,h}=setup(canvas),gap=16,top=20,bottom=43,rh=(h-top-bottom-gap*(rows.length-1))/rows.length;rows.forEach((r,i)=>{const y=top+i*(rh+gap),p=panel(c,w,h,y,rh? h-(y+rh):bottom);p.t=y;p.b=y+rh-22;p.ph=rh-22;const g=axes(c,w,h,p,r.x0,r.x1,r.y0,r.y1,r.xt||8,r.yt||4,r.xlab,r.ylab,i===rows.length-1,i===rows.length-1);trace(c,r.fn,r.x0,r.x1,1200,g.X,g.Y,r.color,2.3,p.t,p.b);if(r.label){c.fillStyle=r.color;c.font='bold 13px Arial';c.textAlign='left';c.fillText(r.label,p.l+8,p.t+15);}});}
 function readout(el,html){el.innerHTML=html;if(window.MathJax?.typesetPromise)MathJax.typesetPromise([el]);}
 // Angle modulation comparison
-function updateAngle(){const type=$('angleType').value,fm=+$('angleFm').value,beta=+$('angleBeta').value; $('angleFmVal').textContent=fm.toFixed(1)+' Hz';$('angleBetaVal').textContent=beta.toFixed(1);const fc=8,t0=0,t1=2;let phase,amp,fi;if(type==='fm'){phase=t=>TAU*fc*t+beta*Math.sin(TAU*fm*t);amp=()=>1;fi=t=>fc+beta*fm*Math.cos(TAU*fm*t);}else if(type==='pm'){phase=t=>TAU*fc*t+beta*Math.cos(TAU*fm*t);amp=()=>1;fi=t=>fc-beta*fm*Math.sin(TAU*fm*t);}else{phase=t=>TAU*fc*t;amp=t=>1+Math.min(.85,beta/6)*Math.cos(TAU*fm*t);fi=()=>fc;}const {c,w,h}=setup($('angleCanvas')),p=panel(c,w,h,28,40),g=axes(c,w,h,p,t0,t1,-1.7,1.7,8,4,'t (s)','Amplitude');trace(c,t=>amp(t)*Math.cos(phase(t)),t0,t1,2400,g.X,g.Y,colors.cyan,2.2,p.t,p.b);trace(c,t=>Math.cos(TAU*fm*t),t0,t1,1000,g.X,g.Y,colors.orange,1.7,p.t,p.b);c.fillStyle=colors.cyan;c.font='13px Arial';c.textAlign='left';c.fillText(type.toUpperCase()+' signal',p.l+8,p.t+15);c.fillStyle=colors.orange;c.fillText('message (scaled)',p.l+150,p.t+15);readout($('angleReadout'),`<span>Carrier frequency: <b>${fc.toFixed(1)} Hz</b></span><span>Message frequency: <b>${fm.toFixed(1)} Hz</b></span><span>Mode: <b>${type.toUpperCase()}</b></span>`);}
+function updateAngle(){const type=$('angleType').value,fm=+$('angleFm').value,beta=+$('angleBeta').value; $('angleFmVal').textContent=fm.toFixed(1)+' Hz';$('angleBetaVal').textContent=beta.toFixed(1);const fc=8,t0=0,t1=2;let phase,amp,fi;if(type==='fm'){phase=t=>TAU*fc*t+beta*Math.sin(TAU*fm*t);amp=()=>1;fi=t=>fc+beta*fm*Math.cos(TAU*fm*t);}else if(type==='pm'){phase=t=>TAU*fc*t+beta*Math.cos(TAU*fm*t);amp=()=>1;fi=t=>fc-beta*fm*Math.sin(TAU*fm*t);}else{phase=t=>TAU*fc*t;amp=t=>1+Math.min(.85,beta/6)*Math.cos(TAU*fm*t);fi=()=>fc;}const {c,w,h}=setup($('angleCanvas')),p=panel(c,w,h,28,40),g=axes(c,w,h,p,t0,t1,-1.7,1.7,8,4,'t (s)','Amplitude');trace(c,t=>amp(t)*Math.cos(phase(t)),t0,t1,2400,g.X,g.Y,colors.cyan,2.2,p.t,p.b);trace(c,t=>Math.cos(TAU*fm*t),t0,t1,1000,g.X,g.Y,colors.orange,1.7,p.t,p.b);c.fillStyle=colors.cyan;c.font='13px Arial';c.textAlign='left';c.fillText(type.toUpperCase()+' signal',p.l+8,p.t+15);c.fillStyle=colors.orange;c.fillText('message (scaled)',p.l+150,p.t+15);
+const messageEq = `m(t) = \\cos(2\\pi ${fm.toFixed(1)}t)`;
+
+let signalEq;
+if(type === 'fm'){
+  signalEq = `x_{FM}(t) = \\cos\\left(2\\pi(${fc})t + ${beta.toFixed(1)}\\sin(2\\pi(${fm.toFixed(1)})t)\\right)`;
+}else if(type === 'pm'){
+  signalEq = `x_{PM}(t) = \\cos\\left(2\\pi(${fc})t + ${beta.toFixed(1)}\\cos(2\\pi(${fm.toFixed(1)})t)\\right)`;
+}else{
+  const mu = Math.min(.85,beta/6);
+  signalEq = `x_{AM}(t) = \\left[1 + ${mu.toFixed(2)}\\cos(2\\pi(${fm.toFixed(1)})t)\\right]\\cos(2\\pi(${fc})t)`;
+}
+
+readout($('angleReadout'),`
+  <div><b>Message signal:</b> \\(${messageEq}\\)</div>
+  <div><b>Modulated signal:</b> \\(${signalEq}\\)</div>
+  <span>Carrier frequency: <b>${fc.toFixed(1)} Hz</b></span>
+  <span>Message frequency: <b>${fm.toFixed(1)} Hz</b></span>
+  <span>Mode: <b>${type.toUpperCase()}</b></span>
+`);
+if(window.MathJax?.typesetPromise){
+  MathJax.typesetPromise([$('angleReadout')]);
+}
+}
 ['angleType','angleFm','angleBeta'].forEach(id=>$(id).addEventListener('input',updateAngle));updateAngle();
 // FM time plots
 function updateFM(){const a=+$('fmA').value,fm=+$('fmFm').value,k=+$('fmK').value,fc=+$('fmFc').value,beta=k*a/fm,dev=k*a;[['fmAVal',a.toFixed(1)],['fmFmVal',fm.toFixed(2)+' Hz'],['fmKVal',k.toFixed(1)+' Hz/unit'],['fmFcVal',fc.toFixed(1)+' Hz']].forEach(([id,v])=>$(id).textContent=v);const t0=0,t1=2/fm;drawStacked($('fmCanvas'),[{x0:t0,x1:t1,y0:-1.6,y1:1.6,fn:t=>a*Math.cos(TAU*fm*t),color:colors.green,xlab:'t (s)',ylab:'m(t)',label:'Message signal'},{x0:t0,x1:t1,y0:fc-dev-1,y1:fc+dev+1,fn:t=>fc+k*a*Math.cos(TAU*fm*t),color:colors.orange,xlab:'t (s)',ylab:'fᵢ(t) (Hz)',label:'Instantaneous frequency'},{x0:t0,x1:t1,y0:-1.5,y1:1.5,fn:t=>Math.cos(TAU*fc*t+beta*Math.sin(TAU*fm*t)),color:colors.cyan,xlab:'t (s)',ylab:'x(t)',label:'FM waveform'}]);readout($('fmReadout'),`<span>Peak deviation: <b>${dev.toFixed(2)} Hz</b></span><span>Modulation index: <b>β = ${beta.toFixed(2)}</b></span><span>Frequency range: <b>${(fc-dev).toFixed(2)}–${(fc+dev).toFixed(2)} Hz</b></span>`);}
