@@ -595,21 +595,21 @@ function drawActivity() {
       fn: msg,
       y0: -1.3,
       y1: 1.3,
-      label: 'Message m(t)',
+      label: 'm(t)',
       color: colors.green
     },
     {
       fn: phaseAct,
       y0: -0.5,
       y1: TAU*actK + 0.5,
-      label: 'Phase φ(t) (rad)',
+      label: 'φ(t) (rad)',
       color: colors.orange
     },
     {
       fn: t => Math.cos(TAU*actFc*t + phaseAct(t)),
       y0: -1.3,
       y1: 1.3,
-      label: 'FM waveform x(t)',
+      label: 'x(t)',
       color: colors.cyan
     }
   ];
