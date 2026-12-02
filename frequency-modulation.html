@@ -311,16 +311,39 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
         <label>\(k_f\): <output id="fmKVal">3.0 Hz/unit</output><input id="fmK" type="range" min="0.5" max="8" step="0.1" value="3"></label>
         <label>\(f_c\): <output id="fmFcVal">8 Hz</output><input id="fmFc" type="range" min="5" max="14" step="0.5" value="8"></label>
     </div>
-    <canvas id="fmCanvas" width="900" height="410"></canvas>
+    <canvas id="fmCanvas" width="900" height="350"></canvas>
     <div class="readout" id="fmReadout"></div>
 </div>
 
 <!--<div class="card"><h3>Worked example</h3><p>Let \(m(t)=\cos(\pi t)\), \(k_f=3\), and \(f_c=5\) Hz. Then \(f_m=0.5\) Hz and</p><div class="eq">\[\Delta f(t)=3\cos(\pi t),\qquad f_i(t)=5+3\cos(\pi t).\]</div><p>The instantaneous frequency varies between 2 Hz and 8 Hz, while the amplitude of \(x(t)\) remains constant.</p></div>
 -->
 <div class="wd" id="activityDemo">
-    <div class="cap">Interactive 7.3 · Slide activity</div><h3>From a square-wave message to phase and FM waveform</h3>
-    <p class="sub">This shows the solution of the warming up exercise.</p>
-    <canvas id="activityCanvas" width="900" height="430"></canvas><div class="btn-row"><button id="activityRun">▶ Play</button><button class="secondary" id="activityReset">Reset</button></div><p class="note" id="activityTime">Simulation time: 0.00 s</p></div>
+    <div class="cap">Interactive 7.3 · Slide activity</div>
+    <h3>From a square-wave message to phase and FM waveform</h3>
+    <p class="sub">Explore how the frequency deviation constant and carrier frequency affect the FM signal.</p>
+  
+    <div class="ctl">
+      <label>
+        \(k_f\): <output id="actKVal">1.0 Hz/unit</output>
+        <input id="actK" type="range" min="0.5" max="3" step="0.1" value="1">
+      </label>
+      <label>
+        \(f_c\): <output id="actFcVal">5.0 Hz</output>
+        <input id="actFc" type="range" min="2" max="12" step="0.5" value="5">
+      </label>
+    </div>
+  
+    <canvas id="activityCanvas" width="900" height="430"></canvas>
+  
+    <div class="btn-row">
+      <button id="activityRun">▶ Play</button>
+      <button class="secondary" id="activityReset">Reset</button>
+    </div>
+  
+    <p class="note" id="activityTime">Simulation time: 0.00 s</p>
+  
+    <div class="readout" id="activityEquation"></div>
+  </div>
 </section>
 
 <section id="spectrum"><h2><small>4</small> FM spectrum and Bessel functions</h2>
@@ -477,35 +500,88 @@ function msg(t) {
   return t >= 0 && t < 1 ? 1 : t >= 1 && t < 2 ? -1 : 0;
 }
 
-function phaseAct(t) {
+// Integral of the message signal from 0 to t.
+function integralAct(t) {
   if (t <= 0) return 0;
-  if (t < 1) return TAU * t;
-  if (t < 2) return TAU * (2 - t);
+  if (t < 1) return t;
+  if (t < 2) return 2 - t;
   return 0;
+}
+
+// FM phase deviation: 2π kf ∫m(τ)dτ
+function phaseAct(t) {
+  return TAU * actK * integralAct(t);
+}
+
+function updateActivityEquation() {
+  actK = +$('actK').value;
+  actFc = +$('actFc').value;
+
+  $('actKVal').textContent = actK.toFixed(1) + ' Hz/unit';
+  $('actFcVal').textContent = actFc.toFixed(1) + ' Hz';
+
+  const eq = $('activityEquation');
+
+  if (window.MathJax?.typesetClear) {
+    MathJax.typesetClear([eq]);
+  }
+
+  eq.innerHTML = `
+    <div><b>Message signal:</b>
+      \\[
+        m(t)=
+        \\begin{cases}
+        1, & 0\\leq t<1\\\\
+        -1, & 1\\leq t<2\\\\
+        0, & \\text{otherwise}
+        \\end{cases}
+      \\]
+    </div>
+    <div><b>FM signal:</b>
+      \\[
+        x(t)=\\cos\\left(
+        2\\pi(${actFc.toFixed(1)})t+
+        2\\pi(${actK.toFixed(1)})
+        \\int_0^t m(\\tau)\\,d\\tau
+        \\right)
+      \\]
+    </div>
+    <div><b>Peak frequency deviation:</b>
+      \\(\\Delta f_{\\max}=k_f= ${actK.toFixed(1)}\\;\\text{Hz}\\)
+    </div>
+  `;
+
+  if (window.MathJax?.typesetPromise) {
+    MathJax.typesetPromise([eq]);
+  }
 }
 
 function drawActivity() {
   const canvas = $('activityCanvas');
   const {c,w,h} = setup(canvas);
+
   const gap = 12, top = 18, bottom = 38;
   const rh = (h - top - bottom - 2*gap) / 3;
 
   const rows = [
     {
       fn: msg,
-      y0: -1.3, y1: 1.3,
+      y0: -1.3,
+      y1: 1.3,
       label: 'Message m(t)',
       color: colors.green
     },
     {
       fn: phaseAct,
-      y0: -0.5, y1: TAU + 0.5,
+      y0: -0.5,
+      y1: TAU*actK + 0.5,
       label: 'Phase φ(t) (rad)',
       color: colors.orange
     },
     {
-      fn: t => Math.cos(10*PI*t + phaseAct(t)),
-      y0: -1.3, y1: 1.3,
+      fn: t => Math.cos(TAU*actFc*t + phaseAct(t)),
+      y0: -1.3,
+      y1: 1.3,
       label: 'FM waveform x(t)',
       color: colors.cyan
     }
@@ -513,6 +589,7 @@ function drawActivity() {
 
   rows.forEach((r,i) => {
     const y = top + i*(rh+gap);
+
     const p = {
       l: 62,
       r: w-18,
@@ -523,13 +600,14 @@ function drawActivity() {
     };
 
     const g = axes(
-      c,w,h,p,0,2,r.y0,r.y1,4,4,
+      c,w,h,p,0,2,
+      r.y0,r.y1,4,4,
       't (s)',r.label,i===2,i===2
     );
 
-    // Draw only the portion of the signal reached by simulation time.
+    // Progressively trace the signal up to the current time.
     if (actTime > 0) {
-      const samples = Math.max(2, Math.ceil(1400*actTime/2));
+      const samples = Math.max(2,Math.ceil(2400*actTime/2));
 
       trace(
         c,r.fn,
@@ -540,7 +618,7 @@ function drawActivity() {
         p.t,p.b
       );
 
-      // Mark the current endpoint of the traced signal.
+      // Endpoint marker.
       const px = g.X(actTime);
       const py = g.Y(r.fn(actTime));
 
@@ -550,7 +628,7 @@ function drawActivity() {
       c.fill();
     }
 
-    // Current simulation-time marker, shared by all three plots.
+    // Shared simulation-time cursor.
     c.strokeStyle = '#ffffff';
     c.lineWidth = 1;
     c.setLineDash([5,4]);
@@ -574,7 +652,7 @@ function activityLoop(ts) {
   if (!actRun) return;
 
   if (last) {
-    // 12 seconds of real time for the 2-second simulation.
+    // 12 seconds for the complete 2-second simulation.
     actTime = Math.min(2,actTime+(ts-last)/6000);
   }
 
@@ -612,6 +690,16 @@ $('activityReset').addEventListener('click',() => {
   drawActivity();
 });
 
+let actK = 1, actFc = 5;
+
+['actK','actFc'].forEach(id => {
+  $(id).addEventListener('input',() => {
+    updateActivityEquation();
+    drawActivity();
+  });
+});
+
+updateActivityEquation();
 drawActivity();
 // Bessel J_n via convergent series
 function besselJ(n,x){let term=Math.pow(x/2,n)/factorial(n),sum=term;for(let k=1;k<100;k++){term*=-(x*x/4)/(k*(k+n));sum+=term;if(Math.abs(term)<1e-14)break;}return sum;}function factorial(n){let v=1;for(let i=2;i<=n;i++)v*=i;return v;}function updateSpectrum(){const beta=+$('specBeta').value,N=+$('specN').value;$('specBetaVal').textContent=beta.toFixed(1);$('specNVal').textContent=N;const {c,w,h}=setup($('spectrumCanvas')),p=panel(c,w,h,25,48),xmin=-N-.8,xmax=N+.8,ymax=1.08,g=axes(c,w,h,p,xmin,xmax,-ymax,ymax,2*N,4,'Sideband order n','A_c Jₙ(β)');c.strokeStyle=colors.cyan;c.lineWidth=2;for(let n=-N;n<=N;n++){const v=(n<0?(((-n)%2)?-1:1)*besselJ(-n,beta):besselJ(n,beta)),x=g.X(n),y=g.Y(v);c.beginPath();c.moveTo(x,g.Y(0));c.lineTo(x,y);c.stroke();c.fillStyle=colors.orange;c.beginPath();c.arc(x,y,3.5,0,TAU);c.fill();}c.fillStyle=colors.tick;c.font='12px Arial';c.textAlign='left';c.fillText('Normalized line spectrum (f = f_c + n f_m)',p.l+8,p.t+14);let power=0;for(let n=-N;n<=N;n++){const j=n<0?(((-n)%2)?-1:1)*besselJ(-n,beta):besselJ(n,beta);power+=j*j;}readout($('spectrumReadout'),`<span>β: <b>${beta.toFixed(2)}</b></span><span>Displayed sideband orders: <b>−${N} to +${N}</b></span><span>Power in displayed lines: <b>${(100*power).toFixed(1)}%</b></span>`);}['specBeta','specN'].forEach(id=>$(id).addEventListener('input',updateSpectrum));updateSpectrum();
