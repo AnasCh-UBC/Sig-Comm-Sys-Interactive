@@ -20,20 +20,29 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 #fmDemo .ctl {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
   align-items: end;
 }
 
 #fmDemo .ctl label {
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 5px;
+  white-space: nowrap;
+}
+
+#fmDemo .ctl label output {
+  text-align: right;
+  white-space: nowrap;
 }
 
 #fmDemo .ctl input[type="range"] {
+  grid-column: 1 / -1;
   width: 100%;
   min-width: 0;
+  margin-top: 5px;
 }
 
 @media (max-width: 650px) {
