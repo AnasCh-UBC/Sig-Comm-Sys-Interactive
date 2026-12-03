@@ -347,13 +347,39 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
   </div>
 </section>
 
+
+
+
 <section id="spectrum"><h2><small>4</small> FM spectrum and Bessel functions</h2>
-<p>The exact FM spectrum contains infinitely many sidebands. For a sinusoidal message, it can be described using Bessel functions of the first kind, \(J_n(\beta_f)\).</p>
-<div class="eq">\[J_n(\beta)=\frac{1}{2\pi}\int_0^{2\pi}e^{j(\beta\sin u-nu)}\,du\]</div>
-<p>Useful properties include</p><div class="eq">\[J_{-n}(\beta)=(-1)^nJ_n(\beta),\qquad \sum_{n=-\infty}^{\infty}J_n^2(\beta)=1.\]</div>
-<p>For small modulation index, a useful approximation is \(J_n(\beta)\approx (\beta/2)^n/n!\) for nonnegative integer \(n\).</p>
-<p>For \(m(t)=a\cos(2\pi f_mt)\), the FM signal has the Fourier-series representation</p><div class="eq">\[x(t)=A_c\sum_{n=-\infty}^{\infty}J_n(\beta_f)\cos\left(2\pi(f_c+nf_m)t\right),\qquad \beta_f=\frac{k_fa}{f_m}.\]</div>
-<p>Thus spectral components occur at \(f_c\pm nf_m\), including the carrier at \(f_c\). Although the mathematical spectrum has infinitely many components, higher-order coefficients become small.</p>
+<p>The exact FM spectrum has infinite bandwidth. To simplify its analysis, 
+    we consider a sinusoidal message for which the FM spectrum can be described using Bessel 
+    functions of the first kind.</p>
+
+<div class="card"><h3>What is a Bessel function of the first kind?</h3>
+    A Bessel function of the first kind with order \(n\in\mathbb{N}\) is defined as the following integral:
+    <div class="eq">\[J_n(\beta)=\frac{1}{2\pi}\int_0^{2\pi}e^{j(\beta\sin u-nu)}\,du.\]
+    </div>
+</div>
+
+<div class="card"><h3>Some useful properties of \(J_n(\beta)\)</h3>
+    <ul>
+        <li><b>Symmetry:</b> \(J_{-n}(\beta)=(-1)^nJ_n(\beta)\).</li>
+        <li><b>Power:</b> \(\sum_{n=-\infty}^{\infty}J_n^2(\beta)=1\).</li>
+        <li><b>Small \(\beta\) approximation: For small \(\beta\), \(J_n(\beta)\approx (\beta/2)^n/n!\).</li>
+    </ul>
+    <p class="sub">These properties are useful in the analysis of the FM spectrum.</p>
+</div>
+
+<div class="card"><h3>FM spectrum for a sinusoidal message</h3>
+    <p>For \(m(t)=a\cos(2\pi f_mt)\), the FM signal has the Fourier-series representation:</p>
+    <div class="eq">
+        \[x(t)=A_c\sum_{n=-\infty}^{\infty}J_n(\beta)\cos\left(2\pi(f_c+nf_m)t\right),\qquad \beta_f=\frac{k_fa}{f_m}.\]
+    </div>
+    <p>In this case, \(x(t)\) has spectral components at \(f_c\pm nf_m\), including the carrier at \(f_c\).</p> 
+    <p class="sub">Although this spectrum contains infinitely many components, 
+        higher-order components (large \(n\)) have small Fourier coefficients and can be neglected.</p>
+</div>
+
 <div class="wd" id="spectrumDemo"><div class="cap">Interactive 7.4</div><h3>FM sidebands and Bessel coefficients</h3><p>Adjust \(\beta_f\) to see how the sideband amplitudes change. The signed stems show the coefficients \(A_cJ_n(\beta_f)\) at frequencies \(f_c+nf_m\).</p><div class="ctl"><label>Modulation index, \(\beta_f\): <output id="specBetaVal">2.0</output><input id="specBeta" type="range" min="0" max="12" step="0.1" value="2"></label><label>Maximum sideband order: <output id="specNVal">8</output><input id="specN" type="range" min="3" max="12" step="1" value="8"></label></div><canvas id="spectrumCanvas" width="900" height="360"></canvas><div class="readout" id="spectrumReadout"></div><p class="note">The plotted amplitudes are normalized to \(A_c=1\). The coefficient signs affect the phase of each cosine component.</p></div>
 <div class="grid"><div class="tile"><h3>Narrowband FM</h3><p>When \(\beta_f\ll1\), the carrier and first pair of sidebands dominate:</p><div class="eq">\[x(t)\approx A_c\cos(2\pi f_ct)+\frac{A_c\beta_f}{2}\left[\cos 2\pi(f_c+f_m)t-\cos 2\pi(f_c-f_m)t\right].\]</div><p>The effective bandwidth is approximately \(2f_m\), but narrowband FM offers limited noise-immunity improvement over AM.</p></div><div class="tile"><h3>Wideband FM</h3><p>When \(\beta_f\gg1\), many sideband pairs carry significant power. The occupied bandwidth is much larger than for narrowband FM.</p><p>Commercial FM broadcasting is a common wideband-FM application.</p></div></div>
 </section>
