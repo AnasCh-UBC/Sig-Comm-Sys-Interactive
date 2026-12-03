@@ -385,7 +385,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     <p class="sub">Adjust \(\beta\) to see how the sideband amplitudes change. Here, \(f_c=10, A_c=1\).</p>
     <div class="ctl">
         <label>Modulation index, \(\beta\): <output id="specBetaVal">2.0</output><input id="specBeta" type="range" min="0" max="12" step="0.1" value="2"></label>
-        <label>Maximum order: <output id="specNVal">8</output><input id="specN" type="range" min="3" max="12" step="1" value="8"></label>
+        <label>Maximum order: <output id="specNVal">8</output><input id="specN" type="range" min="3" max="10" step="1" value="8"></label>
     </div>
     <canvas id="spectrumCanvas" width="900" height="330"></canvas>
     <div class="readout" id="spectrumReadout"></div>
@@ -393,19 +393,20 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 </div>
 
 <div class="card"><h3>Narrowband and wideband FM</h3>
-    <div class="tile"><h3>Narrowband FM</h3>
-        <p>When \(\beta\ll1\), the carrier and first pair of sidebands dominate:</p>
-        \[x(t)\approx A_c\cos(2\pi f_ct)+\frac{A_c\beta_f}{2}\left[\cos 2\pi(f_c+f_m)t-\cos 2\pi(f_c-f_m)t\right].\]
-        <p>The effective bandwidth is approximately \(2f_m\)</p> 
+    <ul>
+        <li><b>Narrowband FM:</b> When \(\beta\ll1\), the carrier and first pair of spectral components dominate:
+        \[x(t)\approx A_c\cos(2\pi f_ct)+\frac{A_c\beta}{2}\left[\cos 2\pi(f_c+f_m)t-\cos 2\pi(f_c-f_m)t\right].\]
         <p class="sub">Narrowband FM offers limited noise-immunity improvement over AM.</p>
-    </div>
-    <div class="tile"><h3>Wideband FM</h3>
-        <p>When \(\beta\gg1\), many sideband pairs carry significant power. 
-            The occupied bandwidth is much larger than for narrowband FM.</p>
-            <p>Commercial FM broadcasting is a common wideband-FM application.</p>
-    </div>
+        </li>
+        <li><b>Wideband FM:</b> When \(\beta\gg1\), many sideband pairs carry significant power. 
+            The occupied bandwidth is much larger than for narrowband FM.
+        <p class="sub">Commercial FM broadcasting is a common wideband-FM application.</p>
+        </li>
+    </ul>
 </div>
 </section>
+
+
 
 <section id="bandwidth"><h2><small>5</small> Effective bandwidth and Carson's rule</h2>
 <p>For a sinusoidal message, an effective bandwidth containing approximately 98% of the signal power is</p><div class="eq">\[B\approx2(\beta_f+1)f_m=2(\Delta f_{\max}+f_m).\]</div>
