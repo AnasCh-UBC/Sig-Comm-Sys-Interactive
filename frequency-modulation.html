@@ -393,7 +393,19 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     <p class="note">The plotted amplitudes are normalized to \(A_c=1\). The coefficient signs affect the phase of each cosine component.</p>
 </div>
 
-<div class="grid"><div class="tile"><h3>Narrowband FM</h3><p>When \(\beta_f\ll1\), the carrier and first pair of sidebands dominate:</p><div class="eq">\[x(t)\approx A_c\cos(2\pi f_ct)+\frac{A_c\beta_f}{2}\left[\cos 2\pi(f_c+f_m)t-\cos 2\pi(f_c-f_m)t\right].\]</div><p>The effective bandwidth is approximately \(2f_m\), but narrowband FM offers limited noise-immunity improvement over AM.</p></div><div class="tile"><h3>Wideband FM</h3><p>When \(\beta_f\gg1\), many sideband pairs carry significant power. The occupied bandwidth is much larger than for narrowband FM.</p><p>Commercial FM broadcasting is a common wideband-FM application.</p></div></div>
+<div class="card"><h3>Narrowband and wideband FM</h3>
+    <div class="tile"><h3>Narrowband FM</h3>
+        <p>When \(\beta\ll1\), the carrier and first pair of sidebands dominate:</p>
+        \[x(t)\approx A_c\cos(2\pi f_ct)+\frac{A_c\beta_f}{2}\left[\cos 2\pi(f_c+f_m)t-\cos 2\pi(f_c-f_m)t\right].\]
+        <p>The effective bandwidth is approximately \(2f_m\)</p> 
+        <p class="sub">Narrowband FM offers limited noise-immunity improvement over AM.</p>
+    </div>
+    <div class="tile"><h3>Wideband FM</h3>
+        <p>When \(\beta\gg1\), many sideband pairs carry significant power. 
+            The occupied bandwidth is much larger than for narrowband FM.</p>
+            <p>Commercial FM broadcasting is a common wideband-FM application.</p>
+    </div>
+</div>
 </section>
 
 <section id="bandwidth"><h2><small>5</small> Effective bandwidth and Carson's rule</h2>
