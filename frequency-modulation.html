@@ -365,7 +365,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     <ul>
         <li><b>Symmetry:</b> \(J_{-n}(\beta)=(-1)^nJ_n(\beta)\).</li>
         <li><b>Power:</b> \(\sum_{n=-\infty}^{\infty}J_n^2(\beta)=1\).</li>
-        <li><b>Small \(\beta\) approximation: For small \(\beta\), \(J_n(\beta)\approx (\beta/2)^n/n!\).</li>
+        <li><b>Small \(\beta\) approximation:</b> For small \(\beta\), \(J_n(\beta)\approx (\beta/2)^n/n!\).</li>
     </ul>
     <p class="sub">These properties are useful in the analysis of the FM spectrum.</p>
 </div>
@@ -382,15 +382,14 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 
 <div class="wd" id="spectrumDemo">
     <div class="cap">Interactive 7.4</div><h3>FM spectrum and Bessel coefficients</h3>
-    <p>Adjust \(\beta\) to see how the sideband amplitudes change. 
-        The signed stems show the coefficients \(A_cJ_n(\beta_f)\) at frequencies \(f_c+nf_m\).</p>
+    <p class="sub">Adjust \(\beta\) to see how the sideband amplitudes change. Here, \(f_c=10, A_c=1\).</p>
     <div class="ctl">
-        <label>Modulation index, \(\beta_f\): <output id="specBetaVal">2.0</output><input id="specBeta" type="range" min="0" max="12" step="0.1" value="2"></label>
-        <label>Maximum sideband order: <output id="specNVal">8</output><input id="specN" type="range" min="3" max="12" step="1" value="8"></label>
+        <label>Modulation index, \(\beta\): <output id="specBetaVal">2.0</output><input id="specBeta" type="range" min="0" max="12" step="0.1" value="2"></label>
+        <label>Maximum order: <output id="specNVal">8</output><input id="specN" type="range" min="3" max="12" step="1" value="8"></label>
     </div>
-    <canvas id="spectrumCanvas" width="900" height="360"></canvas>
+    <canvas id="spectrumCanvas" width="900" height="330"></canvas>
     <div class="readout" id="spectrumReadout"></div>
-    <p class="note">The plotted amplitudes are normalized to \(A_c=1\). The coefficient signs affect the phase of each cosine component.</p>
+    <p class="note">The coefficient signs affect the phase of each cosine component.</p>
 </div>
 
 <div class="card"><h3>Narrowband and wideband FM</h3>
@@ -781,6 +780,9 @@ let actK = 1, actFc = 5;
 
 updateActivityEquation();
 drawActivity();
+
+
+
 // Bessel J_n via convergent series
 function besselJ(n,x) {
   let term = Math.pow(x/2,n) / factorial(n), sum = term;
@@ -810,16 +812,16 @@ function updateSpectrum() {
 
   // Fixed frequency axis, independent of N.
   const fc = 10;             // Carrier frequency in units of f_m
-  const xmin = -fc - 6.5;
-  const xmax =  fc + 6.5;
-  const ymax = 1.08;
+  const xmin = -fc - 10;
+  const xmax =  fc + 10;
+  const ymax = 1.0;
 
   const g = axes(
     c,w,h,p,
     xmin,xmax,-ymax,ymax,
     10,4,
     'Normalized frequency  f / f_m',
-    'A_c Jₙ(β)'
+    'Jₙ(β)'
   );
 
   // Draw the positive- and negative-frequency carrier groups.
@@ -874,7 +876,7 @@ function updateSpectrum() {
   c.font = '12px Arial';
   c.textAlign = 'left';
   c.fillText(
-    'FM line spectrum around ±f_c',
+    'FM spectrum',
     p.l+8,p.t+14
   );
 
