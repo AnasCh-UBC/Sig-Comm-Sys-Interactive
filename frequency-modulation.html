@@ -373,14 +373,26 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 <div class="card"><h3>FM spectrum for a sinusoidal message</h3>
     <p>For \(m(t)=a\cos(2\pi f_mt)\), the FM signal has the Fourier-series representation:</p>
     <div class="eq">
-        \[x(t)=A_c\sum_{n=-\infty}^{\infty}J_n(\beta)\cos\left(2\pi(f_c+nf_m)t\right),\qquad \beta_f=\frac{k_fa}{f_m}.\]
+        \[x(t)=A_c\sum_{n=-\infty}^{\infty}J_n(\beta)\cos\left(2\pi(f_c+nf_m)t\right),\qquad \beta=\frac{k_fa}{f_m}.\]
     </div>
     <p>In this case, \(x(t)\) has spectral components at \(f_c\pm nf_m\), including the carrier at \(f_c\).</p> 
     <p class="sub">Although this spectrum contains infinitely many components, 
         higher-order components (large \(n\)) have small Fourier coefficients and can be neglected.</p>
 </div>
 
-<div class="wd" id="spectrumDemo"><div class="cap">Interactive 7.4</div><h3>FM sidebands and Bessel coefficients</h3><p>Adjust \(\beta_f\) to see how the sideband amplitudes change. The signed stems show the coefficients \(A_cJ_n(\beta_f)\) at frequencies \(f_c+nf_m\).</p><div class="ctl"><label>Modulation index, \(\beta_f\): <output id="specBetaVal">2.0</output><input id="specBeta" type="range" min="0" max="12" step="0.1" value="2"></label><label>Maximum sideband order: <output id="specNVal">8</output><input id="specN" type="range" min="3" max="12" step="1" value="8"></label></div><canvas id="spectrumCanvas" width="900" height="360"></canvas><div class="readout" id="spectrumReadout"></div><p class="note">The plotted amplitudes are normalized to \(A_c=1\). The coefficient signs affect the phase of each cosine component.</p></div>
+<div class="wd" id="spectrumDemo">
+    <div class="cap">Interactive 7.4</div><h3>FM spectrum and Bessel coefficients</h3>
+    <p>Adjust \(\beta\) to see how the sideband amplitudes change. 
+        The signed stems show the coefficients \(A_cJ_n(\beta_f)\) at frequencies \(f_c+nf_m\).</p>
+    <div class="ctl">
+        <label>Modulation index, \(\beta_f\): <output id="specBetaVal">2.0</output><input id="specBeta" type="range" min="0" max="12" step="0.1" value="2"></label>
+        <label>Maximum sideband order: <output id="specNVal">8</output><input id="specN" type="range" min="3" max="12" step="1" value="8"></label>
+    </div>
+    <canvas id="spectrumCanvas" width="900" height="360"></canvas>
+    <div class="readout" id="spectrumReadout"></div>
+    <p class="note">The plotted amplitudes are normalized to \(A_c=1\). The coefficient signs affect the phase of each cosine component.</p>
+</div>
+
 <div class="grid"><div class="tile"><h3>Narrowband FM</h3><p>When \(\beta_f\ll1\), the carrier and first pair of sidebands dominate:</p><div class="eq">\[x(t)\approx A_c\cos(2\pi f_ct)+\frac{A_c\beta_f}{2}\left[\cos 2\pi(f_c+f_m)t-\cos 2\pi(f_c-f_m)t\right].\]</div><p>The effective bandwidth is approximately \(2f_m\), but narrowband FM offers limited noise-immunity improvement over AM.</p></div><div class="tile"><h3>Wideband FM</h3><p>When \(\beta_f\gg1\), many sideband pairs carry significant power. The occupied bandwidth is much larger than for narrowband FM.</p><p>Commercial FM broadcasting is a common wideband-FM application.</p></div></div>
 </section>
 
@@ -758,7 +770,126 @@ let actK = 1, actFc = 5;
 updateActivityEquation();
 drawActivity();
 // Bessel J_n via convergent series
-function besselJ(n,x){let term=Math.pow(x/2,n)/factorial(n),sum=term;for(let k=1;k<100;k++){term*=-(x*x/4)/(k*(k+n));sum+=term;if(Math.abs(term)<1e-14)break;}return sum;}function factorial(n){let v=1;for(let i=2;i<=n;i++)v*=i;return v;}function updateSpectrum(){const beta=+$('specBeta').value,N=+$('specN').value;$('specBetaVal').textContent=beta.toFixed(1);$('specNVal').textContent=N;const {c,w,h}=setup($('spectrumCanvas')),p=panel(c,w,h,25,48),xmin=-N-.8,xmax=N+.8,ymax=1.08,g=axes(c,w,h,p,xmin,xmax,-ymax,ymax,2*N,4,'Sideband order n','A_c Jₙ(β)');c.strokeStyle=colors.cyan;c.lineWidth=2;for(let n=-N;n<=N;n++){const v=(n<0?(((-n)%2)?-1:1)*besselJ(-n,beta):besselJ(n,beta)),x=g.X(n),y=g.Y(v);c.beginPath();c.moveTo(x,g.Y(0));c.lineTo(x,y);c.stroke();c.fillStyle=colors.orange;c.beginPath();c.arc(x,y,3.5,0,TAU);c.fill();}c.fillStyle=colors.tick;c.font='12px Arial';c.textAlign='left';c.fillText('Normalized line spectrum (f = f_c + n f_m)',p.l+8,p.t+14);let power=0;for(let n=-N;n<=N;n++){const j=n<0?(((-n)%2)?-1:1)*besselJ(-n,beta):besselJ(n,beta);power+=j*j;}readout($('spectrumReadout'),`<span>β: <b>${beta.toFixed(2)}</b></span><span>Displayed sideband orders: <b>−${N} to +${N}</b></span><span>Power in displayed lines: <b>${(100*power).toFixed(1)}%</b></span>`);}['specBeta','specN'].forEach(id=>$(id).addEventListener('input',updateSpectrum));updateSpectrum();
+function besselJ(n,x) {
+  let term = Math.pow(x/2,n) / factorial(n), sum = term;
+  for (let k=1; k<100; k++) {
+    term *= -(x*x/4) / (k*(k+n));
+    sum += term;
+    if (Math.abs(term) < 1e-14) break;
+  }
+  return sum;
+}
+
+function factorial(n) {
+  let v=1;
+  for (let i=2; i<=n; i++) v*=i;
+  return v;
+}
+
+function updateSpectrum() {
+  const beta = +$('specBeta').value;
+  const N = +$('specN').value;
+
+  $('specBetaVal').textContent = beta.toFixed(1);
+  $('specNVal').textContent = N;
+
+  const {c,w,h} = setup($('spectrumCanvas'));
+  const p = panel(c,w,h,25,48);
+
+  // Fixed frequency axis, independent of N.
+  const fc = 10;             // Carrier frequency in units of f_m
+  const xmin = -fc - 6.5;
+  const xmax =  fc + 6.5;
+  const ymax = 1.08;
+
+  const g = axes(
+    c,w,h,p,
+    xmin,xmax,-ymax,ymax,
+    10,4,
+    'Normalized frequency  f / f_m',
+    'A_c Jₙ(β)'
+  );
+
+  // Draw the positive- and negative-frequency carrier groups.
+  c.strokeStyle = colors.cyan;
+  c.lineWidth = 2;
+
+  for (let n=-N; n<=N; n++) {
+    const j = n < 0
+      ? (((-n)%2) ? -1 : 1) * besselJ(-n,beta)
+      : besselJ(n,beta);
+
+    // Positive carrier group: f = +f_c + n f_m
+    const fp = fc + n;
+    const xp = g.X(fp);
+    const yp = g.Y(j);
+
+    c.beginPath();
+    c.moveTo(xp,g.Y(0));
+    c.lineTo(xp,yp);
+    c.stroke();
+
+    c.fillStyle = colors.orange;
+    c.beginPath();
+    c.arc(xp,yp,3.5,0,TAU);
+    c.fill();
+
+    // Negative carrier group: f = -f_c - n f_m
+    // For a real FM signal, the negative-frequency
+    // spectrum is the mirror image of the positive one.
+    const fn = -fc - n;
+    const xn = g.X(fn);
+    const yn = g.Y(j);
+
+    c.beginPath();
+    c.moveTo(xn,g.Y(0));
+    c.lineTo(xn,yn);
+    c.stroke();
+
+    c.beginPath();
+    c.arc(xn,yn,3.5,0,TAU);
+    c.fill();
+  }
+
+  // Carrier-center markers.
+  c.fillStyle = colors.tick;
+  c.font = 'bold 12px Arial';
+  c.textAlign = 'center';
+  c.fillText('+f_c',g.X(fc),g.Y(0)+18);
+  c.fillText('−f_c',g.X(-fc),g.Y(0)+18);
+
+  c.fillStyle = colors.tick;
+  c.font = '12px Arial';
+  c.textAlign = 'left';
+  c.fillText(
+    'FM line spectrum around ±f_c',
+    p.l+8,p.t+14
+  );
+
+  // Calculate the power in the displayed sideband orders.
+  let power = 0;
+  for (let n=-N; n<=N; n++) {
+    const j = n < 0
+      ? (((-n)%2) ? -1 : 1) * besselJ(-n,beta)
+      : besselJ(n,beta);
+    power += j*j;
+  }
+
+  readout($('spectrumReadout'),`
+    <span>β: <b>${beta.toFixed(2)}</b></span>
+    <span>Displayed sideband orders: <b>−${N} to +${N}</b></span>
+    <span>Power in displayed components: <b>${(100*power).toFixed(1)}%</b></span>
+  `);
+}
+
+['specBeta','specN'].forEach(id =>
+  $(id).addEventListener('input',updateSpectrum)
+);
+
+updateSpectrum();
+
+
+
 // Carson rule
 function updateCarson(){const W=+$('carsonW').value,dev=+$('carsonDev').value,beta=dev/W,B=2*(dev+W);$('carsonWVal').textContent=W.toFixed(1)+' kHz';$('carsonDevVal').textContent=dev.toFixed(0)+' kHz';const {c,w,h}=setup($('carsonCanvas')),p=panel(c,w,h,20,40),g=axes(c,w,h,p,0,200,0,1.25,10,5,'Frequency offset from f_c (kHz)','Relative');c.fillStyle=colors.cyan;c.fillRect(g.X(100-B/2),g.Y(1),Math.max(1,g.X(100+B/2)-g.X(100-B/2)),g.Y(0)-g.Y(1));c.strokeStyle=colors.orange;c.lineWidth=2;c.beginPath();c.moveTo(g.X(100-B/2),p.t);c.lineTo(g.X(100-B/2),p.b);c.moveTo(g.X(100+B/2),p.t);c.lineTo(g.X(100+B/2),p.b);c.stroke();c.fillStyle=colors.tick;c.font='12px Arial';c.textAlign='left';c.fillText('Illustrative Carson bandwidth window',p.l+8,p.t+14);readout($('carsonReadout'),`<span>Modulation index: <b>β = ${beta.toFixed(2)}</b></span><span>Peak deviation: <b>${dev.toFixed(1)} kHz</b></span><span>Carson bandwidth: <b>${B.toFixed(1)} kHz</b></span><span>Classification: <b>${beta<.3?'Narrowband tendency':beta>3?'Wideband FM':'Intermediate'}</b></span>`);}['carsonW','carsonDev'].forEach(id=>$(id).addEventListener('input',updateCarson));updateCarson();
 // Conceptual first-order PLL tracking
