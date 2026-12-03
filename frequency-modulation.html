@@ -409,8 +409,25 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 
 
 <section id="bandwidth"><h2><small>5</small> Effective bandwidth and Carson's rule</h2>
-<p>For a sinusoidal message, an effective bandwidth containing approximately 98% of the signal power is</p><div class="eq">\[B\approx2(\beta_f+1)f_m=2(\Delta f_{\max}+f_m).\]</div>
-<p>For an arbitrary message with bandwidth \(W\), Carson's rule gives</p><div class="eq">\[B\approx2(\beta_f+1)W,\qquad \beta_f=\frac{k_f\max_t|m(t)|}{W}=\frac{\Delta f_{\max}}{W}.\]</div>
+<div class="card"><h3>Effective bandwidth</h3>
+  <p>The FM spectrum has infinite bandwidth, but \(J_n(\beta)\to0\) as \(n\to\infty\). This allows us to define an <b>effective bandwidth</b> instead.</p>
+  <div class="eq">
+    The effective bandwidth of an FM signal is the bandwidth with contains \(\approx 98\%\) of the power.
+  </div>
+</div>
+
+<div class="callout"><b>Example: Effective bandwidth for a sinusoidal message</b>
+  If \(m(t)=a\cos(2\pi f_m t)\), then \(98\%\) of the power of the corresponding FM signal \(x(t)\) is in a bandwidth \(B\approx 2(\beta+1)f_m\) where \(\beta=\frac{ak_f}{f_m}\) is the modualtion index.
+</div>
+
+<div class="card"><h3>Carson's rule</h3>
+  Carson's rule is a generalization of the effective bandwidth for a sinusoidal messages to the case with an arbitrary message with bandwidth \(W)\.
+  <div class="eq">
+    For an arbitrary message with bandwidth \(W\), the effective bandwidth of the FM signal is \(B\approx2(\beta+1)W,\) where \(\beta=\frac{k_f\max_t|m(t)|}{W}\) is the modulation index.</div>
+  </div>
+  <p class="sub">In practice, \(\beta\) is 5 or larger, which means that the effective bandwidth of FM is much larger than the bandwidth of AM.</p>
+</div>
+
 <div class="wd" id="carsonDemo"><div class="cap">Interactive 7.5</div><h3>Carson's rule calculator</h3><p>Change the message bandwidth and peak frequency deviation. The result updates the modulation index and estimated FM bandwidth.</p><div class="ctl"><label>Message bandwidth, \(W\): <output id="carsonWVal">3.0 kHz</output><input id="carsonW" type="range" min="0.5" max="10" step="0.5" value="3"></label><label>Peak frequency deviation, \(\Delta f_{\max}\): <output id="carsonDevVal">15 kHz</output><input id="carsonDev" type="range" min="1" max="75" step="1" value="15"></label></div><canvas id="carsonCanvas" width="900" height="230"></canvas><div class="readout" id="carsonReadout"></div><p class="note">Narrowband FM has \(\beta_f\ll1\); wideband FM has \(\beta_f\gg1\). In practice, broadcast FM commonly uses a peak deviation of 75 kHz and channel spacing of 200 kHz.</p></div>
 </section>
 
