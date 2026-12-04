@@ -699,7 +699,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 
         <!-- Output signal: x_n(t) -->
         <path class="ln" d="M488 34H518" marker-end="url(#nbfmArrow)"/>
-        <foreignObject x="530" y="18" width="38" height="32">
+        <foreignObject x="525" y="18" width="38" height="32">
           <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
             \(x_N(t)\)
           </div>
@@ -806,7 +806,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
         <path class="ln" d="M552 42H570" marker-end="url(#indArrow)"/>
     
         <!-- Output signal: x(t) -->
-        <foreignObject x="574" y="26" width="28" height="32">
+        <foreignObject x="572" y="26" width="28" height="32">
           <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
             \(x(t)\)
           </div>
@@ -832,19 +832,69 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 <div class="card"><h3>Frequency discriminator</h3>
   <p>A frequency discriminator converts frequency variations into amplitude variations. 
     It is realized using a differentiator and an envelope detector</p>
-    A differentiator produces:
+    <div class="diagram">
+      <svg class="mod" viewBox="0 24 455 72"
+           style="display:block;width:100%;max-width:455px;height:auto;margin:auto"
+           role="img" aria-label="Frequency discriminator block diagram">
+        <defs>
+          <marker id="discArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
+                  markerWidth="7" markerHeight="6" orient="auto">
+            <path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/>
+          </marker>
+        </defs>
+    
+        <!-- Input signal: x(t) -->
+        <foreignObject x="2" y="42" width="44" height="36">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+            \(x(t)\)
+          </div>
+        </foreignObject>
+    
+        <path class="ln" d="M48 60H84" marker-end="url(#discArrow)"/>
+    
+        <!-- Differentiator block -->
+        <rect class="node" x="88" y="36" width="126" height="48" rx="4.5"/>
+        <foreignObject x="88" y="36" width="126" height="48">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13.5px;">
+            Differentiator \(d/dt\)
+          </div>
+        </foreignObject>
+    
+        <path class="ln" d="M214 60H246" marker-end="url(#discArrow)"/>
+    
+        <!-- AM demodulator block -->
+        <rect class="node" x="250" y="36" width="124" height="48" rx="4.5"/>
+        <foreignObject x="250" y="36" width="124" height="48">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13.5px;">
+            AM demodulator
+          </div>
+        </foreignObject>
+    
+        <path class="ln" d="M374 60H406" marker-end="url(#discArrow)"/>
+    
+        <!-- Output signal: m_hat(t) -->
+        <foreignObject x="408" y="42" width="44" height="36">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+            \(\hat{m}(t)\)
+          </div>
+        </foreignObject>
+      </svg>
+    </div>
+  The differentiator produces:
   <div class="eq">
     \[\frac{dx(t)}{dt}=-A_c\left(2\pi f_c+2\pi k_fm(t)\right)\sin\left(2\pi f_ct+2\pi k_f\int_{-\infty}^{t}m(\tau)\,d\tau\right).\]
    </div>
   <p>The amplitude now depends on the message. An AM envelope detector can recover the message from this differentiated signal.</p>
 </div>
 
-<div class="diagram"><svg class="mod" viewBox="0 0 650 145" style="display:block;width:100%;max-width:650px;height:auto;margin:auto" role="img" aria-label="Frequency discriminator block diagram"><defs><marker id="discArrow" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/></marker></defs><foreignObject x="0" y="43" width="65" height="35"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(x(t)\)</div></foreignObject><path class="ln" d="M65 60H125" marker-end="url(#discArrow)"/><rect class="node" x="125" y="34" width="105" height="52" rx="5"/><foreignObject x="125" y="34" width="105" height="52"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">Differentiator \(d/dt\)</div></foreignObject><path class="ln" d="M230 60H300" marker-end="url(#discArrow)"/><rect class="node" x="300" y="34" width="145" height="52" rx="5"/><foreignObject x="300" y="34" width="145" height="52"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">AM demodulator</div></foreignObject><path class="ln" d="M445 60H520" marker-end="url(#discArrow)"/><foreignObject x="520" y="43" width="120" height="35"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(\hat m(t)\)</div></foreignObject></svg></div>
-<h3>Phase-locked loop (PLL)</h3><p>A PLL is a feedback loop that generates a carrier whose phase tracks the input. It contains a phase comparator, a loop filter, and a voltage-controlled oscillator.</p>
-<div class="diagram"><svg class="mod" viewBox="0 0 700 250" style="display:block;width:100%;max-width:700px;height:auto;margin:auto" role="img" aria-label="Phase locked loop FM demodulator"><defs><marker id="pllArrow" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/></marker></defs><foreignObject x="0" y="45" width="65" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(x(t)\)</div></foreignObject><path class="ln" d="M65 61H125" marker-end="url(#pllArrow)"/><circle class="node" cx="145" cy="61" r="20"/><foreignObject x="120" y="38" width="50" height="45"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13px">Phase<br/>comp.</div></foreignObject><path class="ln" d="M165 61H250" marker-end="url(#pllArrow)"/><rect class="node" x="250" y="35" width="130" height="52" rx="5"/><foreignObject x="250" y="35" width="130" height="52"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">Loop filter \(G(f)\)</div></foreignObject><path class="ln" d="M380 61H480" marker-end="url(#pllArrow)"/><rect class="node" x="480" y="35" width="125" height="52" rx="5"/><foreignObject x="480" y="35" width="125" height="52"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">VCO</div></foreignObject><path class="ln" d="M605 61H680" marker-end="url(#pllArrow)"/><foreignObject x="615" y="12" width="80" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(v(t)\)</div></foreignObject><path class="ln" d="M542 87V165H145V82" marker-end="url(#pllArrow)"/><foreignObject x="335" y="168" width="130" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">Recovered carrier</div></foreignObject><foreignObject x="170" y="18" width="70" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(e(t)\)</div></foreignObject></svg></div>
-<p>Let the input phase be \(\phi(t)\), the VCO phase be \(\phi_v(t)\), and the phase error be \(\phi_e(t)=\phi(t)-\phi_v(t)\). For small phase error, \(\sin\phi_e(t)\approx\phi_e(t)\).</p>
-<div class="eq">\[e(t)=\frac{A_c^2A_v}{2}\sin\big(\phi(t)-\phi_v(t)\big)\approx\frac{A_c^2A_v}{2}\phi_e(t).\]</div>
-<p>If the VCO instantaneous frequency is \(f_v(t)=f_c+k_vv(t)\), then the loop can be designed so that its output tracks the message. Under the usual loop-bandwidth condition,</p><div class="eq">\[v(t)=\frac{1}{2\pi k_v}\frac{d\phi(t)}{dt}=\frac{k_f}{k_v}m(t).\]</div>
+<div class="card"><h3>Phase-locked loop (PLL)</h3>
+  <p>A PLL is a feedback loop that generates a carrier whose phase tracks the input. It contains a phase comparator, a loop filter, and a voltage-controlled oscillator.</p>
+  <div class="diagram"><svg class="mod" viewBox="0 0 700 250" style="display:block;width:100%;max-width:700px;height:auto;margin:auto" role="img" aria-label="Phase locked loop FM demodulator"><defs><marker id="pllArrow" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/></marker></defs><foreignObject x="0" y="45" width="65" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(x(t)\)</div></foreignObject><path class="ln" d="M65 61H125" marker-end="url(#pllArrow)"/><circle class="node" cx="145" cy="61" r="20"/><foreignObject x="120" y="38" width="50" height="45"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13px">Phase<br/>comp.</div></foreignObject><path class="ln" d="M165 61H250" marker-end="url(#pllArrow)"/><rect class="node" x="250" y="35" width="130" height="52" rx="5"/><foreignObject x="250" y="35" width="130" height="52"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">Loop filter \(G(f)\)</div></foreignObject><path class="ln" d="M380 61H480" marker-end="url(#pllArrow)"/><rect class="node" x="480" y="35" width="125" height="52" rx="5"/><foreignObject x="480" y="35" width="125" height="52"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">VCO</div></foreignObject><path class="ln" d="M605 61H680" marker-end="url(#pllArrow)"/><foreignObject x="615" y="12" width="80" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(v(t)\)</div></foreignObject><path class="ln" d="M542 87V165H145V82" marker-end="url(#pllArrow)"/><foreignObject x="335" y="168" width="130" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">Recovered carrier</div></foreignObject><foreignObject x="170" y="18" width="70" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(e(t)\)</div></foreignObject></svg></div>
+  <p>Let the input phase be \(\phi(t)\), the VCO phase be \(\phi_v(t)\), and the phase error be \(\phi_e(t)=\phi(t)-\phi_v(t)\). For small phase error, \(\sin\phi_e(t)\approx\phi_e(t)\).</p>
+  <div class="eq">\[e(t)=\frac{A_c^2A_v}{2}\sin\big(\phi(t)-\phi_v(t)\big)\approx\frac{A_c^2A_v}{2}\phi_e(t).\]</div>
+  <p>If the VCO instantaneous frequency is \(f_v(t)=f_c+k_vv(t)\), then the loop can be designed so that its output tracks the message. Under the usual loop-bandwidth condition,</p><div class="eq">\[v(t)=\frac{1}{2\pi k_v}\frac{d\phi(t)}{dt}=\frac{k_f}{k_v}m(t).\]</div>
+</div>
+
 <div class="wd" id="pllDemo"><div class="cap">Interactive 7.6</div><h3>Conceptual PLL tracking</h3><p>Change the loop response to see how well the recovered output follows the message. A slower loop smooths rapid changes but introduces more tracking error.</p><div class="ctl"><label>Loop response: <output id="pllSpeedVal">5.0</output><input id="pllSpeed" type="range" min="1" max="20" step="0.5" value="5"></label><label>Message frequency: <output id="pllFreqVal">1.0 Hz</output><input id="pllFreq" type="range" min="0.2" max="4" step="0.1" value="1"></label></div><canvas id="pllCanvas" width="900" height="300"></canvas><div class="readout" id="pllReadout"></div><p class="note">This is a first-order tracking illustration, not a component-level PLL circuit simulation.</p></div>
 </section>
 
