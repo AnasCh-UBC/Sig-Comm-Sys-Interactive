@@ -62,55 +62,60 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 .bessel-table-wrap {
   width: 100%;
   overflow-x: auto;
-  margin: 18px 0 10px;
-  border: 1px solid var(--line, #334155);
-  border-radius: 10px;
+  margin: 12px 0 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
 }
 
 .bessel-table {
   width: 100%;
-  min-width: 620px;
+  min-width: 560px;
   border-collapse: collapse;
   text-align: center;
-  font-size: 0.9rem;
+  font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
+  color: #111827;
 }
 
 .bessel-table th,
 .bessel-table td {
-  padding: 9px 10px;
-  border: 1px solid var(--line, #334155);
+  padding: 5px 7px;
+  border: 1px solid #d1d5db;
   white-space: nowrap;
 }
 
 .bessel-table thead th {
-  background: #142538;
-  color: #55c8f2;
+  background: #e8f2f8;
+  color: #111827;
   font-weight: 700;
 }
 
 .bessel-table tbody th {
-  background: #101d2b;
-  color: #e2e8f0;
+  background: #f1f5f9;
+  color: #111827;
   font-weight: 600;
 }
 
 .bessel-table tbody td {
-  color: #e2e8f0;
+  background: #ffffff;
+  color: #111827;
 }
 
 .bessel-table tbody tr:nth-child(even) td {
-  background: rgba(85, 200, 242, 0.045);
+  background: #f8fafc;
 }
 
 .bessel-table tbody tr:hover td,
 .bessel-table tbody tr:hover th {
-  background: rgba(85, 200, 242, 0.11);
+  background: #e0f2fe;
 }
 
 .bessel-table .beta-head {
   vertical-align: middle;
 }
+
+
 </style>
 </head>
 <body>
@@ -449,36 +454,45 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     </div>
     <canvas id="spectrumCanvas" width="900" height="330"></canvas>
     <div class="readout" id="spectrumReadout"></div>
-    <p class="note">The coefficient signs affect the phase of each cosine component.</p>
-</div>
-
-<div class="card"><h3>Narrowband and wideband FM</h3>
-    <ul>
-        <li><b>Narrowband FM:</b> When \(\beta\ll1\), the carrier and first pair of spectral components dominate:
-        \[x(t)\approx A_c\cos(2\pi f_ct)+\frac{A_c\beta}{2}\left[\cos (2\pi(f_c+f_m)t)-\cos (2\pi(f_c-f_m)t)\right].\]
-        <p class="sub">Narrowband FM offers limited noise-immunity improvement over AM.</p>
-        </li>
-        <li><b>Wideband FM:</b> When \(\beta\gg1\), many sideband pairs carry significant power. 
-            The occupied bandwidth is much larger than for narrowband FM.
-        <p class="sub">Commercial FM broadcasting is a common wideband-FM application.</p>
-        </li>
-    </ul>
 </div>
 </section>
 
 
 
+
+
+
 <section id="bandwidth"><h2><small>5</small> Effective bandwidth and Carson's rule</h2>
-<div class="card"><h3>Effective bandwidth</h3>
-  <p>The FM spectrum has infinite bandwidth. But since \(J_n(\beta)\to0\) as \(n\to\infty\), 
-    we can define a finite effective bandwidth.</p>
-  <div class="eq">
-    The <b>effective bandwidth</b> of an FM signal is the bandwidth with contains \(\approx 98\%\) of the power.
+  Using the demo above, observe how many spectral components around \(\fc\) carry most of the power, for different values of \(\beta\).
+
+  <div class="card"><h3>Effective bandwidth</h3>
+    Theoretically, the FM spectrum has infinite bandwidth. But the property \(J_n(\beta)\to0\) as \(n\to\infty\) 
+    allows us to define an effective bandwidth.
+    <div class="eq">
+      The <b>effective bandwidth</b> of an FM signal is the bandwidth with contains \(\approx 98\%\) of the power.
+    </div>
   </div>
+
+<div class="card"><h3>Narrowband and wideband FM</h3>
+  For \(m(t)=a\cos(2\pi f_m t)\), we can define the following types of FM based on the bandwidth:
+    <ul>
+        <li><b>Narrowband FM</b> defined for \(\beta\ll1\). 
+          In this case, the carrier and first pair of spectral components dominate, leading to an effective bandwidth \(B=2f_m\):
+        \[x(t)\approx A_c\cos(2\pi f_ct)+\frac{A_c\beta}{2}\left[\cos (2\pi(f_c+f_m)t)-\cos (2\pi(f_c-f_m)t)\right].\]
+        <p class="sub">Narrowband FM offers limited noise-immunity improvement over AM.</p>
+        </li>
+        <li><b>Wideband FM</b> defined for \(\beta\gg1\). 
+          In this case, many spectral components carry significant power. The effective bandwidth is approximated as \(B=2(\beta+1)f_m\), 
+          which is much larger than the effective bandwidth for narrowband FM.
+        <p class="sub">Commercial FM broadcasting is a common wideband-FM application.</p>
+        </li>
+    </ul>
 </div>
 
-<div class="callout"><h3>Example: Effective bandwidth for a sinusoidal message</h3>
-  If \(m(t)=a\cos(2\pi f_m t)\), then \(98\%\) of the power of the corresponding FM signal \(x(t)\) is in a bandwidth \(B\approx 2(\beta+1)f_m\) where \(\beta=\frac{ak_f}{f_m}\) is the modualtion index.
+<div class="callout"><h3>Exercise: Effective bandwidth for a sinusoidal message</h3>
+  Consider a message signal \(m(t)=a\cos(2\pi f_m t)\). Show using the table below that \(98\%\) of the power of the FM signal 
+  is in a bandwidth \(2f_m\) when \(\beta\) is small (e.g. \(\beta=0.25\)), 
+  and in a bandwidth of \(2(\beta+1)f_m\) when \(\beta\) is large (e.g. \(\beta=5\)). 
 </div>
 
 <div class="card">
