@@ -568,15 +568,84 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
   <p class="note">Note: In practice, broadcast FM commonly uses a peak deviation of 75 kHz and channel spacing of 200 kHz.</p></div>
 </section>
 
+
+
+
+
+
 <section id="generation"><h2><small>6</small> Implementation of an FM modulator</h2>
-<h3>Direct method: voltage-controlled oscillator</h3><p>A voltage-controlled oscillator (VCO) changes its oscillation frequency according to an applied voltage. One implementation uses a varactor diode whose capacitance changes with the message signal.</p>
-<div class="diagram"><svg class="mod" viewBox="0 0 620 150" style="display:block;width:100%;max-width:620px;height:auto;margin:auto" role="img" aria-label="Direct FM generation using a voltage-controlled oscillator"><defs><marker id="vcoArrow" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/></marker></defs><foreignObject x="0" y="45" width="70" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(m(t)\)</div></foreignObject><path class="ln" d="M70 62H190" marker-end="url(#vcoArrow)"/><rect class="node" x="190" y="35" width="170" height="54" rx="5"/><foreignObject x="190" y="35" width="170" height="54"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">Voltage-controlled oscillator</div></foreignObject><path class="ln" d="M360 62H500" marker-end="url(#vcoArrow)"/><foreignObject x="500" y="45" width="115" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(x_{FM}(t)\)</div></foreignObject><foreignObject x="210" y="105" width="130" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13px">frequency follows \(m(t)\)</div></foreignObject></svg></div>
-<p>For the LC tuning circuit, let \(C(t)=C_a+k_vm(t)\). Its resonance frequency is</p><div class="eq">\[f(t)=\frac{1}{2\pi\sqrt{L(C_a+k_vm(t))}}=\frac{f_c}{\sqrt{1+\frac{k_v}{C_a}m(t)}}.\]</div>
-<p>If \(\frac{k_v}{C_a}m(t)\ll1\), then using a first-order approximation,</p><div class="eq">\[f(t)\approx f_c\left(1-\frac{k_v}{2C_a}m(t)\right),\]</div><p>which is the desired linear relationship between frequency and message.</p>
-<h3>Indirect method: narrowband FM followed by frequency multiplication</h3><p>The indirect method first generates a narrowband FM signal and then increases its modulation index using a frequency multiplier.</p>
-<div class="diagram"><svg class="mod" viewBox="0 0 720 250" style="display:block;width:100%;max-width:720px;height:auto;margin:auto" role="img" aria-label="Indirect FM generation block diagram"><defs><marker id="indArrow" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/></marker></defs><foreignObject x="0" y="35" width="65" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(m(t)\)</div></foreignObject><path class="ln" d="M65 52H110" marker-end="url(#indArrow)"/><rect class="node" x="110" y="27" width="145" height="50" rx="5"/><foreignObject x="110" y="27" width="145" height="50"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">Narrowband FM</div></foreignObject><path class="ln" d="M255 52H300" marker-end="url(#indArrow)"/><rect class="node" x="300" y="27" width="130" height="50" rx="5"/><foreignObject x="300" y="27" width="130" height="50"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">Frequency multiplier \(\times n\)</div></foreignObject><path class="ln" d="M430 52H475" marker-end="url(#indArrow)"/><circle class="node" cx="495" cy="52" r="17"/><path class="ln" d="M485 52H505M495 42V62"/><path class="ln" d="M512 52H550" marker-end="url(#indArrow)"/><rect class="node" x="550" y="27" width="100" height="50" rx="5"/><foreignObject x="550" y="27" width="100" height="50"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">BPF</div></foreignObject><path class="ln" d="M650 52H690" marker-end="url(#indArrow)"/><foreignObject x="665" y="90" width="55" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(x(t)\)</div></foreignObject><foreignObject x="465" y="145" width="125" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">LO at \(f_{LO}\)</div></foreignObject><path class="ln" d="M495 145V72" marker-end="url(#indArrow)"/><foreignObject x="110" y="105" width="320" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13px">Stage 1: create a small phase deviation</div></foreignObject><foreignObject x="110" y="175" width="540" height="45"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13px">Stage 2: multiply the carrier and phase deviation, then mix/filter to the desired center frequency</div></foreignObject></svg></div>
-<p>A frequency multiplier changes</p><div class="eq">\[A_c\cos(2\pi f_ct+\phi(t))\quad\longrightarrow\quad A_c\cos(2\pi nf_ct+n\phi(t)).\]</div><p>Thus, the carrier frequency and phase deviation are both multiplied by \(n\). A mixer and bandpass filter can then shift the signal to a desired center frequency.</p>
-</section>
+  <p class="sub">An FM signal can be generated direclty or indirectly with the help of an AM modulator.</p>
+
+  <div class="card"><h3>Direct method: Voltage-controlled oscillator</h3>
+    <p>The direct method uses a voltage-controlled oscillator (VCO)</p> 
+    <div class="eq">
+      A VCO is a sinusoidal signal source that changes its frequency according to an applied voltage.
+    </div>
+    <p>One implementation uses a varactor diode (a voltage controlled capacitor) 
+      whose capacitance is controlled by the message signal, 
+      thereby changing the resonance frequency of the oscillator.</p>
+    <div class="diagram">
+      <svg class="mod" viewBox="0 20 490 105"
+        style="display:block;width:100%;max-width:490px;height:auto;margin:auto"
+        role="img" aria-label="Direct FM generation using a voltage-controlled oscillator">
+      <defs>
+        <marker id="vcoArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
+                markerWidth="7" markerHeight="6" orient="auto">
+          <path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/>
+        </marker>
+      </defs>
+
+      <!-- Input signal: m(t) -->
+      <foreignObject x="6" y="34" width="56" height="32">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+          \(m(t)\)
+        </div>
+      </foreignObject>
+
+      <!-- Input arrow -->
+      <path class="ln" d="M64 50H148" marker-end="url(#vcoArrow)"/>
+
+      <!-- VCO block -->
+      <rect class="node" x="152" y="26" width="184" height="48" rx="4.5"/>
+      <foreignObject x="152" y="26" width="184" height="48">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+          Voltage-controlled oscillator
+        </div>
+      </foreignObject>
+
+      <!-- Output arrow -->
+      <path class="ln" d="M336 50H416" marker-end="url(#vcoArrow)"/>
+
+      <!-- Output signal: x_FM(t) -->
+      <foreignObject x="418" y="34" width="66" height="32">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+          \(x_{\mathrm{FM}}(t)\)
+        </div>
+      </foreignObject>
+
+      <!-- Note below block -->
+      <foreignObject x="164" y="82" width="160" height="28">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:12.5px;">
+          frequency follows \(m(t)\)
+        </div>
+      </foreignObject>
+    </svg>
+    </div>
+  </div>
+
+  <div class="card"><h3>Indirect method: Narrowband FM followed by frequency multiplication</h3>
+    <p>The indirect method first generates a narrowband FM signal using an integrator and an AM modulator, 
+      and then increases its modulation index using a frequency multiplier.</p>
+    <b>Stage 1:</b> Generate \(x_N(t)=A_c\cos(2\pi f_c t\)-A_c\phi(t)\sin(2\pi f_c t)\) 
+    where \(\phi(t)=2\pi k_f\int_{-\infty}^tm(\tau)d\tau\) and \(\phi(t)\ll 1\). 
+    This can be generated using an AM modulator, but is also a narrowband FM signal.
+    <b>Stage 2:</b> Convert \(x_N(t)\) into a wideband FM signal using a frequency multiplier circuit 
+    in addition to and a multiplication with a local oscillator and a BPF. 
+    <div class="diagram"><svg class="mod" viewBox="0 0 720 250" style="display:block;width:100%;max-width:720px;height:auto;margin:auto" role="img" aria-label="Indirect FM generation block diagram"><defs><marker id="indArrow" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/></marker></defs><foreignObject x="0" y="35" width="65" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(m(t)\)</div></foreignObject><path class="ln" d="M65 52H110" marker-end="url(#indArrow)"/><rect class="node" x="110" y="27" width="145" height="50" rx="5"/><foreignObject x="110" y="27" width="145" height="50"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">Narrowband FM</div></foreignObject><path class="ln" d="M255 52H300" marker-end="url(#indArrow)"/><rect class="node" x="300" y="27" width="130" height="50" rx="5"/><foreignObject x="300" y="27" width="130" height="50"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">Frequency multiplier \(\times n\)</div></foreignObject><path class="ln" d="M430 52H475" marker-end="url(#indArrow)"/><circle class="node" cx="495" cy="52" r="17"/><path class="ln" d="M485 52H505M495 42V62"/><path class="ln" d="M512 52H550" marker-end="url(#indArrow)"/><rect class="node" x="550" y="27" width="100" height="50" rx="5"/><foreignObject x="550" y="27" width="100" height="50"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">BPF</div></foreignObject><path class="ln" d="M650 52H690" marker-end="url(#indArrow)"/><foreignObject x="665" y="90" width="55" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(x(t)\)</div></foreignObject><foreignObject x="465" y="145" width="125" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">LO at \(f_{LO}\)</div></foreignObject><path class="ln" d="M495 145V72" marker-end="url(#indArrow)"/><foreignObject x="110" y="105" width="320" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13px">Stage 1: create a small phase deviation</div></foreignObject><foreignObject x="110" y="175" width="540" height="45"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13px">Stage 2: multiply the carrier and phase deviation, then mix/filter to the desired center frequency</div></foreignObject></svg></div>
+    <p class="sub">A frequency multiplier changes \(A_c\cos(2\pi f_ct+\phi(t))\) into  \(A_c\cos(2\pi nf_ct+n\phi(t))\)
+      (multiplies the instantaneous phase by \(n\)). The mixer and bandpass filter shift the signal to a desired center frequency.</p>
+  </div>
+  </section>
 
 <section id="demodulation"><h2><small>7</small> FM demodulation</h2>
 <h3>Frequency discriminator</h3><p>A frequency discriminator converts frequency variations into amplitude variations. A differentiator produces</p><div class="eq">\[\frac{dx(t)}{dt}=-A_c\left(2\pi f_c+2\pi k_fm(t)\right)\sin\left(2\pi f_ct+2\pi k_f\int_{-\infty}^{t}m(\tau)\,d\tau\right).\]</div><p>The amplitude now depends on the message. An AM envelope detector can recover the message from this differentiated signal.</p>
@@ -1060,7 +1129,7 @@ updateSpectrum();
 
 
 // Carson rule
-function updateCarson(){const W=+$('carsonW').value,dev=+$('carsonDev').value,beta=dev/W,B=2*(dev+W);$('carsonWVal').textContent=W.toFixed(1)+' kHz';$('carsonDevVal').textContent=dev.toFixed(0)+' kHz';const {c,w,h}=setup($('carsonCanvas')),p=panel(c,w,h,20,40),g=axes(c,w,h,p,0,200,0,1.25,10,5,'Frequency offset from f_c (kHz)','Relative');c.fillStyle=colors.cyan;c.fillRect(g.X(100-B/2),g.Y(1),Math.max(1,g.X(100+B/2)-g.X(100-B/2)),g.Y(0)-g.Y(1));c.strokeStyle=colors.orange;c.lineWidth=2;c.beginPath();c.moveTo(g.X(100-B/2),p.t);c.lineTo(g.X(100-B/2),p.b);c.moveTo(g.X(100+B/2),p.t);c.lineTo(g.X(100+B/2),p.b);c.stroke();c.fillStyle=colors.tick;c.font='12px Arial';c.textAlign='left';c.fillText('Illustrative Carson bandwidth window',p.l+8,p.t+14);readout($('carsonReadout'),`<span>Modulation index: <b>β = ${beta.toFixed(2)}</b></span><span>Peak deviation: <b>${dev.toFixed(1)} kHz</b></span><span>Carson bandwidth: <b>${B.toFixed(1)} kHz</b></span><span>Classification: <b>${beta<.3?'Narrowband tendency':beta>3?'Wideband FM':'Intermediate'}</b></span>`);}['carsonW','carsonDev'].forEach(id=>$(id).addEventListener('input',updateCarson));updateCarson();
+function updateCarson(){const W=+$('carsonW').value,dev=+$('carsonDev').value,beta=dev/W,B=2*(dev+W);$('carsonWVal').textContent=W.toFixed(1)+' kHz';$('carsonDevVal').textContent=dev.toFixed(0)+' kHz';const {c,w,h}=setup($('carsonCanvas')),p=panel(c,w,h,20,40),g=axes(c,w,h,p,0,200,0,1.25,10,5,'Frequency (kHz)','arbitrary units');c.fillStyle=colors.cyan;c.fillRect(g.X(100-B/2),g.Y(1),Math.max(1,g.X(100+B/2)-g.X(100-B/2)),g.Y(0)-g.Y(1));c.strokeStyle=colors.orange;c.lineWidth=2;c.beginPath();c.moveTo(g.X(100-B/2),p.t);c.lineTo(g.X(100-B/2),p.b);c.moveTo(g.X(100+B/2),p.t);c.lineTo(g.X(100+B/2),p.b);c.stroke();c.fillStyle=colors.tick;c.font='12px Arial';c.textAlign='left';c.fillText('Illustrative Carson bandwidth window',p.l+8,p.t+14);readout($('carsonReadout'),`<span>Mod. index: <b>β = ${beta.toFixed(2)}</b></span><span>Max. deviation: <b>${dev.toFixed(1)} kHz</b></span><span>Carson bandwidth: <b>${B.toFixed(1)} kHz</b></span><span>Classification: <b>${beta<.3?'Narrowband':beta>3?'Wideband FM':'Intermediate'}</b></span>`);}['carsonW','carsonDev'].forEach(id=>$(id).addEventListener('input',updateCarson));updateCarson();
 // Conceptual first-order PLL tracking
 function updatePLL(){const tau=+$('pllSpeed').value,f=+$('pllFreq').value;$('pllSpeedVal').textContent=tau.toFixed(1);$('pllFreqVal').textContent=f.toFixed(1)+' Hz';const t0=0,t1=2/f,dt=(t1/1500),samples=[];let y=0;for(let i=0;i<=1500;i++){const t=i*dt,x=Math.cos(TAU*f*t);y+=dt*tau*(x-y);samples.push([t,x,y]);}const {c,w,h}=setup($('pllCanvas')),p=panel(c,w,h,25,40),g=axes(c,w,h,p,t0,t1,-1.3,1.3,8,4,'t (s)','Amplitude');[[1,colors.green],[2,colors.cyan]].forEach(([which,col])=>{c.strokeStyle=col;c.lineWidth=2.4;c.beginPath();samples.forEach(([t,x,v],i)=>{const xx=g.X(t),yy=g.Y(which===1?x:v);if(i===0)c.moveTo(xx,yy);else c.lineTo(xx,yy);});c.stroke();});c.fillStyle=colors.green;c.font='12px Arial';c.textAlign='left';c.fillText('Message / ideal target',p.l+8,p.t+14);c.fillStyle=colors.cyan;c.fillText('Recovered PLL output',p.l+170,p.t+14);const err=samples.reduce((s,z)=>s+(z[1]-z[2])**2,0)/samples.length;readout($('pllReadout'),`<span>Loop response: <b>${tau.toFixed(1)} s⁻¹</b></span><span>Message frequency: <b>${f.toFixed(1)} Hz</b></span><span>Tracking RMSE: <b>${Math.sqrt(err).toFixed(3)}</b></span>`);}['pllSpeed','pllFreq'].forEach(id=>$(id).addEventListener('input',updatePLL));updatePLL();
 // Quiz
