@@ -636,9 +636,9 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
   <div class="card"><h3>Indirect method: Narrowband FM followed by frequency multiplication</h3>
     <p>The indirect method first generates a narrowband FM signal using an integrator and an AM modulator, 
       and then increases its modulation index using a frequency multiplier.</p>
-    <p><b>Stage 1:</b> Generate \(x_N(t)=A_c\cos(2\pi f_c t\)-A_c\phi(t)\sin(2\pi f_c t)\) 
-    where \(\phi(t)=2\pi k_f\int_{-\infty}^tm(\tau)d\tau\) and \(\phi(t)\ll 1\). 
-    This is a narrowband FM signal.</p>
+    <p><b>Stage 1:</b> Generate \(x_N(t)=A_c\cos(2\pi f_c t)-A_c\phi(t)\sin(2\pi f_c t)\) 
+    where \(\phi(t)=2\pi k_f\int_{-\infty}^tm(\tau)d\tau\) and \(\phi(t)\ll 1\).</p>
+    <p class="sub">This is a narrowband FM signal.</p>
     <div class="diagram">
       <svg class="mod" viewBox="0 0 560 155"
           style="display:block;width:100%;max-width:560px;height:auto;margin:auto"
@@ -747,8 +747,8 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
         </foreignObject>
       </svg>
     </div>
-    <p><b>Stage 2:</b> Convert \(x_N(t)\) into a wideband FM signal using a frequency multiplier circuit 
-    in addition to and a multiplication with a local oscillator and a BPF.</p>
+    <p><b>Stage 2:</b> Convert \(x_N(t)\) into a wideband FM signal using a frequency multiplier circuit, 
+    followed by a multiplication with a local oscillator and a BPF.</p>
     <div class="diagram"><svg class="mod" viewBox="0 0 720 250" style="display:block;width:100%;max-width:720px;height:auto;margin:auto" role="img" aria-label="Indirect FM generation block diagram"><defs><marker id="indArrow" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/></marker></defs><foreignObject x="0" y="35" width="65" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(m(t)\)</div></foreignObject><path class="ln" d="M65 52H110" marker-end="url(#indArrow)"/><rect class="node" x="110" y="27" width="145" height="50" rx="5"/><foreignObject x="110" y="27" width="145" height="50"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">Narrowband FM</div></foreignObject><path class="ln" d="M255 52H300" marker-end="url(#indArrow)"/><rect class="node" x="300" y="27" width="130" height="50" rx="5"/><foreignObject x="300" y="27" width="130" height="50"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">Frequency multiplier \(\times n\)</div></foreignObject><path class="ln" d="M430 52H475" marker-end="url(#indArrow)"/><circle class="node" cx="495" cy="52" r="17"/><path class="ln" d="M485 52H505M495 42V62"/><path class="ln" d="M512 52H550" marker-end="url(#indArrow)"/><rect class="node" x="550" y="27" width="100" height="50" rx="5"/><foreignObject x="550" y="27" width="100" height="50"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">BPF</div></foreignObject><path class="ln" d="M650 52H690" marker-end="url(#indArrow)"/><foreignObject x="665" y="90" width="55" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(x(t)\)</div></foreignObject><foreignObject x="465" y="145" width="125" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">LO at \(f_{LO}\)</div></foreignObject><path class="ln" d="M495 145V72" marker-end="url(#indArrow)"/><foreignObject x="110" y="105" width="320" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13px">Stage 1: create a small phase deviation</div></foreignObject><foreignObject x="110" y="175" width="540" height="45"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13px">Stage 2: multiply the carrier and phase deviation, then mix/filter to the desired center frequency</div></foreignObject></svg></div>
     <p class="sub">A frequency multiplier changes \(A_c\cos(2\pi f_ct+\phi(t))\) into  \(A_c\cos(2\pi nf_ct+n\phi(t))\)
       (multiplies the instantaneous phase by \(n\)). The mixer and bandpass filter shift the signal to a desired center frequency.</p>
