@@ -58,6 +58,59 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.bessel-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 18px 0 10px;
+  border: 1px solid var(--line, #334155);
+  border-radius: 10px;
+}
+
+.bessel-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bessel-table th,
+.bessel-table td {
+  padding: 9px 10px;
+  border: 1px solid var(--line, #334155);
+  white-space: nowrap;
+}
+
+.bessel-table thead th {
+  background: #142538;
+  color: #55c8f2;
+  font-weight: 700;
+}
+
+.bessel-table tbody th {
+  background: #101d2b;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.bessel-table tbody td {
+  color: #e2e8f0;
+}
+
+.bessel-table tbody tr:nth-child(even) td {
+  background: rgba(85, 200, 242, 0.045);
+}
+
+.bessel-table tbody tr:hover td,
+.bessel-table tbody tr:hover th {
+  background: rgba(85, 200, 242, 0.11);
+}
+
+.bessel-table .beta-head {
+  vertical-align: middle;
+}
 </style>
 </head>
 <body>
@@ -127,97 +180,129 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 </div>
 
 <div class="callout">
-    <div class="grid">
-        <div><h3>Warming up exercise</h3>
-            Consider the signal \(m(t)\) shown in the figure, and let \(x(t)=\cos(2\pi f_c t+\phi(t))\) where \(\phi(t)=2\pi\int_{-\infty}^tm(\tau)d\tau\). 
-            <p>Plot \(\phi(t)\) and \(x(t)\).</p>
-        </div>
-        <div class="diagram" style="width:100%; min-width:0; overflow:hidden; padding:6px; display:flex; justify-content:center; background:#ffe0d6;">
-            <svg viewBox="0 0 620 310"
-                 role="img"
-                 aria-label="Piecewise message signal"
-                 style="display:block; width:100%; max-width:440px; height:auto;">
-          
-              <defs>
-                <clipPath id="fmMessageClip">
-                  <rect x="70" y="30" width="510" height="220"/>
-                </clipPath>
-              </defs>
-          
-              <!-- Light background surrounding the plot -->
-              <rect x="0" y="0" width="620" height="310" fill="#ffe0d6"/>
-          
-              <!-- Black plotting area -->
-              <rect x="70" y="30" width="510" height="220"
-                    fill="#05090f" stroke="#000000" stroke-width="1"/>
-          
-              <!-- Grid -->
-              <g stroke="#334155" stroke-width="0.7">
-                <path d="
-                  M70 30V250 M133.75 30V250 M197.5 30V250
-                  M261.25 30V250 M325 30V250 M388.75 30V250
-                  M452.5 30V250 M516.25 30V250
-                  M70 66.67H580 M70 103.33H580 M70 140H580
-                  M70 176.67H580 M70 213.33H580"/>
-              </g>
-          
-              <!-- Axes inside plot -->
-              <g stroke="#cbd5e1" stroke-width="1">
-                <path d="M70 140H580 M197.5 30V250"/>
-              </g>
-          
-              <!-- Signal -->
-              <g clip-path="url(#fmMessageClip)">
-                <path d="M70 140 H197.5 V66.67 H325 V213.33 H452.5 V140 H580"
-                      fill="none"
-                      stroke="#55c8f2"
-                      stroke-width="2.2"
-                      stroke-linejoin="round"/>
-              </g>
-          
-              <!-- X-axis ticks and labels -->
-            <g stroke="#000000" stroke-width="1.2" fill="#000000"
-            font-size="15" text-anchor="middle">
-            <path d="M70 250v5 M133.75 250v5 M197.5 250v5
-                    M261.25 250v5 M325 250v5 M388.75 250v5
-                    M452.5 250v5 M516.25 250v5 M580 250v5"/>
-            <text x="70" y="272" stroke="none">−1</text>
-            <text x="133.75" y="272" stroke="none">−0.5</text>
-            <text x="197.5" y="272" stroke="none">0</text>
-            <text x="261.25" y="272" stroke="none">0.5</text>
-            <text x="325" y="272" stroke="none">1</text>
-            <text x="388.75" y="272" stroke="none">1.5</text>
-            <text x="452.5" y="272" stroke="none">2</text>
-            <text x="516.25" y="272" stroke="none">2.5</text>
-            <text x="580" y="272" stroke="none">3</text>
-            </g>
-
-            <!-- Y-axis ticks and labels -->
-            <g stroke="#000000" stroke-width="1.2" fill="#000000"
-            font-size="15" text-anchor="end">
-            <path d="M65 30h5 M65 66.67h5 M65 103.33h5 M65 140h5
-                    M65 176.67h5 M65 213.33h5 M65 250h5"/>
-            <text x="60" y="35" stroke="none">1.5</text>
-            <text x="60" y="71.67" stroke="none">1</text>
-            <text x="60" y="108.33" stroke="none">0.5</text>
-            <text x="60" y="145" stroke="none">0</text>
-            <text x="60" y="181.67" stroke="none">−0.5</text>
-            <text x="60" y="218.33" stroke="none">−1</text>
-            <text x="60" y="255" stroke="none">−1.5</text>
-            </g>
-
-            <!-- Axis titles -->
-            <g fill="#000000" font-size="18" font-weight="500">
-            <text x="325" y="302" text-anchor="middle">t (s)</text>
-            <text x="18" y="140" text-anchor="middle"
-                transform="rotate(-90 18 140)">m(t)</text>
-            </g>
-            </svg>
-          </div>
+  <div class="grid">
+    <div><h3>Warming up exercise</h3>
+        Consider the signal \(m(t)\) shown in the figure, and let \(x(t)=\cos(2\pi f_c t+\phi(t))\) 
+        where \(\phi(t)=2\pi k_f \int_{-\infty}^tm(\tau)d\tau\) for some constant \(k_f>0\). 
+        <p>Plot \(\phi(t)\) and \(x(t)\).</p>
     </div>
+    <div class="diagram" style="width:100%; min-width:0; overflow:hidden; padding:6px; display:flex; justify-content:center; background:#ffffff;">
+      <svg viewBox="0 0 620 310"
+            role="img"
+            aria-label="Piecewise message signal"
+            style="display:block; width:100%; max-width:440px; height:auto;">
+    
+        <defs>
+          <clipPath id="fmMessageClip">
+            <rect x="70" y="30" width="510" height="220"/>
+          </clipPath>
+        </defs>
+    
+        <!-- Light background surrounding the plot -->
+        <rect x="0" y="0" width="620" height="310" fill="#ffffff"/>
+    
+        <!-- Black plotting area -->
+        <rect x="70" y="30" width="510" height="220"
+              fill="#05090f" stroke="#000000" stroke-width="1"/>
+    
+        <!-- Grid -->
+        <g stroke="#334155" stroke-width="0.7">
+          <path d="
+            M70 30V250 M133.75 30V250 M197.5 30V250
+            M261.25 30V250 M325 30V250 M388.75 30V250
+            M452.5 30V250 M516.25 30V250
+            M70 66.67H580 M70 103.33H580 M70 140H580
+            M70 176.67H580 M70 213.33H580"/>
+        </g>
+    
+        <!-- Axes inside plot -->
+        <g stroke="#cbd5e1" stroke-width="1">
+          <path d="M70 140H580 M197.5 30V250"/>
+        </g>
+    
+        <!-- Signal -->
+        <g clip-path="url(#fmMessageClip)">
+          <path d="M70 140 H197.5 V66.67 H325 V213.33 H452.5 V140 H580"
+                fill="none"
+                stroke="#55c8f2"
+                stroke-width="2.2"
+                stroke-linejoin="round"/>
+        </g>
+    
+        <!-- X-axis ticks and labels -->
+      <g stroke="#000000" stroke-width="1.2" fill="#000000"
+      font-size="15" text-anchor="middle">
+      <path d="M70 250v5 M133.75 250v5 M197.5 250v5
+              M261.25 250v5 M325 250v5 M388.75 250v5
+              M452.5 250v5 M516.25 250v5 M580 250v5"/>
+      <text x="70" y="272" stroke="none">−1</text>
+      <text x="133.75" y="272" stroke="none">−0.5</text>
+      <text x="197.5" y="272" stroke="none">0</text>
+      <text x="261.25" y="272" stroke="none">0.5</text>
+      <text x="325" y="272" stroke="none">1</text>
+      <text x="388.75" y="272" stroke="none">1.5</text>
+      <text x="452.5" y="272" stroke="none">2</text>
+      <text x="516.25" y="272" stroke="none">2.5</text>
+      <text x="580" y="272" stroke="none">3</text>
+      </g>
+
+      <!-- Y-axis ticks and labels -->
+      <g stroke="#000000" stroke-width="1.2" fill="#000000"
+      font-size="15" text-anchor="end">
+      <path d="M65 30h5 M65 66.67h5 M65 103.33h5 M65 140h5
+              M65 176.67h5 M65 213.33h5 M65 250h5"/>
+      <text x="60" y="35" stroke="none">1.5</text>
+      <text x="60" y="71.67" stroke="none">1</text>
+      <text x="60" y="108.33" stroke="none">0.5</text>
+      <text x="60" y="145" stroke="none">0</text>
+      <text x="60" y="181.67" stroke="none">−0.5</text>
+      <text x="60" y="218.33" stroke="none">−1</text>
+      <text x="60" y="255" stroke="none">−1.5</text>
+      </g>
+
+      <!-- Axis titles -->
+      <g fill="#000000" font-size="18" font-weight="500">
+      <text x="325" y="302" text-anchor="middle">t (s)</text>
+      <text x="18" y="140" text-anchor="middle"
+          transform="rotate(-90 18 140)">m(t)</text>
+      </g>
+      </svg>
+    </div>
+  </div>
 </div>
 
+<div class="wd" id="activityDemo">
+  <div class="cap">Interactive 7.1</div>
+  <h3>From a square-wave message to phase and FM waveform</h3>
+  <p class="sub">Explore how \(k_f\) and \(f_c\) affect the signal \(x(t)\).</p>
+
+  <div class="ctl">
+    <label>
+      \(k_f\): <output id="actKVal">1.0</output>
+      <input id="actK" type="range" min="0.5" max="3" step="0.1" value="1">
+    </label>
+    <label>
+      \(f_c\): <output id="actFcVal">5.0 Hz</output>
+      <input id="actFc" type="range" min="2" max="12" step="0.5" value="5">
+    </label>
+  </div>
+
+  <canvas id="activityCanvas" width="900" height="330"></canvas>
+
+  <div class="btn-row">
+    <button id="activityRun">▶ Play</button>
+    <button class="secondary" id="activityReset">Reset</button>
+  </div>
+
+  <p class="note" id="activityTime">Simulation time: 0.00 s</p>
+
+  <div class="readout" id="activityEquation"></div>
+</div>
 </section>
+
+
+
+
 
 <section id="angle"><h2><small>2</small> Angle modulation</h2>
 
@@ -256,7 +341,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 </div>
 
 <div class="wd" id="angleDemo">
-    <div class="cap">Interactive 7.1</div><h3>Compare AM, FM, and PM waveforms</h3>
+    <div class="cap">Interactive 7.2</div><h3>Compare AM, FM, and PM waveforms</h3>
     <p class="sub">Change the message frequency and modulation strength. 
         Notice how AM changes the carrier amplitude, while FM and PM preserve it.</p>
     <div class="ctl"><label>Modulation type<select id="angleType">
@@ -304,7 +389,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
         and the modulation index is \(\beta=\frac{k_f a}{f_m}\).</p>
 </div>
 
-<div class="wd" id="fmDemo"><div class="cap">Interactive 7.2</div><h3>Explore an FM signal in time for \(m(t)=a\cos(2\pi f_m t)\)</h3>
+<div class="wd" id="fmDemo"><div class="cap">Interactive 7.3</div><h3>Explore an FM signal in time for \(m(t)=a\cos(2\pi f_m t)\)</h3>
     <p class="sub">Note how the carrier cycles faster when the message is positive and slower when it is negative.</p>
     <div class="ctl">
         <label>\(a\): <output id="fmAVal">1.0</output><input id="fmA" type="range" min="0.2" max="1.5" step="0.1" value="1"></label>
@@ -318,33 +403,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 
 <!--<div class="card"><h3>Worked example</h3><p>Let \(m(t)=\cos(\pi t)\), \(k_f=3\), and \(f_c=5\) Hz. Then \(f_m=0.5\) Hz and</p><div class="eq">\[\Delta f(t)=3\cos(\pi t),\qquad f_i(t)=5+3\cos(\pi t).\]</div><p>The instantaneous frequency varies between 2 Hz and 8 Hz, while the amplitude of \(x(t)\) remains constant.</p></div>
 -->
-<div class="wd" id="activityDemo">
-    <div class="cap">Interactive 7.3</div>
-    <h3>From a square-wave message to phase and FM waveform</h3>
-    <p class="sub">Explore how the frequency deviation constant and carrier frequency affect the FM signal.</p>
-  
-    <div class="ctl">
-      <label>
-        \(k_f\): <output id="actKVal">1.0 Hz/unit</output>
-        <input id="actK" type="range" min="0.5" max="3" step="0.1" value="1">
-      </label>
-      <label>
-        \(f_c\): <output id="actFcVal">5.0 Hz</output>
-        <input id="actFc" type="range" min="2" max="12" step="0.5" value="5">
-      </label>
-    </div>
-  
-    <canvas id="activityCanvas" width="900" height="330"></canvas>
-  
-    <div class="btn-row">
-      <button id="activityRun">▶ Play</button>
-      <button class="secondary" id="activityReset">Reset</button>
-    </div>
-  
-    <p class="note" id="activityTime">Simulation time: 0.00 s</p>
-  
-    <div class="readout" id="activityEquation"></div>
-  </div>
+
 </section>
 
 
@@ -366,6 +425,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
         <li><b>Symmetry:</b> \(J_{-n}(\beta)=(-1)^nJ_n(\beta)\).</li>
         <li><b>Power:</b> \(\sum_{n=-\infty}^{\infty}J_n^2(\beta)=1\).</li>
         <li><b>Small \(\beta\) approximation:</b> For small \(\beta\), \(J_n(\beta)\approx (\beta/2)^n/n!\).</li>
+        <li><b>Limit:</b> \(J_n(\beta)\to0\) as \(n\to\infty\)</li>
     </ul>
     <p class="sub">These properties are useful in the analysis of the FM spectrum.</p>
 </div>
@@ -381,7 +441,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 </div>
 
 <div class="wd" id="spectrumDemo">
-    <div class="cap">Interactive 7.4</div><h3>FM spectrum and Bessel coefficients</h3>
+    <div class="cap">Interactive 7.4</div><h3>FM spectrum for a sinusoidal message</h3>
     <p class="sub">Adjust \(\beta\) to see how the sideband amplitudes change. Here, \(f_c=10, A_c=1\).</p>
     <div class="ctl">
         <label>Modulation index, \(\beta\): <output id="specBetaVal">2.0</output><input id="specBeta" type="range" min="0" max="12" step="0.1" value="2"></label>
@@ -395,7 +455,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 <div class="card"><h3>Narrowband and wideband FM</h3>
     <ul>
         <li><b>Narrowband FM:</b> When \(\beta\ll1\), the carrier and first pair of spectral components dominate:
-        \[x(t)\approx A_c\cos(2\pi f_ct)+\frac{A_c\beta}{2}\left[\cos 2\pi(f_c+f_m)t-\cos 2\pi(f_c-f_m)t\right].\]
+        \[x(t)\approx A_c\cos(2\pi f_ct)+\frac{A_c\beta}{2}\left[\cos (2\pi(f_c+f_m)t)-\cos (2\pi(f_c-f_m)t)\right].\]
         <p class="sub">Narrowband FM offers limited noise-immunity improvement over AM.</p>
         </li>
         <li><b>Wideband FM:</b> When \(\beta\gg1\), many sideband pairs carry significant power. 
@@ -410,20 +470,68 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 
 <section id="bandwidth"><h2><small>5</small> Effective bandwidth and Carson's rule</h2>
 <div class="card"><h3>Effective bandwidth</h3>
-  <p>The FM spectrum has infinite bandwidth, but \(J_n(\beta)\to0\) as \(n\to\infty\). This allows us to define an <b>effective bandwidth</b> instead.</p>
+  <p>The FM spectrum has infinite bandwidth. But since \(J_n(\beta)\to0\) as \(n\to\infty\), 
+    we can define a finite effective bandwidth.</p>
   <div class="eq">
-    The effective bandwidth of an FM signal is the bandwidth with contains \(\approx 98\%\) of the power.
+    The <b>effective bandwidth</b> of an FM signal is the bandwidth with contains \(\approx 98\%\) of the power.
   </div>
 </div>
 
-<div class="callout"><b>Example: Effective bandwidth for a sinusoidal message</b>
+<div class="callout"><h3>Example: Effective bandwidth for a sinusoidal message</h3>
   If \(m(t)=a\cos(2\pi f_m t)\), then \(98\%\) of the power of the corresponding FM signal \(x(t)\) is in a bandwidth \(B\approx 2(\beta+1)f_m\) where \(\beta=\frac{ak_f}{f_m}\) is the modualtion index.
 </div>
 
+<div class="card">
+  <h3>Bessel Function Values</h3>
+  <p>
+    The following table lists values of the Bessel functions of the first
+    kind, \(J_n(\beta)\), for selected values of the modulation index
+    \(\beta\) and sideband order \(n\).
+  </p>
+
+  <div class="bessel-table-wrap">
+    <table class="bessel-table">
+      <thead>
+        <tr>
+          <th class="beta-head" rowspan="2">\(\beta\)</th>
+          <th colspan="9">Bessel function \(J_n(\beta)\)</th>
+        </tr>
+        <tr>
+          <th>\(n=0\)</th>
+          <th>\(n=1\)</th>
+          <th>\(n=2\)</th>
+          <th>\(n=3\)</th>
+          <th>\(n=4\)</th>
+          <th>\(n=5\)</th>
+          <th>\(n=6\)</th>
+          <th>\(n=7\)</th>
+          <th>\(n=8\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th>0</th><td>1.00</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th>0.25</th><td>0.98</td><td>0.12</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th>0.5</th><td>0.94</td><td>0.24</td><td>0.03</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th>1.0</th><td>0.77</td><td>0.44</td><td>0.11</td><td>0.02</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th>2.0</th><td>0.22</td><td>0.58</td><td>0.35</td><td>0.13</td><td>0.03</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th>3.0</th><td>-0.26</td><td>0.34</td><td>0.49</td><td>0.31</td><td>0.13</td><td>0.04</td><td>0.01</td><td>—</td><td>—</td></tr>
+        <tr><th>4.0</th><td>-0.40</td><td>-0.07</td><td>0.36</td><td>0.43</td><td>0.28</td><td>0.13</td><td>0.05</td><td>0.02</td><td>—</td></tr>
+        <tr><th>5.0</th><td>-0.18</td><td>-0.33</td><td>0.05</td><td>0.36</td><td>0.39</td><td>0.26</td><td>0.13</td><td>0.05</td><td>0.02</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note">
+    Values are rounded to two decimal places. Dashes indicate entries
+    not listed in the reference table.
+  </p>
+</div>
+
+
 <div class="card"><h3>Carson's rule</h3>
-  Carson's rule is a generalization of the effective bandwidth for a sinusoidal messages to the case with an arbitrary message with bandwidth \(W)\.
+  Carson's rule is a generalization of the effective bandwidth for a sinusoidal messages to an arbitrary message.
   <div class="eq">
-    For an arbitrary message with bandwidth \(W\), the effective bandwidth of the FM signal is \(B\approx2(\beta+1)W,\) where \(\beta=\frac{k_f\max_t|m(t)|}{W}\) is the modulation index.</div>
+    For an arbitrary message with bandwidth \(W\), the effective bandwidth of the FM signal is \[B\approx2(\beta+1)W,\] where \(\beta=\frac{k_f\max_t|m(t)|}{W}\) is the modulation index.
   </div>
   <p class="sub">In practice, \(\beta\) is 5 or larger, which means that the effective bandwidth of FM is much larger than the bandwidth of AM.</p>
 </div>
