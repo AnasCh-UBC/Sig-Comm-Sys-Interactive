@@ -577,11 +577,11 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
   <p class="sub">An FM signal can be generated direclty or indirectly with the help of an AM modulator.</p>
 
   <div class="card"><h3>Direct method: Voltage-controlled oscillator</h3>
-    <p>The direct method uses a voltage-controlled oscillator (VCO)</p> 
+    <p>The direct method uses a voltage-controlled oscillator (VCO).</p> 
     <div class="eq">
       A VCO is a sinusoidal signal source that changes its frequency according to an applied voltage.
     </div>
-    <p>One implementation uses a varactor diode (a voltage controlled capacitor) 
+    <p class="sub">One implementation uses a varactor diode (a voltage controlled capacitor) 
       whose capacitance is controlled by the message signal, 
       thereby changing the resonance frequency of the oscillator.</p>
     <div class="diagram">
@@ -609,7 +609,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       <rect class="node" x="152" y="26" width="184" height="48" rx="4.5"/>
       <foreignObject x="152" y="26" width="184" height="48">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
-          Voltage-controlled oscillator
+          VCO
         </div>
       </foreignObject>
 
@@ -619,14 +619,14 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       <!-- Output signal: x_FM(t) -->
       <foreignObject x="418" y="34" width="66" height="32">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
-          \(x_{\mathrm{FM}}(t)\)
+          \(x(t)\)
         </div>
       </foreignObject>
 
       <!-- Note below block -->
       <foreignObject x="164" y="82" width="160" height="28">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:12.5px;">
-          frequency follows \(m(t)\)
+          frequency follows \(\ m(t)\)
         </div>
       </foreignObject>
     </svg>
@@ -636,11 +636,119 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
   <div class="card"><h3>Indirect method: Narrowband FM followed by frequency multiplication</h3>
     <p>The indirect method first generates a narrowband FM signal using an integrator and an AM modulator, 
       and then increases its modulation index using a frequency multiplier.</p>
-    <b>Stage 1:</b> Generate \(x_N(t)=A_c\cos(2\pi f_c t\)-A_c\phi(t)\sin(2\pi f_c t)\) 
+    <p><b>Stage 1:</b> Generate \(x_N(t)=A_c\cos(2\pi f_c t\)-A_c\phi(t)\sin(2\pi f_c t)\) 
     where \(\phi(t)=2\pi k_f\int_{-\infty}^tm(\tau)d\tau\) and \(\phi(t)\ll 1\). 
-    This can be generated using an AM modulator, but is also a narrowband FM signal.
-    <b>Stage 2:</b> Convert \(x_N(t)\) into a wideband FM signal using a frequency multiplier circuit 
-    in addition to and a multiplication with a local oscillator and a BPF. 
+    This is a narrowband FM signal.</p>
+    <div class="diagram">
+      <svg class="mod" viewBox="0 0 560 155"
+          style="display:block;width:100%;max-width:560px;height:auto;margin:auto"
+          role="img" aria-label="Narrowband FM modulator block diagram">
+        <defs>
+          <marker id="nbfmArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
+                  markerWidth="7" markerHeight="6" orient="auto">
+            <path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/>
+          </marker>
+        </defs>
+
+        <!-- Top path: m(t) -> [integral] -> phi(t) -> (x) -> (+) -> x_n(t) -->
+        <foreignObject x="4" y="18" width="58" height="32">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+            \(m(t)\)
+          </div>
+        </foreignObject>
+
+        <path class="ln" d="M64 34H116" marker-end="url(#nbfmArrow)"/>
+
+        <!-- Integrator block -->
+        <rect class="node" x="120" y="12" width="38" height="44" rx="4"/>
+        <foreignObject x="120" y="12" width="38" height="44">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+            \(\int\)
+          </div>
+        </foreignObject>
+
+        <!-- phi(t) branch -->
+        <path class="ln" d="M158 34H224" marker-end="url(#nbfmArrow)"/>
+        <foreignObject x="166" y="0" width="54" height="28">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+            \(\phi(t)\)
+          </div>
+        </foreignObject>
+
+        <!-- Multiplier symbol (otimes) -->
+        <foreignObject x="226" y="16" width="32" height="36">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+            \(\otimes\)
+          </div>
+        </foreignObject>
+
+        <!-- Multiplier to summer with minus sign -->
+        <path class="ln" d="M260 34H452" marker-end="url(#nbfmArrow)"/>
+        <foreignObject x="424" y="6" width="24" height="24">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:14px;">
+            \(-\)
+          </div>
+        </foreignObject>
+
+        <!-- Summer symbol (oplus) -->
+        <foreignObject x="454" y="16" width="32" height="36">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+            \(\oplus\)
+          </div>
+        </foreignObject>
+
+        <!-- Output signal: x_n(t) -->
+        <path class="ln" d="M488 34H518" marker-end="url(#nbfmArrow)"/>
+        <foreignObject x="520" y="18" width="38" height="32">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+            \(x_n(t)\)
+          </div>
+        </foreignObject>
+
+        <!-- Bottom path: A_c sin(2 pi f_c t) split to multiplier and pi/2 shift -->
+        <foreignObject x="72" y="96" width="114" height="32">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+            \(A_c\sin(2\pi f_c t)\)
+          </div>
+        </foreignObject>
+
+        <!-- Horizontal carrier feed from x=188 to split at x=242 -->
+        <path class="ln" d="M188 112H242"/>
+
+        <!-- Vertical branch up into multiplier -->
+        <path class="ln" d="M242 112V56" marker-end="url(#nbfmArrow)"/>
+
+        <!-- Horizontal branch right into shift pi/2 block -->
+        <path class="ln" d="M242 112H272" marker-end="url(#nbfmArrow)"/>
+
+        <!-- Shift pi/2 block -->
+        <rect class="node" x="276" y="88" width="84" height="48" rx="4"/>
+        <foreignObject x="276" y="88" width="84" height="48">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:14px;">
+            shift \(\frac{\pi}{2}\)
+          </div>
+        </foreignObject>
+
+        <!-- Shifted carrier wire: right to x=470, then up into summer -->
+        <path class="ln" d="M360 112H470V56" marker-end="url(#nbfmArrow)"/>
+
+        <!-- Plus sign on vertical input into summer -->
+        <foreignObject x="471" y="72" width="24" height="24">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:14px;">
+            \(+\)
+          </div>
+        </foreignObject>
+
+        <!-- Shifted carrier label below horizontal segment -->
+        <foreignObject x="358" y="116" width="116" height="32">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+            \(A_c\cos(2\pi f_c t)\)
+          </div>
+        </foreignObject>
+      </svg>
+    </div>
+    <p><b>Stage 2:</b> Convert \(x_N(t)\) into a wideband FM signal using a frequency multiplier circuit 
+    in addition to and a multiplication with a local oscillator and a BPF.</p>
     <div class="diagram"><svg class="mod" viewBox="0 0 720 250" style="display:block;width:100%;max-width:720px;height:auto;margin:auto" role="img" aria-label="Indirect FM generation block diagram"><defs><marker id="indArrow" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/></marker></defs><foreignObject x="0" y="35" width="65" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(m(t)\)</div></foreignObject><path class="ln" d="M65 52H110" marker-end="url(#indArrow)"/><rect class="node" x="110" y="27" width="145" height="50" rx="5"/><foreignObject x="110" y="27" width="145" height="50"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">Narrowband FM</div></foreignObject><path class="ln" d="M255 52H300" marker-end="url(#indArrow)"/><rect class="node" x="300" y="27" width="130" height="50" rx="5"/><foreignObject x="300" y="27" width="130" height="50"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">Frequency multiplier \(\times n\)</div></foreignObject><path class="ln" d="M430 52H475" marker-end="url(#indArrow)"/><circle class="node" cx="495" cy="52" r="17"/><path class="ln" d="M485 52H505M495 42V62"/><path class="ln" d="M512 52H550" marker-end="url(#indArrow)"/><rect class="node" x="550" y="27" width="100" height="50" rx="5"/><foreignObject x="550" y="27" width="100" height="50"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">BPF</div></foreignObject><path class="ln" d="M650 52H690" marker-end="url(#indArrow)"/><foreignObject x="665" y="90" width="55" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">\(x(t)\)</div></foreignObject><foreignObject x="465" y="145" width="125" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl">LO at \(f_{LO}\)</div></foreignObject><path class="ln" d="M495 145V72" marker-end="url(#indArrow)"/><foreignObject x="110" y="105" width="320" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13px">Stage 1: create a small phase deviation</div></foreignObject><foreignObject x="110" y="175" width="540" height="45"><div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13px">Stage 2: multiply the carrier and phase deviation, then mix/filter to the desired center frequency</div></foreignObject></svg></div>
     <p class="sub">A frequency multiplier changes \(A_c\cos(2\pi f_ct+\phi(t))\) into  \(A_c\cos(2\pi nf_ct+n\phi(t))\)
       (multiplies the instantaneous phase by \(n\)). The mixer and bandpass filter shift the signal to a desired center frequency.</p>
