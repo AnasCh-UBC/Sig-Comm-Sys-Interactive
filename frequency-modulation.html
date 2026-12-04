@@ -449,7 +449,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     <div class="cap">Interactive 7.4</div><h3>FM spectrum for a sinusoidal message</h3>
     <p class="sub">Adjust \(\beta\) to see how the sideband amplitudes change. Here, \(f_c=10, A_c=1\).</p>
     <div class="ctl">
-        <label>Modulation index, \(\beta\): <output id="specBetaVal">2.0</output><input id="specBeta" type="range" min="0" max="12" step="0.1" value="2"></label>
+        <label>Modulation index, \(\beta\): <output id="specBetaVal">2.0</output><input id="specBeta" type="range" min="0" max="7" step="0.1" value="2"></label>
         <label>Maximum order: <output id="specNVal">8</output><input id="specN" type="range" min="3" max="10" step="1" value="8"></label>
     </div>
     <canvas id="spectrumCanvas" width="900" height="330"></canvas>
@@ -463,7 +463,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 
 
 <section id="bandwidth"><h2><small>5</small> Effective bandwidth and Carson's rule</h2>
-  Using the demo above, observe how many spectral components around \(\fc\) carry most of the power, for different values of \(\beta\).
+  Using the demo above, observe how many spectral components around \(f_c\) carry most of the power, for different values of \(\beta\).
 
   <div class="card"><h3>Effective bandwidth</h3>
     Theoretically, the FM spectrum has infinite bandwidth. But the property \(J_n(\beta)\to0\) as \(n\to\infty\) 
@@ -473,35 +473,30 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     </div>
   </div>
 
-<div class="card"><h3>Narrowband and wideband FM</h3>
-  For \(m(t)=a\cos(2\pi f_m t)\), we can define the following types of FM based on the bandwidth:
+ 
+<div class="card"><h3>Effective bandwidth for a sinusoidal message</h3>
+  For \(m(t)=a\cos(2\pi f_m t)\), the effective bandwidth of the FM signal \(x(t)\) is:
     <ul>
-        <li><b>Narrowband FM</b> defined for \(\beta\ll1\). 
-          In this case, the carrier and first pair of spectral components dominate, leading to an effective bandwidth \(B=2f_m\):
+        <li> \(B=2f_m\) if \(\beta\) is small. 
+          In this case, the carrier and first pair of spectral components dominate:
         \[x(t)\approx A_c\cos(2\pi f_ct)+\frac{A_c\beta}{2}\left[\cos (2\pi(f_c+f_m)t)-\cos (2\pi(f_c-f_m)t)\right].\]
-        <p class="sub">Narrowband FM offers limited noise-immunity improvement over AM.</p>
         </li>
-        <li><b>Wideband FM</b> defined for \(\beta\gg1\). 
-          In this case, many spectral components carry significant power. The effective bandwidth is approximated as \(B=2(\beta+1)f_m\), 
-          which is much larger than the effective bandwidth for narrowband FM.
-        <p class="sub">Commercial FM broadcasting is a common wideband-FM application.</p>
+        <li>\(B\approx 2(\beta+1)f_m\) if \(\beta\) is large. 
+          In this case, many spectral components carry significant power.  
         </li>
     </ul>
 </div>
 
 <div class="callout"><h3>Exercise: Effective bandwidth for a sinusoidal message</h3>
   Consider a message signal \(m(t)=a\cos(2\pi f_m t)\). Show using the table below that \(98\%\) of the power of the FM signal 
-  is in a bandwidth \(2f_m\) when \(\beta\) is small (e.g. \(\beta=0.25\)), 
+  is in a bandwidth \(2f_m\) when \(\beta\) is small (e.g. \(\beta=0.5\)), 
   and in a bandwidth of \(2(\beta+1)f_m\) when \(\beta\) is large (e.g. \(\beta=5\)). 
 </div>
 
 <div class="card">
-  <h3>Bessel Function Values</h3>
-  <p>
-    The following table lists values of the Bessel functions of the first
+  <b>Bessel Function Values:</b> The following table lists values of the Bessel functions of the first
     kind, \(J_n(\beta)\), for selected values of the modulation index
     \(\beta\) and sideband order \(n\).
-  </p>
 
   <div class="bessel-table-wrap">
     <table class="bessel-table">
@@ -534,23 +529,43 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       </tbody>
     </table>
   </div>
-
   <p class="note">
-    Values are rounded to two decimal places. Dashes indicate entries
-    not listed in the reference table.
+    Values are rounded to two decimal places. Dashes indicate negligible entries.
   </p>
 </div>
-
 
 <div class="card"><h3>Carson's rule</h3>
   Carson's rule is a generalization of the effective bandwidth for a sinusoidal messages to an arbitrary message.
   <div class="eq">
-    For an arbitrary message with bandwidth \(W\), the effective bandwidth of the FM signal is \[B\approx2(\beta+1)W,\] where \(\beta=\frac{k_f\max_t|m(t)|}{W}\) is the modulation index.
+    For an arbitrary message with bandwidth \(W\), the effective bandwidth of the FM signal is 
+    \[B\approx2(\beta+1)W,\] where \(\beta=\frac{k_f\max_t|m(t)|}{W}\) is the modulation index.
   </div>
   <p class="sub">In practice, \(\beta\) is 5 or larger, which means that the effective bandwidth of FM is much larger than the bandwidth of AM.</p>
 </div>
 
-<div class="wd" id="carsonDemo"><div class="cap">Interactive 7.5</div><h3>Carson's rule calculator</h3><p>Change the message bandwidth and peak frequency deviation. The result updates the modulation index and estimated FM bandwidth.</p><div class="ctl"><label>Message bandwidth, \(W\): <output id="carsonWVal">3.0 kHz</output><input id="carsonW" type="range" min="0.5" max="10" step="0.5" value="3"></label><label>Peak frequency deviation, \(\Delta f_{\max}\): <output id="carsonDevVal">15 kHz</output><input id="carsonDev" type="range" min="1" max="75" step="1" value="15"></label></div><canvas id="carsonCanvas" width="900" height="230"></canvas><div class="readout" id="carsonReadout"></div><p class="note">Narrowband FM has \(\beta_f\ll1\); wideband FM has \(\beta_f\gg1\). In practice, broadcast FM commonly uses a peak deviation of 75 kHz and channel spacing of 200 kHz.</p></div>
+<div class="card"><h3>Narrowband and wideband FM</h3>
+  Based on the value of \(\beta\), we can define two types of FM according to the effective bandwidth:
+  <div class="grid">
+    <div class="tile"><b>Narrowband FM</b> defined for \(\beta\ll1\), where \(B\approx 2W\). 
+        <p class="sub">Narrowband FM offers limited noise-immunity improvement over AM.</p>
+    </div>
+    <div class="tile">
+      <b>Wideband FM</b> defined for \(\beta\gg1\), where \(B\approx 2(\beta+1)W\).
+      <p class="sub">Commercial FM broadcasting is a common wideband-FM application.</p>    
+    </div>
+  </div>
+</div>
+
+<div class="wd" id="carsonDemo"><div class="cap">Interactive 7.5</div><h3>Carson's rule calculator</h3>
+<p class="sub">Change the message bandwidth \(W\) and maximum frequency deviation \(\Delta_{f,max}\). 
+  Observe the FM modulation index and effective bandwidth.</p>
+  <div class="ctl">
+    <label>Message bandwidth, \(W\): <output id="carsonWVal">3.0 kHz</output><input id="carsonW" type="range" min="0.5" max="10" step="0.5" value="3"></label>
+    <label>Peak frequency deviation, \(\Delta f_{\max}\): <output id="carsonDevVal">15 kHz</output><input id="carsonDev" type="range" min="1" max="75" step="1" value="15"></label>
+  </div>
+  <canvas id="carsonCanvas" width="900" height="230"></canvas>
+  <div class="readout" id="carsonReadout"></div>
+  <p class="note">Note: In practice, broadcast FM commonly uses a peak deviation of 75 kHz and channel spacing of 200 kHz.</p></div>
 </section>
 
 <section id="generation"><h2><small>6</small> Implementation of an FM modulator</h2>
