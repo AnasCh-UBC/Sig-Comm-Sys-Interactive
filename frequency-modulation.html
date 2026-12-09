@@ -983,9 +983,111 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 </section>
 
 <section id="pm"><h2><small>8</small> Phase modulation and its relation to FM</h2>
-<p>In PM, the phase deviation is proportional to the message:</p><div class="eq">\[x_{PM}(t)=A_c\cos\left(2\pi f_ct+k_pm(t)\right).\]</div>
+<p>In PM, the phase deviation is proportional to the message:</p>
+<div class="eq">\[x(t)=A_c\cos\left(2\pi f_ct+k_pm(t)\right).\]</div>
 <p>Since FM integrates the message before applying it as phase deviation, FM and PM can be implemented using one another:</p>
-<div class="grid"><div class="tile"><h3>FM from a PM modulator</h3><p>Integrate the message, then apply it to a PM modulator.</p><div class="eq">\[m(t)\longrightarrow\int_{-\infty}^{t}m(\tau)d\tau\longrightarrow\text{PM mod.}\longrightarrow\text{FM signal}\]</div></div><div class="tile"><h3>PM from an FM modulator</h3><p>Differentiate the message, then apply it to an FM modulator.</p><div class="eq">\[m(t)\longrightarrow\frac{d}{dt}\longrightarrow\text{FM mod.}\longrightarrow\text{PM signal}\]</div></div></div>
+<div class="tile"><h3>FM from a PM modulator</h3>
+  <p>Integrate the message, then apply it to a PM modulator.</p>
+  <div class="diagram">
+    <svg class="mod" viewBox="0 16 490 76"
+         style="display:block;width:100%;max-width:490px;height:auto;margin:auto"
+         role="img" aria-label="FM generation via integrator and phase modulator">
+      <defs>
+        <marker id="fmPmArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
+                markerWidth="7" markerHeight="6" orient="auto">
+          <path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/>
+        </marker>
+      </defs>
+  
+      <!-- Input signal: m(t) -->
+      <foreignObject x="2" y="34" width="52" height="36">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+          \(m(t)\)
+        </div>
+      </foreignObject>
+  
+      <path class="ln" d="M56 52H90" marker-end="url(#fmPmArrow)"/>
+  
+      <!-- Integrator block -->
+      <rect class="node" x="94" y="24" width="112" height="56" rx="4.5"/>
+      <foreignObject x="94" y="24" width="112" height="56">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13.5px;">
+          \(\displaystyle\int_{-\infty}^{t} m(\tau)\,d\tau\)
+        </div>
+      </foreignObject>
+  
+      <path class="ln" d="M206 52H242" marker-end="url(#fmPmArrow)"/>
+  
+      <!-- PM modulator block -->
+      <rect class="node" x="246" y="28" width="106" height="48" rx="4.5"/>
+      <foreignObject x="246" y="28" width="106" height="48">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13.5px;">
+          PM mod.
+        </div>
+      </foreignObject>
+  
+      <path class="ln" d="M352 52H388" marker-end="url(#fmPmArrow)"/>
+  
+      <!-- Output label: FM signal -->
+      <foreignObject x="390" y="34" width="96" height="36">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:14.5px;justify-content:flex-start;">
+          FM signal
+        </div>
+      </foreignObject>
+    </svg>
+  </div>
+</div>
+<div class="tile"><h3>PM from an FM modulator</h3>
+  <p>Differentiate the message, then apply it to an FM modulator.</p>
+  <div class="diagram">
+    <svg class="mod" viewBox="0 16 490 76"
+         style="display:block;width:100%;max-width:490px;height:auto;margin:auto"
+         role="img" aria-label="PM generation via differentiator and FM modulator">
+      <defs>
+        <marker id="pmFmArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
+                markerWidth="7" markerHeight="6" orient="auto">
+          <path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/>
+        </marker>
+      </defs>
+  
+      <!-- Input signal: m(t) -->
+      <foreignObject x="2" y="34" width="52" height="36">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+          \(m(t)\)
+        </div>
+      </foreignObject>
+  
+      <path class="ln" d="M56 52H94" marker-end="url(#pmFmArrow)"/>
+  
+      <!-- Differentiator block -->
+      <rect class="node" x="98" y="28" width="96" height="48" rx="4.5"/>
+      <foreignObject x="98" y="28" width="96" height="48">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:14px;">
+          \(\dfrac{d}{dt}\)
+        </div>
+      </foreignObject>
+  
+      <path class="ln" d="M194 52H234" marker-end="url(#pmFmArrow)"/>
+  
+      <!-- FM modulator block -->
+      <rect class="node" x="238" y="28" width="112" height="48" rx="4.5"/>
+      <foreignObject x="238" y="28" width="112" height="48">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13.5px;">
+          FM mod.
+        </div>
+      </foreignObject>
+  
+      <path class="ln" d="M350 52H388" marker-end="url(#pmFmArrow)"/>
+  
+      <!-- Output label: PM signal -->
+      <foreignObject x="390" y="34" width="96" height="36">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:14.5px;justify-content:flex-start;">
+          PM signal
+        </div>
+      </foreignObject>
+    </svg>
+  </div>
+</div>
 <p>Equivalently, feeding \(dm(t)/dt\) into an FM modulator produces a phase term proportional to \(m(t)\), which is PM.</p>
 </section>
 
