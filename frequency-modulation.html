@@ -894,7 +894,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
   A PLL is a feedback loop that generates a sinusoidal signal whose phase tracks the input.
   <div class="grid">
     <div class="tile">
-      Let the input FM signal phase be \(\phi(t)\) and the VCO phase be \[\phi_v(t)=2\pi k_v \int_{-\infty}^t v(\tau)d\tau\].
+      Let the input FM signal phase be \(\phi(t)\) and the VCO phase be \[\phi_v(t)=2\pi k_v \int_{-\infty}^t v(\tau)d\tau.\]
     </div>
     <div class="diagram">
       <svg class="mod" viewBox="0 10 565 166"
@@ -1101,6 +1101,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 <div class="quiz-card"><h3>Question 4</h3><fieldset class="quiz-question"><legend>Which blocks form a basic PLL?</legend><label class="quiz-option"><input type="radio" name="q4" value="a"> Rectifier, RC filter, and limiter</label><label class="quiz-option"><input type="radio" name="q4" value="b"> Phase comparator, loop filter, and VCO</label><label class="quiz-option"><input type="radio" name="q4" value="c"> Differentiator and envelope detector only</label></fieldset><p class="quiz-feedback" id="f4"></p></div>
 </div><div class="quiz-actions"><button id="gradeQuiz">Check answers</button><button class="secondary" id="resetQuiz">Reset</button><span class="quiz-score" id="quizScore"></span></div>
 </section>
+
 <footer>APSC 270 · Signals &amp; Communication Systems · Lecture 7: Frequency Modulation</footer>
 </main>
 <script>
@@ -1558,10 +1559,65 @@ updateSpectrum();
 
 // Carson rule
 function updateCarson(){const W=+$('carsonW').value,dev=+$('carsonDev').value,beta=dev/W,B=2*(dev+W);$('carsonWVal').textContent=W.toFixed(1)+' kHz';$('carsonDevVal').textContent=dev.toFixed(0)+' kHz';const {c,w,h}=setup($('carsonCanvas')),p=panel(c,w,h,20,40),g=axes(c,w,h,p,0,200,0,1.25,10,5,'Frequency (kHz)','arbitrary units');c.fillStyle=colors.cyan;c.fillRect(g.X(100-B/2),g.Y(1),Math.max(1,g.X(100+B/2)-g.X(100-B/2)),g.Y(0)-g.Y(1));c.strokeStyle=colors.orange;c.lineWidth=2;c.beginPath();c.moveTo(g.X(100-B/2),p.t);c.lineTo(g.X(100-B/2),p.b);c.moveTo(g.X(100+B/2),p.t);c.lineTo(g.X(100+B/2),p.b);c.stroke();c.fillStyle=colors.tick;c.font='12px Arial';c.textAlign='left';c.fillText('Illustrative Carson bandwidth window',p.l+8,p.t+14);readout($('carsonReadout'),`<span>Mod. index: <b>β = ${beta.toFixed(2)}</b></span><span>Max. deviation: <b>${dev.toFixed(1)} kHz</b></span><span>Carson bandwidth: <b>${B.toFixed(1)} kHz</b></span><span>Classification: <b>${beta<.3?'Narrowband':beta>3?'Wideband FM':'Intermediate'}</b></span>`);}['carsonW','carsonDev'].forEach(id=>$(id).addEventListener('input',updateCarson));updateCarson();
-// Conceptual first-order PLL tracking
-function updatePLL(){const tau=+$('pllSpeed').value,f=+$('pllFreq').value;$('pllSpeedVal').textContent=tau.toFixed(1);$('pllFreqVal').textContent=f.toFixed(1)+' Hz';const t0=0,t1=2/f,dt=(t1/1500),samples=[];let y=0;for(let i=0;i<=1500;i++){const t=i*dt,x=Math.cos(TAU*f*t);y+=dt*tau*(x-y);samples.push([t,x,y]);}const {c,w,h}=setup($('pllCanvas')),p=panel(c,w,h,25,40),g=axes(c,w,h,p,t0,t1,-1.3,1.3,8,4,'t (s)','Amplitude');[[1,colors.green],[2,colors.cyan]].forEach(([which,col])=>{c.strokeStyle=col;c.lineWidth=2.4;c.beginPath();samples.forEach(([t,x,v],i)=>{const xx=g.X(t),yy=g.Y(which===1?x:v);if(i===0)c.moveTo(xx,yy);else c.lineTo(xx,yy);});c.stroke();});c.fillStyle=colors.green;c.font='12px Arial';c.textAlign='left';c.fillText('Message / ideal target',p.l+8,p.t+14);c.fillStyle=colors.cyan;c.fillText('Recovered PLL output',p.l+170,p.t+14);const err=samples.reduce((s,z)=>s+(z[1]-z[2])**2,0)/samples.length;readout($('pllReadout'),`<span>Loop response: <b>${tau.toFixed(1)} s⁻¹</b></span><span>Message frequency: <b>${f.toFixed(1)} Hz</b></span><span>Tracking RMSE: <b>${Math.sqrt(err).toFixed(3)}</b></span>`);}['pllSpeed','pllFreq'].forEach(id=>$(id).addEventListener('input',updatePLL));updatePLL();
+
 // Quiz
-const answers={q1:'b',q2:'b',q3:'a',q4:'b'};function grade(){let score=0;Object.entries(answers).forEach(([q,a],i)=>{const selected=document.querySelector(`input[name="${q}"]:checked`),fb=$('f'+(i+1));if(selected?.value===a){score++;fb.textContent='Correct.';fb.className='quiz-feedback correct';}else{fb.textContent='Not quite. Review the relevant section and try again.';fb.className='quiz-feedback incorrect';}});$('quizScore').textContent=`Score: ${score}/4`;} $('gradeQuiz').addEventListener('click',grade);$('resetQuiz').addEventListener('click',()=>{document.querySelectorAll('#fmQuiz input').forEach(x=>x.checked=false);['f1','f2','f3','f4'].forEach(id=>{$(id).textContent='';$(id).className='quiz-feedback';});$('quizScore').textContent='';});
+const quiz = document.getElementById('fmQuiz');
+const gradeButton = document.getElementById('gradeQuiz');
+const resetButton = document.getElementById('resetQuiz');
+
+const answers = {
+  q1: 'b',
+  q2: 'b',
+  q3: 'a',
+  q4: 'b'
+};
+
+function grade() {
+  let score = 0;
+
+  Object.entries(answers).forEach(([q, answer], i) => {
+    const selected = quiz.querySelector(
+      `input[name="${q}"]:checked`
+    );
+    const feedback = document.getElementById('f' + (i + 1));
+
+    if (selected && selected.value === answer) {
+      score++;
+      feedback.textContent = 'Correct.';
+      feedback.className = 'quiz-feedback correct';
+    } else if (!selected) {
+      feedback.textContent = 'Please select an answer.';
+      feedback.className = 'quiz-feedback incorrect';
+    } else {
+      feedback.textContent =
+        'Not quite. Review the relevant section and try again.';
+      feedback.className = 'quiz-feedback incorrect';
+    }
+  });
+
+  document.getElementById('quizScore').textContent =
+    `Score: ${score}/4`;
+}
+
+function resetQuiz() {
+  quiz.querySelectorAll('input[type="radio"]').forEach(input => {
+    input.checked = false;
+  });
+
+  ['f1', 'f2', 'f3', 'f4'].forEach(id => {
+    const feedback = document.getElementById(id);
+    feedback.textContent = '';
+    feedback.className = 'quiz-feedback';
+  });
+
+  document.getElementById('quizScore').textContent = '';
+}
+
+if (quiz && gradeButton && resetButton) {
+  gradeButton.addEventListener('click', grade);
+  resetButton.addEventListener('click', resetQuiz);
+}
+
 })();
 </script>
 </body></html>
