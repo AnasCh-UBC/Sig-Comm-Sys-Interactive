@@ -830,8 +830,9 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 <p class="sub">An FM signal can be demodulated using a frequency discriminator or a phase-locked loop.</p>
 
 <div class="card"><h3>Frequency discriminator</h3>
-  <p>A frequency discriminator converts frequency variations into amplitude variations. 
-    It is realized using a differentiator and an envelope detector</p>
+  <div class="grid">
+    <p>A frequency discriminator converts frequency variations into amplitude variations. 
+    It is realized using a differentiator and an envelope detector</p>  
     <div class="diagram">
       <svg class="mod" viewBox="0 24 455 72"
            style="display:block;width:100%;max-width:455px;height:auto;margin:auto"
@@ -856,7 +857,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
         <rect class="node" x="88" y="36" width="126" height="48" rx="4.5"/>
         <foreignObject x="88" y="36" width="126" height="48">
           <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13.5px;">
-            Differentiator \(d/dt\)
+            \(d/dt\)
           </div>
         </foreignObject>
     
@@ -880,11 +881,12 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
         </foreignObject>
       </svg>
     </div>
+  </div>
   The differentiator produces:
   <div class="eq">
-    \[\frac{dx(t)}{dt}=-A_c\left(2\pi f_c+2\pi k_fm(t)\right)\sin\left(2\pi f_ct+2\pi k_f\int_{-\infty}^{t}m(\tau)\,d\tau\right).\]
+    \[\frac{d}{dt}x(t)=-A_c\left(2\pi f_c+2\pi k_fm(t)\right)\sin\left(2\pi f_ct+2\pi k_f\int_{-\infty}^{t}m(\tau)\,d\tau\right).\]
    </div>
-  <p>The amplitude now depends on the message. An AM envelope detector can recover the message from this differentiated signal.</p>
+  <p>The amplitude now depends on the message. An AM envelope detector can recover the message from this amplitude.</p>
 </div>
 
 <div class="card"><h3>Phase-locked loop (PLL)</h3>
