@@ -893,7 +893,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 <div class="card"><h3>Phase-locked loop (PLL)</h3>
   <div class="grid">
     <div class="tile">
-      A PLL is a feedback loop that generates a carrier whose phase tracks the input. It contains a phase comparator, a loop filter, and a voltage-controlled oscillator.
+      A PLL is a feedback loop that generates a sinusoidal signal whose phase tracks the input.
     </div>
     <div class="diagram">
       <svg class="mod" viewBox="0 10 565 166"
@@ -940,7 +940,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
         <!-- Output label -->
         <foreignObject x="466" y="30" width="96" height="36">
           <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:14px;justify-content:flex-start;">
-            output \(\ v(t)\)
+            \(\ v(t)\sim m(t)\)
           </div>
         </foreignObject>
     
@@ -962,7 +962,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
         <foreignObject x="162" y="125" width="136" height="46">
           <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
                style="font-size:13px;line-height:1.2;justify-content:flex-start;align-items:flex-start;">
-            \(y_v(t)\) (@ freq. \(f_v(t)\))
+            \(y(t)\)
           </div>
         </foreignObject>
       </svg>
@@ -972,12 +972,14 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     <li>Let the input FM signal phase be \(\phi(t)\) and the VCO phase be \(\phi_v(t)=2\pi k_v \int_{-\infty}^t v(\tau)d\tau\).</li>
     <li>The phase comparator produces a signal \(e(t)=\sin(\phi_e(t))\) where \(\phi_e(t)=\phi(t)-\phi_v(t)\) 
       is the phase error between the FM signal and the VCO signal.</li>
-    <li>For small phase error, \(e(t)\approx\phi_e(t)\).</li>
-    <li>The loop filter can be designed so that its output \(v(t)\) tracks the message.</li>
+    <li>A positive error makes the VCO increase its frequency. A negative error does the opposite. 
+      Overall, the loop tries to minimize the phase error.</li>
+    <li>If the error is small (\(\approx 0\)), then the output \(v(t)\) tracks the message \(m(t)\).</li>
   </ul>
 </div>
-
+<!--
 <div class="wd" id="pllDemo"><div class="cap">Interactive 7.6</div><h3>Conceptual PLL tracking</h3><p>Change the loop response to see how well the recovered output follows the message. A slower loop smooths rapid changes but introduces more tracking error.</p><div class="ctl"><label>Loop response: <output id="pllSpeedVal">5.0</output><input id="pllSpeed" type="range" min="1" max="20" step="0.5" value="5"></label><label>Message frequency: <output id="pllFreqVal">1.0 Hz</output><input id="pllFreq" type="range" min="0.2" max="4" step="0.1" value="1"></label></div><canvas id="pllCanvas" width="900" height="300"></canvas><div class="readout" id="pllReadout"></div><p class="note">This is a first-order tracking illustration, not a component-level PLL circuit simulation.</p></div>
+-->
 </section>
 
 <section id="pm"><h2><small>8</small> Phase modulation and its relation to FM</h2>
