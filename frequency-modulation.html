@@ -891,9 +891,10 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 </div>
 
 <div class="card"><h3>Phase-locked loop (PLL)</h3>
+  A PLL is a feedback loop that generates a sinusoidal signal whose phase tracks the input.
   <div class="grid">
     <div class="tile">
-      A PLL is a feedback loop that generates a sinusoidal signal whose phase tracks the input.
+      Let the input FM signal phase be \(\phi(t)\) and the VCO phase be \[\phi_v(t)=2\pi k_v \int_{-\infty}^t v(\tau)d\tau\].
     </div>
     <div class="diagram">
       <svg class="mod" viewBox="0 10 565 166"
@@ -969,7 +970,6 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     </div>  
   </div>
   <ul>
-    <li>Let the input FM signal phase be \(\phi(t)\) and the VCO phase be \(\phi_v(t)=2\pi k_v \int_{-\infty}^t v(\tau)d\tau\).</li>
     <li>The phase comparator produces a signal \(e(t)=\sin(\phi_e(t))\) where \(\phi_e(t)=\phi(t)-\phi_v(t)\) 
       is the phase error between the FM signal and the VCO signal.</li>
     <li>A positive error makes the VCO increase its frequency. A negative error does the opposite. 
