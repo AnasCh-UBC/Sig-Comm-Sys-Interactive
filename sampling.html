@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sampling and Reconstruction · APSC 270</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{--bg:#fff;--fg:#1b1f2a;--mut:#5b6475;--card:#f3f5fa;--acc:#0b3d91;--ln:#d5d9e3;--blue:#2f6fe0;--red:#e0562f;--hd:#0b3d91}
+@media(prefers-color-scheme:dark){:root{--bg:#12151c;--fg:#e8eaf0;--mut:#9aa3b5;--card:#1b2030;--acc:#7fa8ff;--ln:#2e3547;--blue:#6ea2ff;--red:#ff8f6b;--hd:#0a2a66}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px max(20px,calc((100vw - 880px)/2));background:var(--hd);color:white;font-weight:600}.site-title{flex:1;min-width:0}.header-right{display:flex;align-items:center;gap:9px}.lecture-nav-label{font-size:.72rem;color:#c8e5f2;white-space:nowrap}.lecture-nav{max-width:240px;min-width:145px;padding:6px 28px 6px 9px;border:1px solid rgba(255,255,255,.35);border-radius:7px;background:#102b46;color:#f4fbff;font:600 .78rem system-ui,sans-serif}
+.wrap{max-width:880px;margin:auto;padding:0 20px 40px}.over{margin:34px 0 4px;color:var(--acc);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}h1,h2{font-family:Georgia,serif}h1{font-size:clamp(2rem,5vw,2.7rem);line-height:1.2;margin:.1em 0 .3em}h2{font-size:1.6rem;margin:2.2em 0 .1em;padding-top:.4em;border-top:1px solid var(--ln)}h2 small{color:var(--acc);margin-right:.4em;font:700 .8em system-ui}h3{margin:1.2em 0 .3em}.lede{font-size:1.1rem;color:var(--mut)}.sub{color:var(--mut);font-style:italic;margin:.1em 0 1em}
+.card{background:var(--card);border-radius:12px;padding:12px 16px;margin:12px 0}.meta,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}.meta div,.tile{border:1px solid var(--ln);border-radius:10px;padding:10px 13px;background:var(--card);min-width:0}.meta b,.tag{display:block;color:var(--acc);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.toc{columns:2;list-style:none;padding:0}.toc li{break-inside:avoid;margin:4px 0}.toc a{color:var(--fg);text-decoration:none}.toc b{color:var(--acc);margin-right:7px}
+.eq{padding:10px 14px;margin:14px 0;background:var(--card);border:1px solid var(--ln);border-left:3px solid var(--acc);border-radius:8px;overflow-x:auto}.callout{border:1px solid var(--red);border-left:5px solid var(--red);border-radius:9px;padding:12px 17px;margin:16px 0;background:color-mix(in srgb,var(--red) 8%,var(--card))}
+.wd{border:1px solid var(--ln);background:var(--card);border-radius:12px;padding:14px 16px;margin:16px 0;box-shadow:0 8px 22px rgba(0,0,0,.12)}.wd h3{margin:.2em 0 .5em;font-size:1.02rem}.cap{color:var(--acc);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}.wd canvas{display:block;width:100%;height:auto;border:1px solid rgba(85,200,242,.38);border-radius:8px;background:#05090f}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 18px;margin:8px 0}.ctl label{display:block;font-size:.88rem;color:var(--mut)}.ctl input[type=range]{width:100%;accent-color:var(--blue)}.readout{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.readout span{border:1px solid var(--ln);background:var(--card);border-radius:7px;padding:6px 10px;font-size:.86rem}.note{font-size:.9rem;color:var(--mut);margin:9px 0 0}.diagram{overflow-x:auto;padding:12px;border:1px solid var(--ln);border-radius:10px;background:var(--card);margin:12px 0}.flow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.block{border:1px solid #55c8f2;border-radius:9px;background:#142f47;color:#eaf3fa;padding:12px 15px;text-align:center;min-width:120px}.arrow{color:#55c8f2;font-size:1.4rem}
+.quiz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.quiz-card{border:1px solid var(--ln);border-radius:12px;padding:15px;background:var(--card)}.quiz-card h3{margin-top:0;color:var(--acc)}.quiz-question{border:0;border-top:1px solid var(--ln);padding:12px 0;margin:0}.quiz-option{display:block;padding:5px 8px;border-radius:6px;font-size:.9rem;cursor:pointer}.quiz-option input{accent-color:var(--blue);margin-right:7px}.quiz-feedback{font-size:.84rem;margin:7px 0 0;color:var(--mut);min-height:1.2em}.quiz-feedback.correct{color:#16865b}.quiz-feedback.incorrect{color:#c24141}.quiz-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.quiz-actions button{background:var(--acc);color:white;border:1px solid var(--acc);border-radius:7px;padding:7px 12px;cursor:pointer;font:inherit;font-size:.85rem}.quiz-actions button.secondary{background:transparent;color:var(--acc)}.quiz-score{font-size:.88rem;color:var(--acc);font-weight:650}footer{border-top:1px solid var(--ln);padding:20px;text-align:center;color:var(--mut);font-size:.85rem;margin-top:35px}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media(max-width:700px){header{align-items:flex-start;flex-wrap:wrap}.site-title{flex-basis:100%}.header-right{width:100%}.quiz-grid{grid-template-columns:1fr}.wd{padding:12px}.toc{columns:1}}
+</style>
+</head>
+<body>
+<header><div class="site-title">APSC 270 · Signals &amp; Communication Systems</div><div class="header-right"><label class="lecture-nav-label" for="lectureNav">Go to</label><select class="lecture-nav" id="lectureNav" aria-label="Lecture navigation" onchange="if(this.value)location.href=this.value">
+<option value="index.html">Course home</option><option value="preliminaries.html">Preliminaries</option><option value="introduction.html">Lec 1 · Introduction</option><option value="review-of-signals.html">Lec 2 · Review of Signals</option><option value="review-of-systems.html">Lec 3 · Review of Systems</option><option value="fourier-series.html">Lec 4 · Fourier Series</option><option value="fourier-transform.html">Lec 5 · Fourier Transform</option><option value="double-sideband-am.html">Lec 6 · Double Sideband AM</option><option value="frequency-modulation.html">Lec 7 · Frequency Modulation</option><option value="sampling.html" selected>Lec 8 · Sampling and Reconstruction</option></select></div></header>
+<main class="wrap">
+<div class="over">Lecture 08 · Digital Signal Processing</div><h1>Sampling and Reconstruction</h1>
+<p class="lede">How can a continuous-time signal be represented, stored, transmitted, and reconstructed using discrete-time samples?</p>
+<div class="meta"><div><b>Course</b>APSC 270 · Signals and Communication Systems</div><div><b>Focus</b>Sampling, the Nyquist theorem, aliasing, reconstruction, quantization, and PCM.</div></div>
+<div class="card"><h3>Contents</h3><ol class="toc">
+<li><a href="#digitization"><b>1</b> Analog vs. digital signals</a></li><li><a href="#sampling"><b>2</b> What is sampling?</a></li><li><a href="#theorem"><b>3</b> Sampling theorem and aliasing</a></li><li><a href="#reconstruction"><b>4</b> Signal reconstruction</a></li><li><a href="#nonbandlimited"><b>5</b> Nonbandlimited signals</a></li><li><a href="#quantization"><b>6</b> Quantization and PCM</a></li><li><a href="#quiz"><b>7</b> Self-assessment</a></li></ol></div>
+
+<section id="digitization"><h2><small>1</small> Analog vs. digital signals</h2>
+<p>An analog signal is continuous in time and can take a continuous range of amplitudes. Digital storage and transmission represent information using discrete-time samples and discrete amplitude levels.</p>
+<div class="grid"><div class="tile"><h3>Sampling</h3><p>Converts continuous time into discrete time:</p><div class="eq">\[x(t)\longrightarrow x[n]=x(nT_s)\]</div></div><div class="tile"><h3>Quantization</h3><p>Maps each sample to one of a finite set of amplitude levels:</p><div class="eq">\[x[n]\longrightarrow x_q[n]\]</div></div></div>
+<div class="diagram"><div class="flow"><div class="block">Analog signal<br><small>\(x(t)\)</small></div><span class="arrow">→</span><div class="block">Sampler<br><small>discrete time</small></div><span class="arrow">→</span><div class="block">Quantizer / ADC<br><small>discrete amplitude</small></div><span class="arrow">→</span><div class="block">Digital sequence<br><small>bits</small></div></div></div>
+<p>For example, an 8-bit representation has \(2^8=256\) possible quantization levels. The sampler determines <em>when</em> the signal is measured; the quantizer determines <em>which amplitude value</em> is stored.</p>
+</section>
+
+<section id="sampling"><h2><small>2</small> What is sampling?</h2>
+<p>Uniform (periodic) sampling takes measurements at equally spaced time instants. The sampling period is \(T_s\), and the sampling frequency is \(f_s=1/T_s\).</p>
+<div class="eq">\[
+x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
+=\sum_{n=-\infty}^{\infty}x(nT_s)\delta(t-nT_s)
+\]</div>
+<p>The discrete-time sequence is \(x[n]=x(nT_s)\). The impulse train \(x_s(t)\) is a continuous-time representation of the samples, with impulses weighted by the sample values.</p>
+<div class="wd" id="sampleDemo"><div class="cap">Interactive 8.1</div><h3>Explore uniform sampling</h3><p class="sub">Change the sampling rate and compare the continuous-time signal with its samples.</p>
+<div class="ctl"><label>Signal frequency \(f_0\): <output id="sF0Val">1.0 Hz</output><input id="sF0" type="range" min="0.5" max="3" step="0.1" value="1"></label><label>Sampling frequency \(f_s\): <output id="sFsVal">10 Hz</output><input id="sFs" type="range" min="2" max="20" step="0.5" value="10"></label></div>
+<canvas id="sampleCanvas" width="900" height="390"></canvas><div class="readout" id="sampleReadout"></div></div>
+</section>
+
+<section id="theorem"><h2><small>3</small> Sampling theorem and aliasing</h2>
+<div class="card"><h3>Nyquist sampling theorem</h3><p>If \(x(t)\) is bandlimited to \(W\) Hz, meaning \(X(f)=0\) for \(|f|\ge W\), then \(x(t)\) can be perfectly reconstructed from its uniform samples if</p><div class="eq">\[
+f_s\ge 2W \qquad\Longleftrightarrow\qquad T_s\le\frac{1}{2W}.
+\]</div><p>The minimum rate \(2W\) is called the <b>Nyquist rate</b>. In practice, sampling above this rate is preferred to leave a guard band for nonideal filters.</p></div>
+<p>Sampling creates shifted replicas of the original spectrum, spaced by \(f_s\):</p>
+<div class="eq">\[
+X_s(f)=\frac{1}{T_s}\sum_{k=-\infty}^{\infty}X(f-kf_s).
+\]</div>
+<p>If adjacent replicas overlap, different frequency components become indistinguishable. This is <b>aliasing</b>; a lowpass filter cannot separate the original spectrum from the overlapping replicas.</p>
+<div class="wd" id="aliasDemo"><div class="cap">Interactive 8.2</div><h3>Visualize aliasing in the frequency domain</h3><p class="sub">The original spectrum is bandlimited to \(W\). Adjust \(f_s\) to see when its replicas overlap.</p>
+<div class="ctl"><label>Signal bandwidth \(W\): <output id="aWVal">2.0 Hz</output><input id="aW" type="range" min="1" max="4" step="0.25" value="2"></label><label>Sampling frequency \(f_s\): <output id="aFsVal">6.0 Hz</output><input id="aFs" type="range" min="2" max="12" step="0.25" value="6"></label></div><canvas id="aliasCanvas" width="900" height="360"></canvas><div class="readout" id="aliasReadout"></div></div>
+</section>
+
+<section id="reconstruction"><h2><small>4</small> Signal reconstruction</h2>
+<p>For an ideally bandlimited signal sampled above the Nyquist rate, ideal lowpass filtering recovers the original signal. Equivalently, the samples can be combined using shifted sinc functions.</p>
+<div class="eq">\[
+x(t)=\sum_{n=-\infty}^{\infty}x[n]\,
+\operatorname{sinc}\!\left(\frac{t-nT_s}{T_s}\right),
+\qquad
+\operatorname{sinc}(u)=\frac{\sin(\pi u)}{\pi u}.
+\]</div>
+<p>More generally, a reconstruction lowpass filter with cutoff \(W'\) can be used when \(W\le W'\le f_s-W\). At the Nyquist rate, the expression above is the standard sinc-interpolation formula.</p>
+<div class="wd" id="reconDemo"><div class="cap">Interactive 8.3</div><h3>Reconstruct a signal using sinc interpolation</h3><p class="sub">The blue curve is the original signal, the orange stems are samples, and the cyan curve is the sum of shifted sinc functions.</p>
+<div class="ctl"><label>Sampling frequency \(f_s\): <output id="rFsVal">8 Hz</output><input id="rFs" type="range" min="4" max="16" step="1" value="8"></label><label>Reconstruction: <output id="rCountVal">all nearby samples</output><input id="rCount" type="range" min="2" max="10" step="1" value="10"></label></div><canvas id="reconCanvas" width="900" height="410"></canvas><div class="readout" id="reconReadout"></div></div>
+</section>
+
+<section id="nonbandlimited"><h2><small>5</small> Sampling nonbandlimited signals</h2>
+<p>Many practical signals are not strictly bandlimited. A square wave, for example, contains harmonics extending to arbitrarily high frequencies. Before sampling, we therefore limit the signal bandwidth by removing frequency components that are sufficiently weak or outside the band of interest.</p>
+<div class="card"><h3>Antialiasing filter</h3><p>An <b>antialiasing lowpass filter</b> is placed before the sampler. It suppresses frequencies above the desired bandwidth so that the remaining signal can be sampled without significant aliasing.</p><div class="diagram"><div class="flow"><div class="block">Analog input<br>\(x(t)\)</div><span class="arrow">→</span><div class="block">Antialiasing LPF<br>\(W\)</div><span class="arrow">→</span><div class="block">Sampler<br>\(f_s\ge2W\)</div><span class="arrow">→</span><div class="block">Samples<br>\(x[n]\)</div></div></div></div>
+<p>Typical examples include speech filtered to about 4 kHz and sampled at 8 kHz, and audio filtered to about 20 kHz and sampled at 44.1 kHz.</p>
+<div class="wd" id="filterDemo"><div class="cap">Interactive 8.4</div><h3>Why use an antialiasing filter?</h3><p class="sub">A square wave contains harmonics. Increasing the filter cutoff retains more harmonics but also requires a higher sampling rate.</p>
+<div class="ctl"><label>Filter cutoff \(W\): <output id="fWVal">3</output> harmonics<input id="fW" type="range" min="1" max="15" step="1" value="3"></label></div><canvas id="filterCanvas" width="900" height="350"></canvas><div class="readout" id="filterReadout"></div></div>
+</section>
+
+<section id="quantization"><h2><small>6</small> Quantization and pulse code modulation</h2>
+<p>After sampling, each sample is mapped to one of a finite number of amplitude levels. For an \(m\)-bit uniform quantizer, the number of levels is</p>
+<div class="eq">\[
+L=2^m.
+\]</div>
+<p>For example, a 3-bit quantizer has \(L=8\) levels. The quantization error is the difference between the quantized and original sample values.</p>
+<div class="eq">\[
+e_q[n]=x_q[n]-x[n].
+\]</div>
+<div class="wd" id="quantDemo"><div class="cap">Interactive 8.5</div><h3>Explore uniform quantization</h3><p class="sub">Change the number of bits to see how the quantized waveform and quantization error change.</p>
+<div class="ctl"><label>Quantizer resolution \(m\): <output id="qBitsVal">3 bits</output><input id="qBits" type="range" min="1" max="8" step="1" value="3"></label></div><canvas id="quantCanvas" width="900" height="410"></canvas><div class="readout" id="quantReadout"></div></div>
+<p>In practice, sampling and quantization are performed by an <b>analog-to-digital converter (ADC)</b>. In pulse code modulation (PCM), the quantized levels are encoded as binary words.</p>
+<div class="diagram"><div class="flow"><div class="block">Analog signal</div><span class="arrow">→</span><div class="block">Antialiasing LPF</div><span class="arrow">→</span><div class="block">Sampler</div><span class="arrow">→</span><div class="block">Quantizer / Encoder</div><span class="arrow">→</span><div class="block">PCM bit stream</div></div></div>
+<p>An ideal impulse sampler is not physically realizable. Practical systems use a <b>sample-and-hold</b> circuit, which holds each measured value for a short interval while the ADC performs quantization.</p>
+</section>
+
+<section id="quiz"><h2><small>7</small> Self-assessment</h2><p>Check your understanding of sampling, aliasing, reconstruction, and quantization.</p>
+<div class="quiz-grid" id="samplingQuiz">
+<div class="quiz-card"><h3>Question 1</h3><fieldset class="quiz-question"><legend>If a signal is bandlimited to \(W=3\) kHz, what is its Nyquist rate?</legend><label class="quiz-option"><input type="radio" name="q1" value="a"> 1.5 kHz</label><label class="quiz-option"><input type="radio" name="q1" value="b"> 3 kHz</label><label class="quiz-option"><input type="radio" name="q1" value="c"> 6 kHz</label></fieldset><p class="quiz-feedback" id="f1"></p></div>
+<div class="quiz-card"><h3>Question 2</h3><fieldset class="quiz-question"><legend>What causes aliasing?</legend><label class="quiz-option"><input type="radio" name="q2" value="a"> Overlap between shifted spectral replicas</label><label class="quiz-option"><input type="radio" name="q2" value="b"> Quantization into too many levels</label><label class="quiz-option"><input type="radio" name="q2" value="c"> Using an ideal reconstruction filter</label></fieldset><p class="quiz-feedback" id="f2"></p></div>
+<div class="quiz-card"><h3>Question 3</h3><fieldset class="quiz-question"><legend>What is the role of an antialiasing filter?</legend><label class="quiz-option"><input type="radio" name="q3" value="a"> Increase the sampling frequency</label><label class="quiz-option"><input type="radio" name="q3" value="b"> Limit the input bandwidth before sampling</label><label class="quiz-option"><input type="radio" name="q3" value="c"> Convert samples into binary words</label></fieldset><p class="quiz-feedback" id="f3"></p></div>
+<div class="quiz-card"><h3>Question 4</h3><fieldset class="quiz-question"><legend>How many levels are available in an \(m\)-bit quantizer?</legend><label class="quiz-option"><input type="radio" name="q4" value="a"> \(m^2\)</label><label class="quiz-option"><input type="radio" name="q4" value="b"> \(2m\)</label><label class="quiz-option"><input type="radio" name="q4" value="c"> \(2^m\)</label></fieldset><p class="quiz-feedback" id="f4"></p></div>
+</div><div class="quiz-actions"><button id="gradeQuiz">Check answers</button><button class="secondary" id="resetQuiz">Reset</button><span class="quiz-score" id="quizScore"></span></div></section>
+<footer>APSC 270 · Signals and Communication Systems · Lecture 8: Sampling and Reconstruction</footer>
+</main>
+<script>
+(()=> {
+const $=id=>document.getElementById(id), TAU=2*Math.PI;
+const C={cyan:'#55c8f2',green:'#62d99a',orange:'#ffb454',grid:'#334155',axis:'#cbd5e1',tick:'#dbe7f0',red:'#f87171'};
+function setup(id){const c=$(id),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#05090f';ctx.fillRect(0,0,w,h);return {ctx,w,h};}
+function plot(ctx,w,h,x0,x1,y0,y1,xlabel,ylabel,xt=8,yt=4){
+ const p={l:76,r:w-22,t:26,b:h-54},pw=p.r-p.l,ph=p.b-p.t;
+ const X=x=>p.l+(x-x0)/(x1-x0)*pw,Y=y=>p.t+(y1-y)/(y1-y0)*ph;
+ ctx.font='12px Arial';ctx.lineWidth=1;ctx.strokeStyle=C.grid;ctx.fillStyle=C.tick;ctx.textAlign='center';
+ for(let i=0;i<=xt;i++){let x=x0+(x1-x0)*i/xt,px=X(x);ctx.beginPath();ctx.moveTo(px,p.t);ctx.lineTo(px,p.b);ctx.stroke();ctx.fillText(Number(x.toFixed(2)).toString(),px,p.b+18);}
+ ctx.textAlign='right';for(let i=0;i<=yt;i++){let y=y0+(y1-y0)*i/yt,py=Y(y);ctx.beginPath();ctx.moveTo(p.l,py);ctx.lineTo(p.r,py);ctx.stroke();ctx.fillText(Number(y.toFixed(2)).toString(),p.l-8,py+4);}
+ ctx.strokeStyle=C.axis;ctx.lineWidth=1.4;if(x0<=0&&x1>=0){ctx.beginPath();ctx.moveTo(X(0),p.t);ctx.lineTo(X(0),p.b);ctx.stroke();}if(y0<=0&&y1>=0){ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.r,Y(0));ctx.stroke();}
+ ctx.font='14px Arial';ctx.fillStyle=C.tick;ctx.textAlign='center';ctx.fillText(xlabel,(p.l+p.r)/2,h-9);ctx.save();ctx.translate(20,(p.t+p.b)/2);ctx.rotate(-Math.PI/2);ctx.fillText(ylabel,0,0);ctx.restore();
+ return {X,Y,p};
+}
+function line(ctx,fn,a,b,n,g,color,width=2.4){ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();for(let i=0;i<=n;i++){let x=a+(b-a)*i/n,y=fn(x);if(i===0)ctx.moveTo(g.X(x),g.Y(y));else ctx.lineTo(g.X(x),g.Y(y));}ctx.stroke();ctx.restore();}
+function stem(ctx,x,y,g,color=C.orange){ctx.strokeStyle=color;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(g.X(x),g.Y(0));ctx.lineTo(g.X(x),g.Y(y));ctx.stroke();ctx.fillStyle=color;ctx.beginPath();ctx.arc(g.X(x),g.Y(y),4,0,TAU);ctx.fill();}
+function setRead(id,html){$(id).innerHTML=html;}
+function sampleUpdate(){
+ let f0=+$('sF0').value,fs=+$('sFs').value; $('sF0Val').textContent=f0.toFixed(1)+' Hz';$('sFsVal').textContent=fs.toFixed(1)+' Hz';
+ let {ctx,w,h}=setup('sampleCanvas'),g=plot(ctx,w,h,0,2,-1.35,1.35,'Time t (s)','Amplitude',10,6),f=x=>Math.cos(TAU*f0*x);
+ line(ctx,f,0,2,1200,g,C.green,2.3);let Ts=1/fs;for(let n=0;n<=Math.floor(2*fs);n++)stem(ctx,n*Ts,f(n*Ts),g);
+ setRead('sampleReadout',`<span>Sampling period: <b>T_s = ${(Ts*1000).toFixed(1)} ms</b></span><span>Samples in 2 s: <b>${Math.floor(2*fs)+1}</b></span><span>Nyquist condition: <b>${fs>=2*f0?'satisfied':'not satisfied'}</b></span>`);
+}
+function aliasUpdate(){
+ let W=+$('aW').value,fs=+$('aFs').value;$('aWVal').textContent=W.toFixed(2)+' Hz';$('aFsVal').textContent=fs.toFixed(2)+' Hz';
+ let {ctx,w,h}=setup('aliasCanvas'),g=plot(ctx,w,h,-14,14,0,1.2,'Frequency f (Hz)','Relative spectrum',14,4);
+ for(let k=-3;k<=3;k++){let center=k*fs;ctx.fillStyle=k===0?'rgba(85,200,242,.42)':'rgba(98,217,154,.22)';ctx.fillRect(g.X(center-W),g.Y(1),g.X(center+W)-g.X(center-W),g.Y(0)-g.Y(1));ctx.strokeStyle=k===0?C.cyan:C.green;ctx.lineWidth=1.8;ctx.strokeRect(g.X(center-W),g.Y(1),g.X(center+W)-g.X(center-W),g.Y(0)-g.Y(1));}
+ ctx.fillStyle=C.tick;ctx.font='12px Arial';ctx.fillText('Original spectrum and shifted replicas',g.p.l+8,g.p.t+16);
+ setRead('aliasReadout',`<span>Nyquist rate: <b>2W = ${(2*W).toFixed(2)} Hz</b></span><span>Sampling rate: <b>${fs.toFixed(2)} Hz</b></span><span>Status: <b>${fs>=2*W?'No replica overlap':'Aliasing: replicas overlap'}</b></span>`);
+}
+function sinc(x){return Math.abs(x)<1e-10?1:Math.sin(Math.PI*x)/(Math.PI*x);}
+function reconUpdate(){
+ let fs=+$('rFs').value,count=+$('rCount').value;$('rFsVal').textContent=fs+' Hz';$('rCountVal').textContent=count+' samples on each side';
+ const f=t=>Math.cos(TAU*1*t)+.35*Math.cos(TAU*2*t),Ts=1/fs,{ctx,w,h}=setup('reconCanvas'),g=plot(ctx,w,h,-1.5,1.5,-1.65,1.65,'Time t (s)','Amplitude',10,6);
+ line(ctx,f,-1.5,1.5,1300,g,C.green,2.1);
+ const samples=[];for(let n=-count;n<=count;n++)samples.push([n*Ts,f(n*Ts)]);
+ let recon=t=>samples.reduce((s,[tn,xn])=>s+xn*sinc((t-tn)/Ts),0);
+ line(ctx,recon,-1.5,1.5,1500,g,C.cyan,2.3);
+ samples.forEach(([t,x])=>{if(t>=-1.5&&t<=1.5)stem(ctx,t,x,g);});
+ setRead('reconReadout',`<span>Sampling rate: <b>${fs} Hz</b></span><span>Reconstruction kernel: <b>sinc((t−nT_s)/T_s)</b></span><span>Included samples: <b>${samples.length}</b></span>`);
+}
+function filterUpdate(){
+ let H=+$('fW').value;$('fWVal').textContent=H;
+ let {ctx,w,h}=setup('filterCanvas'),g=plot(ctx,w,h,0,2,-1.25,1.25,'Time t (s)','Amplitude',10,5);
+ let f=t=>{let s=0;for(let k=1;k<=H;k+=2)s+=Math.sin(TAU*k*t)/k;return 4/Math.PI*s;};
+ line(ctx,f,0,2,1600,g,C.cyan,2.3);
+ setRead('filterReadout',`<span>Odd harmonics retained: <b>${Math.ceil(H/2)}</b></span><span>Highest retained harmonic: <b>${H%2?H:H-1}</b></span><span>Higher cutoff retains more square-wave detail.</span>`);
+}
+function quantUpdate(){
+ let bits=+$('qBits').value,L=2**bits;$('qBitsVal').textContent=bits+' bits';
+ let {ctx,w,h}=setup('quantCanvas'),g=plot(ctx,w,h,0,2,-1.35,1.35,'Time t (s)','Amplitude',10,6);
+ const f=t=>.92*Math.sin(TAU*t)+.12*Math.sin(3*TAU*t),delta=2/(L-1),q=x=>Math.max(-1,Math.min(1,Math.round((x+1)/delta)*delta-1));
+ line(ctx,f,0,2,1300,g,C.green,2.2);
+ let prev=null;ctx.strokeStyle=C.cyan;ctx.lineWidth=2.2;ctx.beginPath();for(let i=0;i<=500;i++){let t=2*i/500,v=q(f(t));if(i===0)ctx.moveTo(g.X(t),g.Y(v));else ctx.lineTo(g.X(t),g.Y(v));}ctx.stroke();
+ for(let n=0;n<=32;n++){let t=2*n/32,x=f(t),v=q(x);stem(ctx,t,v,g,C.orange);ctx.strokeStyle=C.red;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(g.X(t),g.Y(x));ctx.lineTo(g.X(t),g.Y(v));ctx.stroke();}
+ let mse=0;for(let i=0;i<2000;i++){let t=2*i/2000,e=q(f(t))-f(t);mse+=e*e;}mse/=2000;
+ setRead('quantReadout',`<span>Quantization levels: <b>L = ${L}</b></span><span>Step size: <b>Δ ≈ ${delta.toFixed(4)}</b></span><span>Approx. mean-square error: <b>${mse.toFixed(5)}</b></span>`);
+}
+[['sF0','sFs',sampleUpdate],['aW','aFs',aliasUpdate],['rFs','rCount',reconUpdate],['fW',null,filterUpdate],['qBits',null,quantUpdate]].forEach(([a,b,fn])=>{[a,b].filter(Boolean).forEach(id=>$(id).addEventListener('input',fn));});
+sampleUpdate();aliasUpdate();reconUpdate();filterUpdate();quantUpdate();
+const answers={q1:'c',q2:'a',q3:'b',q4:'c'},quiz=$('samplingQuiz');
+$('gradeQuiz').addEventListener('click',()=>{let score=0;Object.entries(answers).forEach(([q,a],i)=>{let s=quiz.querySelector(`input[name="${q}"]:checked`),fb=$('f'+(i+1));if(s&&s.value===a){score++;fb.textContent='Correct.';fb.className='quiz-feedback correct';}else{fb.textContent=s?'Not quite. Review the relevant concept and try again.':'Please select an answer.';fb.className='quiz-feedback incorrect';}});$('quizScore').textContent=`Score: ${score}/4`;});
+$('resetQuiz').addEventListener('click',()=>{quiz.querySelectorAll('input').forEach(x=>x.checked=false);['f1','f2','f3','f4'].forEach(id=>{$(id).textContent='';$(id).className='quiz-feedback';});$('quizScore').textContent='';});
+})();
+</script>
+</body></html>
