@@ -141,7 +141,12 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
 =\sum_{n=-\infty}^{\infty}x(nT_s)\delta(t-nT_s)
 \]
 </div>
-<p>The discrete-time sequence is \(x[n]=x(nT_s)\). The impulse train \(x_s(t)\) is a continuous-time representation of the samples, with impulses weighted by the sample values.</p>
+<div class="eq"><b>Discrete-time representation of a sampled signal</b>
+\[x[n]=x(nT_s).\]
+</div>
+<p class="sub"> The impulse train \(x_s(t)\) is a continuous-time representation of the samples, 
+    with impulses weighted by the sample values.</p>
+
 <div class="wd" id="sampleDemo"><div class="cap">Interactive 8.1</div><h3>Explore uniform sampling</h3><p class="sub">Change the sampling rate and compare the continuous-time signal with its samples.</p>
 <div class="ctl"><label>Signal frequency \(f_0\): <output id="sF0Val">1.0 Hz</output><input id="sF0" type="range" min="0.5" max="3" step="0.1" value="1"></label><label>Sampling frequency \(f_s\): <output id="sFsVal">10 Hz</output><input id="sFs" type="range" min="2" max="20" step="0.5" value="10"></label></div>
 <canvas id="sampleCanvas" width="900" height="390"></canvas><div class="readout" id="sampleReadout"></div></div>
