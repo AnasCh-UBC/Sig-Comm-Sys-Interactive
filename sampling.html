@@ -305,48 +305,54 @@ function aliasUpdate(){
   $('aWVal').textContent=W.toFixed(2)+' Hz';
   $('aFsVal').textContent=fs.toFixed(2)+' Hz';
 
+  const fMin=-14,fMax=14;
   let {ctx,w,h}=setup('aliasCanvas'),
-      g=plot(ctx,w,h,-14,14,0,3.2,
+      g=plot(ctx,w,h,fMin,fMax,0,3.2,
              'Frequency f (Hz)','Relative spectrum',14,4);
 
-  // Draw individual shifted spectral replicas.
-  for(let k=-3;k<=3;k++){
-    let center=k*fs;
-    let left=center-W,right=center+W;
+  // Determine all replicas that intersect the visible frequency range.
+  let kMin=Math.ceil((fMin-W)/fs);
+  let kMax=Math.floor((fMax+W)/fs);
 
-    if(right < -14 || left > 14) continue;
+  // Draw all relevant shifted spectral replicas.
+  for(let k=kMin;k<=kMax;k++){
+    let center=k*fs;
+    let left=Math.max(fMin,center-W);
+    let right=Math.min(fMax,center+W);
+
+    if(right<=left) continue;
 
     ctx.fillStyle=k===0
       ?'rgba(85,200,242,.20)'
       :'rgba(98,217,154,.13)';
+
     ctx.fillRect(
-      g.X(Math.max(-14,left)),
+      g.X(left),
       g.Y(1),
-      g.X(Math.min(14,right))-g.X(Math.max(-14,left)),
+      g.X(right)-g.X(left),
       g.Y(0)-g.Y(1)
     );
 
     ctx.strokeStyle=k===0?C.cyan:C.green;
     ctx.lineWidth=1.5;
     ctx.strokeRect(
-      g.X(Math.max(-14,left)),
+      g.X(left),
       g.Y(1),
-      g.X(Math.min(14,right))-g.X(Math.max(-14,left)),
+      g.X(right)-g.X(left),
       g.Y(0)-g.Y(1)
     );
   }
 
-  // Calculate and draw the sum of the shifted replicas.
+  // Calculate and draw the sum of all relevant replicas.
   ctx.beginPath();
   let first=true;
 
   for(let i=0;i<=1400;i++){
-    let f=-14+i*(28/1400);
+    let f=fMin+i*(fMax-fMin)/1400;
     let sum=0;
 
-    for(let k=-3;k<=3;k++){
-      let offset=f-k*fs;
-      if(Math.abs(offset)<=W) sum+=1;
+    for(let k=kMin;k<=kMax;k++){
+      if(Math.abs(f-k*fs)<=W) sum+=1;
     }
 
     let x=g.X(f),y=g.Y(sum);
@@ -383,6 +389,7 @@ function aliasUpdate(){
   ctx.moveTo(g.p.l+8,g.p.t+52);
   ctx.lineTo(g.p.l+21,g.p.t+52);
   ctx.stroke();
+
   ctx.fillStyle=C.tick;
   ctx.fillText('Sum: sampled spectrum',g.p.l+27,g.p.t+56);
 
@@ -392,6 +399,7 @@ function aliasUpdate(){
     <span>Status: <b>${fs>=2*W?'No replica overlap':'Aliasing: replicas overlap'}</b></span>
   `);
 }
+
 
 
 function sinc(x){return Math.abs(x)<1e-10?1:Math.sin(Math.PI*x)/(Math.PI*x);}
