@@ -94,7 +94,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       </foreignObject>
   
       <!-- Arrow 2: Sampler -> Quantizer (arrow x=194..292, center x=243) -->
-      <foreignObject x="198" y="14" width="90" height="22">
+      <foreignObject x="198" y="24" width="90" height="22">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;">
           \(s[n]\)
@@ -106,7 +106,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       stroke-width="1.8"
       stroke-linecap="round"
       marker-end="url(#adcArrow)"/>
-      <foreignObject x="193" y="64" width="100" height="24">
+      <foreignObject x="193" y="54" width="100" height="24">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;font-size:12.5px;">
           discrete time
@@ -124,19 +124,19 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       </foreignObject>
   
       <!-- Arrow 3: Quantizer -> Digital signal (arrow x=386..484, center x=435) -->
-      <foreignObject x="390" y="14" width="90" height="22">
+      <foreignObject x="390" y="24" width="90" height="22">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;">
           \(q[n]\)
         </div>
       </foreignObject>
-      <path d="M386 50H484"
+      <path d="M386 50H504"
       fill="none"
       stroke="var(--ln, #000000)"
       stroke-width="1.8"
       stroke-linecap="round"
       marker-end="url(#adcArrow)"/>
-      <foreignObject x="380" y="64" width="110" height="24">
+      <foreignObject x="380" y="54" width="110" height="24">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;font-size:12.5px;">
           discrete amplitude
@@ -144,7 +144,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       </foreignObject>
   
       <!-- Output label: digital signal: Sequence of bits -->
-      <foreignObject x="488" y="26" width="138" height="48">
+      <foreignObject x="508" y="26" width="138" height="48">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;text-align:left;font-size:10.5;line-height:1.25;">
           Digital signal
@@ -211,8 +211,15 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
     This is called <b>aliasing</b>.</p>
 </div>
 
-<div class="wd" id="aliasDemo"><div class="cap">Interactive 8.2</div><h3>Visualize aliasing in the frequency domain</h3><p class="sub">The original spectrum is bandlimited to \(W\). Adjust \(f_s\) to see when its replicas overlap.</p>
-<div class="ctl"><label>Signal bandwidth \(W\): <output id="aWVal">2.0 Hz</output><input id="aW" type="range" min="1" max="4" step="0.25" value="2"></label><label>Sampling frequency \(f_s\): <output id="aFsVal">6.0 Hz</output><input id="aFs" type="range" min="2" max="12" step="0.25" value="6"></label></div><canvas id="aliasCanvas" width="900" height="360"></canvas><div class="readout" id="aliasReadout"></div></div>
+<div class="wd" id="aliasDemo"><div class="cap">Interactive 8.2</div><h3>Visualize aliasing in the frequency domain</h3>
+    <p class="sub">The original spectrum is bandlimited to \(W\). Adjust \(f_s\) to see when its replicas overlap.</p>
+    <div class="ctl">
+        <label>Signal bandwidth \(W\): <output id="aWVal">2.0 Hz</output><input id="aW" type="range" min="1" max="4" step="0.25" value="2"></label>
+        <label>Sampling frequency \(f_s\): <output id="aFsVal">6.0 Hz</output><input id="aFs" type="range" min="2" max="12" step="0.25" value="6"></label>
+    </div>
+    <canvas id="aliasCanvas" width="900" height="360"></canvas>
+    <div class="readout" id="aliasReadout"></div>
+</div>
 
 </section>
 
