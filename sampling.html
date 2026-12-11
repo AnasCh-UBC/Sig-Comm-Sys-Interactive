@@ -53,8 +53,8 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 </div>
 
 <div class="diagram">
-    <svg class="mod" viewBox="0 0 620 112"
-         style="display:block;width:100%;max-width:620px;height:auto;margin:auto"
+    <svg class="mod" viewBox="0 2 624 108"
+         style="display:block;width:100%;max-width:624px;height:auto;margin:auto"
          role="img" aria-label="Analog to digital conversion block diagram">
       <defs>
         <marker id="adcArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
@@ -65,8 +65,8 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
   
       <!-- Input label: Analog signal x(t) -->
       <foreignObject x="2" y="28" width="96" height="44">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13.5px;line-height:1.2;">
-          Analog signal \(x(t)\)
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="line-height:1.2;">
+          Analog signal<br/>\(x(t)\)
         </div>
       </foreignObject>
   
@@ -76,20 +76,20 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       <!-- Sampler block -->
       <rect class="node" x="138" y="26" width="94" height="48" rx="4.5"/>
       <foreignObject x="138" y="26" width="94" height="48">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13.5px;" color="#ffffff">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
           Sampler
         </div>
       </foreignObject>
   
-      <!-- Arrow 2: Sampler -> Quantizer / ADC (above: s[n], below: discrete time) -->
-      <foreignObject x="234" y="4" width="76" height="22">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13.5px;">
+      <!-- Arrow 2: Sampler -> Quantizer / ADC (centered at x = 272) -->
+      <foreignObject x="222" y="4" width="100" height="22">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
           \(s[n]\)
         </div>
       </foreignObject>
       <path class="ln" d="M232 50H308" marker-end="url(#adcArrow)"/>
-      <foreignObject x="228" y="74" width="88" height="24">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:12px;">
+      <foreignObject x="218" y="74" width="108" height="24">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:12.5px;">
           discrete time
         </div>
       </foreignObject>
@@ -97,27 +97,27 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       <!-- Quantizer / ADC block -->
       <rect class="node" x="312" y="26" width="122" height="48" rx="4.5"/>
       <foreignObject x="312" y="26" width="122" height="48">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13.5px;">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
           Quantizer / ADC
         </div>
       </foreignObject>
   
-      <!-- Arrow 3: Quantizer / ADC -> Digital sequence (above: q[n], below: discrete amplitude) -->
-      <foreignObject x="436" y="4" width="76" height="22">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13.5px;">
+      <!-- Arrow 3: Quantizer / ADC -> Digital sequence (centered at x = 474) -->
+      <foreignObject x="424" y="4" width="100" height="22">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
           \(q[n]\)
         </div>
       </foreignObject>
       <path class="ln" d="M434 50H510" marker-end="url(#adcArrow)"/>
-      <foreignObject x="424" y="74" width="98" height="24">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:12px;">
+      <foreignObject x="418" y="74" width="112" height="24">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:12.5px;">
           discrete amplitude
         </div>
       </foreignObject>
   
       <!-- Output label: Digital sequence (bits) -->
-      <foreignObject x="514" y="28" width="104" height="44">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:13.5px;line-height:1.2;">
+      <foreignObject x="514" y="28" width="108" height="44">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="line-height:1.2;">
           Digital sequence<br/>(bits)
         </div>
       </foreignObject>
