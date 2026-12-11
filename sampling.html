@@ -57,10 +57,14 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
          style="display:block;width:100%;max-width:630px;height:auto;margin:auto"
          role="img" aria-label="Analog to digital conversion block diagram">
       <defs>
-        <marker id="adcArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
-                markerWidth="7" markerHeight="6" orient="auto">
-          <path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/>
-        </marker>
+        <marker id="adcArrow" viewBox="0 0 10 8"
+        refX="8.5" refY="4"
+        markerWidth="7" markerHeight="6"
+        orient="auto">
+  <path d="M0 0.8L9 4L0 7.2L2.2 4Z"
+        fill="var(--ln, #000000)"
+        stroke="none"/>
+</marker>
       </defs>
   
       <!-- Input label: x(t) -->
@@ -72,11 +76,16 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       </foreignObject>
   
       <!-- Arrow 1: x(t) -> Sampler -->
-      <path class="ln" d="M58 50H106" marker-end="url(#adcArrow)"/>
+      <path d="M58 50H106"
+      fill="none"
+      stroke="var(--ln, #000000)"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      marker-end="url(#adcArrow)"/>
   
       <!-- Sampler block -->
       <rect x="110" y="26" width="84" height="48" rx="4.5"
-            fill="var(--surface, #ffffff)" stroke="var(--ln, currentColor)" stroke-width="1.6"/>
+            fill="var(--surface, #ffffff)" stroke="var(--ln, #000000)" stroke-width="1.6"/>
       <foreignObject x="110" y="26" width="84" height="48">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;">
@@ -91,7 +100,12 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
           \(s[n]\)
         </div>
       </foreignObject>
-      <path class="ln" d="M194 50H292" marker-end="url(#adcArrow)"/>
+      <path d="M194 50H292"
+      fill="none"
+      stroke="var(--ln, #000000)"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      marker-end="url(#adcArrow)"/>
       <foreignObject x="193" y="74" width="100" height="24">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;font-size:12.5px;">
@@ -116,7 +130,12 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
           \(q[n]\)
         </div>
       </foreignObject>
-      <path class="ln" d="M386 50H484" marker-end="url(#adcArrow)"/>
+      <path d="M386 50H484"
+      fill="none"
+      stroke="var(--ln, #000000)"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      marker-end="url(#adcArrow)"/>
       <foreignObject x="380" y="74" width="110" height="24">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;font-size:12.5px;">
