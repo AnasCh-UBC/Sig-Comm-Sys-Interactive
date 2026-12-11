@@ -226,14 +226,26 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
 
 
 <section id="reconstruction"><h2><small>4</small> Signal reconstruction</h2>
-<p>For an ideally bandlimited signal sampled above the Nyquist rate, ideal lowpass filtering recovers the original signal. Equivalently, the samples can be combined using shifted sinc functions.</p>
-<div class="eq">\[
-x(t)=\sum_{n=-\infty}^{\infty}x[n]\,
-\operatorname{sinc}\!\left(\frac{t-nT_s}{T_s}\right),
-\qquad
-\operatorname{sinc}(u)=\frac{\sin(\pi u)}{\pi u}.
-\]</div>
-<p>More generally, a reconstruction lowpass filter with cutoff \(W'\) can be used when \(W\le W'\le f_s-W\). At the Nyquist rate, the expression above is the standard sinc-interpolation formula.</p>
+<p>For a bandlimited signal sampled above the Nyquist rate, ideal lowpass filtering recovers the original signal.</p> 
+
+<div class="card"><h3>Sinc interpolation</h3>
+    Under no aliasing, applying an ideal LPF with a cutoff frequency \(\frac{f_s}{2}=\frac{1}{2T_s}\) to \(X_s(f)\) yields 
+    <div class="eq">
+        \[X_s(f)\Pi\left(\frac{f}{f_s}\right)=X(f),\]
+    </div>
+    which in the time domain is equivalent to interpolation using a sinc function:
+    <div class="eq">
+        \[
+        x(t)=\sum_{n=-\infty}^{\infty}s[n]\,
+        \operatorname{sinc}\!\left(\frac{t-nT_s}{T_s}\right).
+        \]
+    </div>
+</div>
+
+<p class="sub">
+    More generally, a reconstruction lowpass filter with cutoff \(W'\in(W,f_s-W)\) can be used. 
+</p>
+
 <div class="wd" id="reconDemo"><div class="cap">Interactive 8.3</div><h3>Reconstruct a signal using sinc interpolation</h3><p class="sub">The blue curve is the original signal, the orange stems are samples, and the cyan curve is the sum of shifted sinc functions.</p>
 <div class="ctl"><label>Sampling frequency \(f_s\): <output id="rFsVal">8 Hz</output><input id="rFs" type="range" min="4" max="16" step="1" value="8"></label><label>Reconstruction: <output id="rCountVal">all nearby samples</output><input id="rCount" type="range" min="2" max="10" step="1" value="10"></label></div><canvas id="reconCanvas" width="900" height="410"></canvas><div class="readout" id="reconReadout"></div></div>
 
