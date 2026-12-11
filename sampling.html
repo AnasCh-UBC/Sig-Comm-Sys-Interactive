@@ -273,49 +273,57 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
         It suppresses frequencies above a predefined desired bandwidth so that the filtered signal can be sampled 
         without significant aliasing.</p>
         <div class="diagram">
-            <svg viewBox="0 0 800 150" role="img"
-                 aria-label="Analog input passes through an antialiasing low-pass filter and sampler to produce samples"
-                 style="width:100%; height:auto; display:block;">
-          
+            <svg class="mod" viewBox="0 20 650 84"
+                 style="display:block;width:100%;max-width:650px;height:auto;margin:auto"
+                 role="img" aria-label="Analog input passes through an antialiasing low-pass filter and sampler to produce samples">
               <defs>
-                <marker id="aaArrow" viewBox="0 0 10 8"
-                        refX="8.5" refY="4" markerWidth="7" markerHeight="6"
-                        orient="auto">
-                  <path d="M0 0.8L9 4L0 7.2L2.2 4Z"
-                        fill="var(--ln, #000000)" stroke="none"/>
+                <marker id="aaArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
+                        markerWidth="7" markerHeight="6" orient="auto">
+                  <path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/>
                 </marker>
               </defs>
           
-              <g fill="var(--tile, #f8fafc)"
-                 stroke="var(--ln, #334155)" stroke-width="1.6">
-                <rect x="20" y="38" width="145" height="68" rx="8"/>
-                <rect x="225" y="38" width="160" height="68" rx="8"/>
-                <rect x="445" y="38" width="145" height="68" rx="8"/>
-                <rect x="650" y="38" width="130" height="68" rx="8"/>
-              </g>
+              <!-- Analog input x(t) -->
+              <foreignObject x="2" y="34" width="102" height="54">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                     style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;line-height:1.25;">
+                  Analog input<br/>\(x(t)\)
+                </div>
+              </foreignObject>
           
-              <g fill="var(--txt, #0f172a)"
-                 font-family="inherit" text-anchor="middle">
-                <text x="92.5" y="65" font-size="16" font-weight="600">Analog input</text>
-                <text x="92.5" y="89" font-size="16">\(x(t)\)</text>
+              <path class="ln" d="M106 61H142" marker-end="url(#aaArrow)"/>
           
-                <text x="305" y="65" font-size="16" font-weight="600">Antialiasing LPF</text>
-                <text x="305" y="89" font-size="16">\(W\)</text>
+              <!-- Antialiasing LPF block -->
+              <rect x="146" y="37" width="144" height="48" rx="4.5"
+                    fill="var(--surface, #ffffff)" stroke="var(--ln, currentColor)" stroke-width="1.6"/>
+              <foreignObject x="146" y="37" width="144" height="48">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                     style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;line-height:1.2;">
+                  Antialiasing LPF \(W\)
+                </div>
+              </foreignObject>
           
-                <text x="517.5" y="65" font-size="16" font-weight="600">Sampler</text>
-                <text x="517.5" y="89" font-size="16">\(f_s\geq 2W\)</text>
+              <path class="ln" d="M290 61H326" marker-end="url(#aaArrow)"/>
           
-                <text x="715" y="65" font-size="16" font-weight="600">Samples</text>
-                <text x="715" y="89" font-size="16">\(x[n]\)</text>
-              </g>
+              <!-- Sampler block -->
+              <rect x="330" y="37" width="144" height="48" rx="4.5"
+                    fill="var(--surface, #ffffff)" stroke="var(--ln, currentColor)" stroke-width="1.6"/>
+              <foreignObject x="330" y="37" width="144" height="48">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                     style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;line-height:1.2;">
+                  Sampler \(f_s \geq 2W\)
+                </div>
+              </foreignObject>
           
-              <g fill="none" stroke="var(--ln, #000000)"
-                 stroke-width="1.8" stroke-linecap="round"
-                 marker-end="url(#aaArrow)">
-                <path d="M165 72H217"/>
-                <path d="M385 72H437"/>
-                <path d="M590 72H642"/>
-              </g>
+              <path class="ln" d="M474 61H510" marker-end="url(#aaArrow)"/>
+          
+              <!-- Samples x[n] -->
+              <foreignObject x="514" y="34" width="134" height="54">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                     style="display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;text-align:left;line-height:1.25;">
+                  Samples \(x[n]\)
+                </div>
+              </foreignObject>
             </svg>
           </div>
 </div>
