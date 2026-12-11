@@ -53,8 +53,8 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 </div>
 
 <div class="diagram">
-    <svg class="mod" viewBox="0 2 624 108"
-         style="display:block;width:100%;max-width:624px;height:auto;margin:auto"
+    <svg class="mod" viewBox="0 2 630 108"
+         style="display:block;width:100%;max-width:630px;height:auto;margin:auto"
          role="img" aria-label="Analog to digital conversion block diagram">
       <defs>
         <marker id="adcArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
@@ -63,66 +63,76 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
         </marker>
       </defs>
   
-      <!-- Input label: Analog signal x(t) -->
-      <foreignObject x="2" y="28" width="96" height="44">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="line-height:1.2;">
-          Analog signal<br/>\(x(t)\)
+      <!-- Input label: x(t) -->
+      <foreignObject x="4" y="28" width="52" height="44">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+             style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;">
+          \(x(t)\)
         </div>
       </foreignObject>
   
-      <!-- Arrow 1: Analog signal -> Sampler -->
-      <path class="ln" d="M100 50H134" marker-end="url(#adcArrow)"/>
+      <!-- Arrow 1: x(t) -> Sampler -->
+      <path class="ln" d="M58 50H106" marker-end="url(#adcArrow)"/>
   
       <!-- Sampler block -->
-      <rect class="node" x="138" y="26" width="94" height="48" rx="4.5"/>
-      <foreignObject x="138" y="26" width="94" height="48">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+      <rect x="110" y="26" width="84" height="48" rx="4.5"
+            fill="var(--surface, #ffffff)" stroke="var(--ln, currentColor)" stroke-width="1.6"/>
+      <foreignObject x="110" y="26" width="84" height="48">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+             style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;">
           Sampler
         </div>
       </foreignObject>
   
-      <!-- Arrow 2: Sampler -> Quantizer / ADC (centered at x = 272) -->
-      <foreignObject x="222" y="4" width="100" height="22">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+      <!-- Arrow 2: Sampler -> Quantizer (arrow x=194..292, center x=243) -->
+      <foreignObject x="198" y="4" width="90" height="22">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+             style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;">
           \(s[n]\)
         </div>
       </foreignObject>
-      <path class="ln" d="M232 50H308" marker-end="url(#adcArrow)"/>
-      <foreignObject x="218" y="74" width="108" height="24">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:12.5px;">
+      <path class="ln" d="M194 50H292" marker-end="url(#adcArrow)"/>
+      <foreignObject x="193" y="74" width="100" height="24">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+             style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;font-size:12.5px;">
           discrete time
         </div>
       </foreignObject>
   
-      <!-- Quantizer / ADC block -->
-      <rect class="node" x="312" y="26" width="122" height="48" rx="4.5"/>
-      <foreignObject x="312" y="26" width="122" height="48">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
-          Quantizer / ADC
+      <!-- Quantizer block -->
+      <rect x="296" y="26" width="90" height="48" rx="4.5"
+            fill="var(--surface, #ffffff)" stroke="var(--ln, currentColor)" stroke-width="1.6"/>
+      <foreignObject x="296" y="26" width="90" height="48">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+             style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;">
+          Quantizer
         </div>
       </foreignObject>
   
-      <!-- Arrow 3: Quantizer / ADC -> Digital sequence (centered at x = 474) -->
-      <foreignObject x="424" y="4" width="100" height="22">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+      <!-- Arrow 3: Quantizer -> Digital signal (arrow x=386..484, center x=435) -->
+      <foreignObject x="390" y="4" width="90" height="22">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+             style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;">
           \(q[n]\)
         </div>
       </foreignObject>
-      <path class="ln" d="M434 50H510" marker-end="url(#adcArrow)"/>
-      <foreignObject x="418" y="74" width="112" height="24">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="font-size:12.5px;">
+      <path class="ln" d="M386 50H484" marker-end="url(#adcArrow)"/>
+      <foreignObject x="380" y="74" width="110" height="24">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+             style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;font-size:12.5px;">
           discrete amplitude
         </div>
       </foreignObject>
   
-      <!-- Output label: Digital sequence (bits) -->
-      <foreignObject x="514" y="28" width="108" height="44">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl" style="line-height:1.2;">
-          Digital sequence<br/>(bits)
+      <!-- Output label: digital signal: Sequence of bits -->
+      <foreignObject x="488" y="26" width="138" height="48">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+             style="display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;text-align:left;line-height:1.25;">
+          digital signal: Sequence of bits
         </div>
       </foreignObject>
     </svg>
-</div>
+  </div>
 
 <p>For example, an 8-bit representation has \(Q=2^8=256\) possible quantization levels. The sampler determines <em>when</em> the signal is measured; the quantizer determines <em>which amplitude value</em> is stored.</p>
 </section>
@@ -138,11 +148,11 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 
 <div class="eq"><b>Continuous-time representation of a sampled signal:</b>\[
 x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
-=\sum_{n=-\infty}^{\infty}x(nT_s)\delta(t-nT_s)
+=\sum_{n=-\infty}^{\infty}x(nT_s)\delta(t-nT_s).
 \]
 </div>
 <div class="eq"><b>Discrete-time representation of a sampled signal</b>
-\[x[n]=x(nT_s).\]
+\[s[n]=x(nT_s).\]
 </div>
 <p class="sub"> The impulse train \(x_s(t)\) is a continuous-time representation of the samples, 
     with impulses weighted by the sample values.</p>
