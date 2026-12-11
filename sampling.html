@@ -157,10 +157,20 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
 <p class="sub"> The impulse train \(x_s(t)\) is a continuous-time representation of the samples, 
     with impulses weighted by the sample values.</p>
 
-<div class="wd" id="sampleDemo"><div class="cap">Interactive 8.1</div><h3>Explore uniform sampling</h3><p class="sub">Change the sampling rate and compare the continuous-time signal with its samples.</p>
-<div class="ctl"><label>Signal frequency \(f_0\): <output id="sF0Val">1.0 Hz</output><input id="sF0" type="range" min="0.5" max="3" step="0.1" value="1"></label><label>Sampling frequency \(f_s\): <output id="sFsVal">10 Hz</output><input id="sFs" type="range" min="2" max="20" step="0.5" value="10"></label></div>
-<canvas id="sampleCanvas" width="900" height="390"></canvas><div class="readout" id="sampleReadout"></div></div>
+<div class="wd" id="sampleDemo">
+    <div class="cap">Interactive 8.1</div><h3>Explore uniform sampling</h3>
+    <p class="sub">Change the sampling rate and compare the continuous-time signal with its samples.</p>
+        <div class="ctl">
+            <label>Signal frequency \(f_0\): <output id="sF0Val">1.0 Hz</output><input id="sF0" type="range" min="0.5" max="3" step="0.1" value="1"></label>
+            <label>Sampling frequency \(f_s\): <output id="sFsVal">10 Hz</output><input id="sFs" type="range" min="2" max="20" step="0.5" value="10"></label>
+        </div>
+    <canvas id="sampleCanvas" width="900" height="330"></canvas><div class="readout" id="sampleReadout"></div>
+</div>
 </section>
+
+
+
+
 
 <section id="theorem"><h2><small>3</small> Sampling theorem and aliasing</h2>
 <div class="card"><h3>Nyquist sampling theorem</h3><p>If \(x(t)\) is bandlimited to \(W\) Hz, meaning \(X(f)=0\) for \(|f|\ge W\), then \(x(t)\) can be perfectly reconstructed from its uniform samples if</p><div class="eq">\[
@@ -243,7 +253,7 @@ function sampleUpdate(){
  let f0=+$('sF0').value,fs=+$('sFs').value; $('sF0Val').textContent=f0.toFixed(1)+' Hz';$('sFsVal').textContent=fs.toFixed(1)+' Hz';
  let {ctx,w,h}=setup('sampleCanvas'),g=plot(ctx,w,h,0,2,-1.35,1.35,'Time t (s)','Amplitude',10,6),f=x=>Math.cos(TAU*f0*x);
  line(ctx,f,0,2,1200,g,C.green,2.3);let Ts=1/fs;for(let n=0;n<=Math.floor(2*fs);n++)stem(ctx,n*Ts,f(n*Ts),g);
- setRead('sampleReadout',`<span>Sampling period: <b>T_s = ${(Ts*1000).toFixed(1)} ms</b></span><span>Samples in 2 s: <b>${Math.floor(2*fs)+1}</b></span><span>Nyquist condition: <b>${fs>=2*f0?'satisfied':'not satisfied'}</b></span>`);
+ setRead('sampleReadout',`<span>Sampling period: <b>T_s = ${(Ts*1000).toFixed(1)} ms</b></span><span>Samples per second: <b>${Math.floor(fs)}</b></span>`);
 }
 function aliasUpdate(){
  let W=+$('aW').value,fs=+$('aFs').value;$('aWVal').textContent=W.toFixed(2)+' Hz';$('aFsVal').textContent=fs.toFixed(2)+' Hz';
