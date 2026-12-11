@@ -192,14 +192,23 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
 
 
 <section id="theorem"><h2><small>3</small> Sampling theorem and aliasing</h2>
-<div class="card"><h3>Nyquist sampling theorem</h3><p>If \(x(t)\) is bandlimited to \(W\) Hz, meaning \(X(f)=0\) for \(|f|\ge W\), then \(x(t)\) can be perfectly reconstructed from its uniform samples if</p><div class="eq">\[
-f_s\ge 2W \qquad\Longleftrightarrow\qquad T_s\le\frac{1}{2W}.
-\]</div><p>The minimum rate \(2W\) is called the <b>Nyquist rate</b>. In practice, sampling above this rate is preferred to leave a guard band for nonideal filters.</p></div>
+
+<div class="card"><h3>Nyquist sampling theorem</h3>
+    <p>If \(x(t)\) is bandlimited to \(W\) Hz, meaning \(X(f)=0\) for \(|f|\ge W\), then \(x(t)\) can be perfectly 
+        reconstructed from its uniform samples if</p>
+        <div class="eq">\[f_s\ge 2W \qquad\Longleftrightarrow\qquad T_s\le\frac{1}{2W}.\]</div>
+    <p class="sub">The minimum rate \(2W\) is called the <b>Nyquist rate</b>.</p> 
+</div>
+
+
 <p>Sampling creates shifted replicas of the original spectrum, spaced by \(f_s\):</p>
 <div class="eq">\[
 X_s(f)=\frac{1}{T_s}\sum_{k=-\infty}^{\infty}X(f-kf_s).
 \]</div>
 <p>If adjacent replicas overlap, different frequency components become indistinguishable. This is <b>aliasing</b>; a lowpass filter cannot separate the original spectrum from the overlapping replicas.</p>
+
+<p>In practice, sampling above this rate is preferred to leave a guard band for nonideal filters.</p>
+
 <div class="wd" id="aliasDemo"><div class="cap">Interactive 8.2</div><h3>Visualize aliasing in the frequency domain</h3><p class="sub">The original spectrum is bandlimited to \(W\). Adjust \(f_s\) to see when its replicas overlap.</p>
 <div class="ctl"><label>Signal bandwidth \(W\): <output id="aWVal">2.0 Hz</output><input id="aW" type="range" min="1" max="4" step="0.25" value="2"></label><label>Sampling frequency \(f_s\): <output id="aFsVal">6.0 Hz</output><input id="aFs" type="range" min="2" max="12" step="0.25" value="6"></label></div><canvas id="aliasCanvas" width="900" height="360"></canvas><div class="readout" id="aliasReadout"></div></div>
 </section>
