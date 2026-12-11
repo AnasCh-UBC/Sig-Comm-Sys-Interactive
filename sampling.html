@@ -334,15 +334,25 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
 </div>
 </section>
 
+
+
+
 <section id="quantization"><h2><small>6</small> Quantization and pulse code modulation</h2>
-<p>After sampling, each sample is mapped to one of a finite number of amplitude levels. For an \(m\)-bit uniform quantizer, the number of levels is</p>
-<div class="eq">\[
-L=2^m.
-\]</div>
-<p>For example, a 3-bit quantizer has \(L=8\) levels. The quantization error is the difference between the quantized and original sample values.</p>
-<div class="eq">\[
-e_q[n]=x_q[n]-x[n].
-\]</div>
+<p>After sampling, each sample is mapped to one of a finite number of amplitude levels. </p>
+
+<div class="card"><h3>Uniform quantizer</h3>
+    A \(Q\)-bit uniform quantizer maps samples \(s[n]\) to values \(q[n]\) from within a set of \(L=2^Q\) equally spaced amplitude levels.
+</div>
+    
+<p class="sub">
+    For example, a 3-bit quantizer has \(L=8\) amplitude levels, which can be \{-3,-2,-1,0,1,2,3,4\}. 
+</p>
+
+<p>Note that quanitization leads to a <b>quantization error</b>, 
+    which is the difference between the quantized and original sample values \(
+    e_q[n]=q[n]-s[n].\)
+</p>
+
 <div class="wd" id="quantDemo"><div class="cap">Interactive 8.5</div><h3>Explore uniform quantization</h3><p class="sub">Change the number of bits to see how the quantized waveform and quantization error change.</p>
 <div class="ctl"><label>Quantizer resolution \(m\): <output id="qBitsVal">3 bits</output><input id="qBits" type="range" min="1" max="8" step="1" value="3"></label></div><canvas id="quantCanvas" width="900" height="410"></canvas><div class="readout" id="quantReadout"></div></div>
 <p>In practice, sampling and quantization are performed by an <b>analog-to-digital converter (ADC)</b>. In pulse code modulation (PCM), the quantized levels are encoded as binary words.</p>
