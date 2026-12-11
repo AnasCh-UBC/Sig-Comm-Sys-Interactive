@@ -195,23 +195,28 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
 
 <div class="card"><h3>Nyquist sampling theorem</h3>
     <p>If \(x(t)\) is bandlimited to \(W\) Hz, meaning \(X(f)=0\) for \(|f|\ge W\), then \(x(t)\) can be perfectly 
-        reconstructed from its uniform samples if</p>
+        reconstructed from s[n]</p>
         <div class="eq">\[f_s\ge 2W \qquad\Longleftrightarrow\qquad T_s\le\frac{1}{2W}.\]</div>
     <p class="sub">The minimum rate \(2W\) is called the <b>Nyquist rate</b>.</p> 
 </div>
 
+<div class="card"><h3>Spectrum of sampled signal</h3>
+    <p>Sampling creates shifted replicas of the original spectrum, spaced by \(f_s\):</p>
+    <div class="eq">\[X_s(f)=\frac{1}{T_s}\sum_{k=-\infty}^{\infty}X(f-kf_s).\]
+    </div>
+</div>
 
-<p>Sampling creates shifted replicas of the original spectrum, spaced by \(f_s\):</p>
-<div class="eq">\[
-X_s(f)=\frac{1}{T_s}\sum_{k=-\infty}^{\infty}X(f-kf_s).
-\]</div>
-<p>If adjacent replicas overlap, different frequency components become indistinguishable. This is <b>aliasing</b>; a lowpass filter cannot separate the original spectrum from the overlapping replicas.</p>
-
-<p>In practice, sampling above this rate is preferred to leave a guard band for nonideal filters.</p>
+<div class="card"><h3>Aliasing</h3>
+<p>If adjacent replicas overlap, different frequency components become indistinguishable. 
+    This is called <b>aliasing</b>.</p>
+</div>
 
 <div class="wd" id="aliasDemo"><div class="cap">Interactive 8.2</div><h3>Visualize aliasing in the frequency domain</h3><p class="sub">The original spectrum is bandlimited to \(W\). Adjust \(f_s\) to see when its replicas overlap.</p>
 <div class="ctl"><label>Signal bandwidth \(W\): <output id="aWVal">2.0 Hz</output><input id="aW" type="range" min="1" max="4" step="0.25" value="2"></label><label>Sampling frequency \(f_s\): <output id="aFsVal">6.0 Hz</output><input id="aFs" type="range" min="2" max="12" step="0.25" value="6"></label></div><canvas id="aliasCanvas" width="900" height="360"></canvas><div class="readout" id="aliasReadout"></div></div>
+
 </section>
+
+
 
 <section id="reconstruction"><h2><small>4</small> Signal reconstruction</h2>
 <p>For an ideally bandlimited signal sampled above the Nyquist rate, ideal lowpass filtering recovers the original signal. Equivalently, the samples can be combined using shifted sinc functions.</p>
@@ -224,6 +229,9 @@ x(t)=\sum_{n=-\infty}^{\infty}x[n]\,
 <p>More generally, a reconstruction lowpass filter with cutoff \(W'\) can be used when \(W\le W'\le f_s-W\). At the Nyquist rate, the expression above is the standard sinc-interpolation formula.</p>
 <div class="wd" id="reconDemo"><div class="cap">Interactive 8.3</div><h3>Reconstruct a signal using sinc interpolation</h3><p class="sub">The blue curve is the original signal, the orange stems are samples, and the cyan curve is the sum of shifted sinc functions.</p>
 <div class="ctl"><label>Sampling frequency \(f_s\): <output id="rFsVal">8 Hz</output><input id="rFs" type="range" min="4" max="16" step="1" value="8"></label><label>Reconstruction: <output id="rCountVal">all nearby samples</output><input id="rCount" type="range" min="2" max="10" step="1" value="10"></label></div><canvas id="reconCanvas" width="900" height="410"></canvas><div class="readout" id="reconReadout"></div></div>
+
+<p>In practice, sampling above this rate is preferred to leave a guard band for nonideal filters.</p>
+
 </section>
 
 <section id="nonbandlimited"><h2><small>5</small> Sampling nonbandlimited signals</h2>
