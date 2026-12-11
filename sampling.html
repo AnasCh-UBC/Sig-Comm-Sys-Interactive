@@ -293,7 +293,7 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
                 <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
                      style="display:flex;align-items:center;justify-content:center;
                             width:100%;height:100%;text-align:center;white-space:nowrap;">
-                  Analog input \(x(t)\)
+                  Analog input \(\ x(t)\)
                 </div>
               </foreignObject>
           
@@ -311,7 +311,7 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
                 <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
                      style="display:flex;align-items:center;justify-content:center;
                             width:100%;height:100%;text-align:center;white-space:nowrap;">
-                  Antialiasing LPF \(W\)
+                  Antialiasing LPF @ \(\W\)
                 </div>
               </foreignObject>
           
@@ -329,7 +329,7 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
                 <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
                      style="display:flex;align-items:center;justify-content:center;
                             width:100%;height:100%;text-align:center;white-space:nowrap;">
-                  Sampler \(f_s\geq 2W\)
+                  Sampler @ \(f_s\geq 2W\)
                 </div>
               </foreignObject>
           
@@ -343,7 +343,7 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
                 <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
                      style="display:flex;align-items:center;justify-content:flex-start;
                             width:100%;height:100%;text-align:left;white-space:nowrap;">
-                  Samples \(x[n]\)
+                  Samples \(\ s[n]\)
                 </div>
               </foreignObject>
           
@@ -376,19 +376,79 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
     e_q[n]=q[n]-s[n].\)
 </p>
 
-<div class="wd" id="quantDemo"><div class="cap">Interactive 8.5</div><h3>Explore uniform quantization</h3><p class="sub">Change the number of bits to see how the quantized waveform and quantization error change.</p>
-<div class="ctl"><label>Quantizer resolution \(m\): <output id="qBitsVal">3 bits</output><input id="qBits" type="range" min="1" max="8" step="1" value="3"></label></div><canvas id="quantCanvas" width="900" height="410"></canvas><div class="readout" id="quantReadout"></div></div>
+<div class="wd" id="quantDemo"><div class="cap">Interactive 8.4</div><h3>Explore uniform quantization</h3>
+    <p class="sub">Change the number of bits to see how the quantized waveform and quantization error change.</p>
+    <div class="ctl"><label>Quantizer resolution \(m\): <output id="qBitsVal">3 bits</output><input id="qBits" type="range" min="1" max="8" step="1" value="3"></label></div>
+    <canvas id="quantCanvas" width="900" height="310"></canvas>
+    <div class="readout" id="quantReadout"></div>
+</div>
 
 <div class="card"><h3>Analog-to-digital converter (ADC)</h3>
-    In practice, sampling and quantization are performed by a dedicated circuit called an <b>analog-to-digital converter (ADC)</b>. 
+    In practice, sampling and quantization are performed by a dedicated circuit called an <b>analog-to-digital converter</b>. 
 </div>
-<p class="sub">The conversion from a contiuous time signal to a discrete-time quantized signal 
-    represented in binary is known as <b>pulse code modulation (PCM)</b>.
-</p>
 
-<div class="diagram"><div class="flow"><div class="block">Analog signal</div><span class="arrow">→</span><div class="block">Antialiasing LPF</div><span class="arrow">→</span><div class="block">Sampler</div><span class="arrow">→</span><div class="block">Quantizer / Encoder</div><span class="arrow">→</span><div class="block">PCM bit stream</div></div></div>
-<p>An ideal impulse sampler is not physically realizable. Practical systems use a <b>sample-and-hold</b> circuit, which holds each measured value for a short interval while the ADC performs quantization.</p>
+<div class="card"><h3>Pulse code modulation (PCM)</h3>
+    The conversion from a contiuous time signal to a discrete-time quantized signal represented in binary is known as <b>pulse code modulation</b>.
+</div>
+
+<div class="diagram" style="width:100%; min-width:0;">
+    <svg viewBox="0 0 980 120" role="img"
+         aria-label="Analog-to-digital conversion flow diagram"
+         style="display:block;width:100%;height:auto;">
+  
+      <defs>
+        <marker id="pcmArrow" viewBox="0 0 10 8"
+                refX="8.5" refY="4"
+                markerWidth="7" markerHeight="6"
+                orient="auto">
+          <path d="M0 0.8L9 4L0 7.2L2.2 4Z"
+                fill="var(--ln, #334155)" stroke="none"/>
+        </marker>
+      </defs>
+  
+      <g fill="var(--block, #ffffff)"
+         stroke="var(--ln, #334155)" stroke-width="1.5">
+        <rect x="10"  y="30" width="160" height="58" rx="8"/>
+        <rect x="210" y="30" width="175" height="58" rx="8"/>
+        <rect x="425" y="30" width="135" height="58" rx="8"/>
+        <rect x="600" y="30" width="190" height="58" rx="8"/>
+        <rect x="830" y="30" width="140" height="58" rx="8"/>
+      </g>
+  
+      <g fill="var(--txt, #0f172a)"
+         font-family="Arial, sans-serif"
+         font-size="16"
+         text-anchor="middle"
+         dominant-baseline="middle">
+        <text x="90"  y="59">Analog signal</text>
+        <text x="297.5" y="59">Antialiasing LPF</text>
+        <text x="492.5" y="59">Sampler</text>
+        <text x="695" y="59">Quantizer / Encoder</text>
+        <text x="900" y="59">PCM bit stream</text>
+      </g>
+  
+      <g fill="none"
+         stroke="var(--ln, #334155)"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         marker-end="url(#pcmArrow)">
+        <path d="M170 59 H202"/>
+        <path d="M385 59 H417"/>
+        <path d="M560 59 H592"/>
+        <path d="M790 59 H822"/>
+      </g>
+    </svg>
+  </div>
+
+<p>Note that in practice, an ideal impulse sampler is not physically realizable. 
+    Instead, a <b>sample-and-hold</b> circuit is used, which holds each measured value for a short interval while the ADC 
+    performs quantization.
+</p>
 </section>
+
+
+
+
 
 <section id="quiz"><h2><small>7</small> Self-assessment</h2><p>Check your understanding of sampling, aliasing, reconstruction, and quantization.</p>
 <div class="quiz-grid" id="samplingQuiz">
