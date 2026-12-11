@@ -264,8 +264,20 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
 </section>
 
 <section id="nonbandlimited"><h2><small>5</small> Sampling nonbandlimited signals</h2>
-<p>Many practical signals are not strictly bandlimited. A square wave, for example, contains harmonics extending to arbitrarily high frequencies. Before sampling, we therefore limit the signal bandwidth by removing frequency components that are sufficiently weak or outside the band of interest.</p>
-<div class="card"><h3>Antialiasing filter</h3><p>An <b>antialiasing lowpass filter</b> is placed before the sampler. It suppresses frequencies above the desired bandwidth so that the remaining signal can be sampled without significant aliasing.</p><div class="diagram"><div class="flow"><div class="block">Analog input<br>\(x(t)\)</div><span class="arrow">→</span><div class="block">Antialiasing LPF<br>\(W\)</div><span class="arrow">→</span><div class="block">Sampler<br>\(f_s\ge2W\)</div><span class="arrow">→</span><div class="block">Samples<br>\(x[n]\)</div></div></div></div>
+<p>Many practical signals are not strictly bandlimited. A square wave, for example, contains harmonics extending to 
+    arbitrarily high frequencies. How do we sample them?</p> 
+    
+    
+<div class="card"><h3>Antialiasing filter</h3>
+    <p>An <b>antialiasing lowpass filter</b> is placed before the sampler. 
+        It suppresses frequencies above a predefined desired bandwidth so that the filtered signal can be sampled 
+        without significant aliasing.</p>
+        <div class="diagram">
+            <div class="flow"><div class="block">Analog input<br>\(x(t)\)</div><span class="arrow">→</span><div class="block">Antialiasing LPF<br>\(W\)</div><span class="arrow">→</span><div class="block">Sampler<br>\(f_s\ge2W\)</div><span class="arrow">→</span><div class="block">Samples<br>\(x[n]\)</div>
+            </div>
+        </div>
+</div>
+
 <p>Typical examples include speech filtered to about 4 kHz and sampled at 8 kHz, and audio filtered to about 20 kHz and sampled at 44.1 kHz.</p>
 <div class="wd" id="filterDemo"><div class="cap">Interactive 8.4</div><h3>Why use an antialiasing filter?</h3><p class="sub">A square wave contains harmonics. Increasing the filter cutoff retains more harmonics but also requires a higher sampling rate.</p>
 <div class="ctl"><label>Filter cutoff \(W\): <output id="fWVal">3</output> harmonics<input id="fW" type="range" min="1" max="15" step="1" value="3"></label></div><canvas id="filterCanvas" width="900" height="350"></canvas><div class="readout" id="filterReadout"></div></div>
