@@ -204,11 +204,8 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
     <p>Sampling creates shifted replicas of the original spectrum, spaced by \(f_s\):</p>
     <div class="eq">\[X_s(f)=\frac{1}{T_s}\sum_{k=-\infty}^{\infty}X(f-kf_s).\]
     </div>
-</div>
-
-<div class="card"><h3>Aliasing</h3>
-<p>If adjacent replicas overlap, different frequency components become indistinguishable. 
-    This is called <b>aliasing</b>.</p>
+    <p>Note that if we sample at higher than the Nyquist rate, then replicas do not overlap. 
+        Otherwise, adjacent replicas overlap, which we call <b>aliasing</b>.</p>
 </div>
 
 <div class="wd" id="aliasDemo"><div class="cap">Interactive 8.2</div><h3>Visualize aliasing in the frequency domain</h3>
@@ -217,7 +214,7 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
         <label>Signal bandwidth \(W\): <output id="aWVal">2.0 Hz</output><input id="aW" type="range" min="1" max="4" step="0.25" value="2"></label>
         <label>Sampling frequency \(f_s\): <output id="aFsVal">6.0 Hz</output><input id="aFs" type="range" min="2" max="12" step="0.25" value="6"></label>
     </div>
-    <canvas id="aliasCanvas" width="900" height="360"></canvas>
+    <canvas id="aliasCanvas" width="900" height="310"></canvas>
     <div class="readout" id="aliasReadout"></div>
 </div>
 
@@ -246,10 +243,23 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
     More generally, a reconstruction lowpass filter with cutoff \(W'\in(W,f_s-W)\) can be used. 
 </p>
 
-<div class="wd" id="reconDemo"><div class="cap">Interactive 8.3</div><h3>Reconstruct a signal using sinc interpolation</h3><p class="sub">The blue curve is the original signal, the orange stems are samples, and the cyan curve is the sum of shifted sinc functions.</p>
-<div class="ctl"><label>Sampling frequency \(f_s\): <output id="rFsVal">8 Hz</output><input id="rFs" type="range" min="4" max="16" step="1" value="8"></label><label>Reconstruction: <output id="rCountVal">all nearby samples</output><input id="rCount" type="range" min="2" max="10" step="1" value="10"></label></div><canvas id="reconCanvas" width="900" height="410"></canvas><div class="readout" id="reconReadout"></div></div>
+<div class="card">
+    Note that since practical LPF are not ideal, it is preferred to sample at higher than the Nyquist rate. 
+    <p class="sub">
+        This leaves a guard band between replicas that ensures the nonideal LPF does not pass 
+        frequency components from nearby replicas.</p>
+</div>
 
-<p>In practice, sampling above this rate is preferred to leave a guard band for nonideal filters.</p>
+<div class="wd" id="reconDemo"><div class="cap">Interactive 8.3</div><h3>Reconstruct a signal using sinc interpolation</h3>
+    <p class="sub">The blue curve is the original signal, the orange stems are samples, 
+        and the cyan curve is the sum of shifted sinc functions (interpolated signal).</p>
+    <div class="ctl">
+        <label>Sampling frequency \(f_s\): <output id="rFsVal">8 Hz</output><input id="rFs" type="range" min="4" max="16" step="1" value="8"></label>
+    </div>
+    <canvas id="reconCanvas" width="900" height="410"></canvas>
+    <div class="readout" id="reconReadout"></div>
+</div>
+
 
 </section>
 
@@ -415,16 +425,58 @@ function aliasUpdate(){
 
 
 function sinc(x){return Math.abs(x)<1e-10?1:Math.sin(Math.PI*x)/(Math.PI*x);}
+
+
+
 function reconUpdate(){
- let fs=+$('rFs').value,count=+$('rCount').value;$('rFsVal').textContent=fs+' Hz';$('rCountVal').textContent=count+' samples on each side';
- const f=t=>Math.cos(TAU*1*t)+.35*Math.cos(TAU*2*t),Ts=1/fs,{ctx,w,h}=setup('reconCanvas'),g=plot(ctx,w,h,-1.5,1.5,-1.65,1.65,'Time t (s)','Amplitude',10,6);
- line(ctx,f,-1.5,1.5,1300,g,C.green,2.1);
- const samples=[];for(let n=-count;n<=count;n++)samples.push([n*Ts,f(n*Ts)]);
- let recon=t=>samples.reduce((s,[tn,xn])=>s+xn*sinc((t-tn)/Ts),0);
- line(ctx,recon,-1.5,1.5,1500,g,C.cyan,2.3);
- samples.forEach(([t,x])=>{if(t>=-1.5&&t<=1.5)stem(ctx,t,x,g);});
- setRead('reconReadout',`<span>Sampling rate: <b>${fs} Hz</b></span><span>Reconstruction kernel: <b>sinc((t−nT_s)/T_s)</b></span><span>Included samples: <b>${samples.length}</b></span>`);
+  let fs=+$('rFs').value;
+  $('rFsVal').textContent=fs+' Hz';
+
+  const f=t=>Math.cos(TAU*1*t)+.35*Math.cos(TAU*2*t);
+  const Ts=1/fs;
+  const tMin=-1.5,tMax=1.5;
+
+  const {ctx,w,h}=setup('reconCanvas');
+  const g=plot(ctx,w,h,tMin,tMax,-1.65,1.65,
+               'Time t (s)','Amplitude',10,6);
+
+  // Original continuous-time signal.
+  line(ctx,f,tMin,tMax,1300,g,C.green,2.1);
+
+  // Automatically include all samples in the plotted interval,
+  // plus additional samples outside it.
+  const extra=12;
+  const nMin=Math.floor(tMin/Ts)-extra;
+  const nMax=Math.ceil(tMax/Ts)+extra;
+
+  const samples=[];
+  for(let n=nMin;n<=nMax;n++){
+    samples.push([n*Ts,f(n*Ts)]);
+  }
+
+  // Sinc interpolation using all selected samples.
+  const recon=t=>
+    samples.reduce((sum,[tn,xn])=>
+      sum+xn*sinc((t-tn)/Ts),0);
+
+  // Reconstructed signal.
+  line(ctx,recon,tMin,tMax,1500,g,C.cyan,2.3);
+
+  // Show only sample stems within the visible time interval.
+  samples.forEach(([t,x])=>{
+    if(t>=tMin&&t<=tMax) stem(ctx,t,x,g);
+  });
+
+  setRead('reconReadout',`
+    <span>Sampling rate: <b>${fs} Hz</b></span>
+    <span>Reconstruction kernel: <b>sinc((t−nT_s)/T_s)</b></span>
+    <span>Samples used: <b>${samples.length}</b></span>
+    <span>Additional samples: <b>${2*extra} outside the plotted interval</b></span>
+  `);
 }
+
+
+
 function filterUpdate(){
  let H=+$('fW').value;$('fWVal').textContent=H;
  let {ctx,w,h}=setup('filterCanvas'),g=plot(ctx,w,h,0,2,-1.25,1.25,'Time t (s)','Amplitude',10,5);
