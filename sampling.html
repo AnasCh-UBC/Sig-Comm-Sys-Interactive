@@ -273,57 +273,80 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
         It suppresses frequencies above a predefined desired bandwidth so that the filtered signal can be sampled 
         without significant aliasing.</p>
         <div class="diagram">
-            <svg class="mod" viewBox="0 20 650 84"
-                 style="display:block;width:100%;max-width:650px;height:auto;margin:auto"
-                 role="img" aria-label="Analog input passes through an antialiasing low-pass filter and sampler to produce samples">
+            <svg class="mod" viewBox="0 0 760 110"
+                 style="display:block;width:100%;max-width:760px;height:auto;margin:auto;overflow:visible"
+                 role="img"
+                 aria-label="Analog input passes through an antialiasing low-pass filter and sampler to produce samples">
+          
               <defs>
-                <marker id="aaArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
-                        markerWidth="7" markerHeight="6" orient="auto">
-                  <path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/>
+                <marker id="aaArrow" viewBox="0 0 10 8"
+                        refX="8.5" refY="4"
+                        markerWidth="7" markerHeight="6"
+                        orient="auto">
+                  <path d="M0 0.8L9 4L0 7.2L2.2 4Z"
+                        fill="var(--ln, #334155)" stroke="none"/>
                 </marker>
               </defs>
           
-              <!-- Analog input x(t) -->
-              <foreignObject x="2" y="34" width="102" height="54">
+              <!-- Analog input -->
+              <foreignObject x="0" y="31" width="120" height="48">
                 <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
-                     style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;line-height:1.25;">
-                  Analog input<br/>\(x(t)\)
+                     style="display:flex;align-items:center;justify-content:center;
+                            width:100%;height:100%;text-align:center;white-space:nowrap;">
+                  Analog input \(x(t)\)
                 </div>
               </foreignObject>
           
-              <path class="ln" d="M106 61H142" marker-end="url(#aaArrow)"/>
+              <path d="M120 55H150"
+                    fill="none" stroke="var(--ln, #334155)"
+                    stroke-width="1.8" stroke-linecap="round"
+                    marker-end="url(#aaArrow)"/>
           
-              <!-- Antialiasing LPF block -->
-              <rect x="146" y="37" width="144" height="48" rx="4.5"
-                    fill="var(--surface, #ffffff)" stroke="var(--ln, currentColor)" stroke-width="1.6"/>
-              <foreignObject x="146" y="37" width="144" height="48">
+              <!-- Antialiasing LPF -->
+              <rect x="154" y="31" width="178" height="48" rx="4.5"
+                    fill="var(--surface, #ffffff)"
+                    stroke="var(--ln, #334155)" stroke-width="1.6"/>
+          
+              <foreignObject x="154" y="31" width="178" height="48">
                 <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
-                     style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;line-height:1.2;">
+                     style="display:flex;align-items:center;justify-content:center;
+                            width:100%;height:100%;text-align:center;white-space:nowrap;">
                   Antialiasing LPF \(W\)
                 </div>
               </foreignObject>
           
-              <path class="ln" d="M290 61H326" marker-end="url(#aaArrow)"/>
+              <path d="M332 55H370"
+                    fill="none" stroke="var(--ln, #334155)"
+                    stroke-width="1.8" stroke-linecap="round"
+                    marker-end="url(#aaArrow)"/>
           
-              <!-- Sampler block -->
-              <rect x="330" y="37" width="144" height="48" rx="4.5"
-                    fill="var(--surface, #ffffff)" stroke="var(--ln, currentColor)" stroke-width="1.6"/>
-              <foreignObject x="330" y="37" width="144" height="48">
+              <!-- Sampler -->
+              <rect x="374" y="31" width="178" height="48" rx="4.5"
+                    fill="var(--surface, #ffffff)"
+                    stroke="var(--ln, #334155)" stroke-width="1.6"/>
+          
+              <foreignObject x="374" y="31" width="178" height="48">
                 <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
-                     style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;line-height:1.2;">
-                  Sampler \(f_s \geq 2W\)
+                     style="display:flex;align-items:center;justify-content:center;
+                            width:100%;height:100%;text-align:center;white-space:nowrap;">
+                  Sampler \(f_s\geq 2W\)
                 </div>
               </foreignObject>
           
-              <path class="ln" d="M474 61H510" marker-end="url(#aaArrow)"/>
+              <path d="M552 55H590"
+                    fill="none" stroke="var(--ln, #334155)"
+                    stroke-width="1.8" stroke-linecap="round"
+                    marker-end="url(#aaArrow)"/>
           
-              <!-- Samples x[n] -->
-              <foreignObject x="514" y="34" width="134" height="54">
+              <!-- Samples -->
+              <foreignObject x="594" y="31" width="166" height="48">
                 <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
-                     style="display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;text-align:left;line-height:1.25;">
+                     style="display:flex;align-items:center;justify-content:flex-start;
+                            width:100%;height:100%;text-align:left;white-space:nowrap;">
                   Samples \(x[n]\)
                 </div>
               </foreignObject>
+          
             </svg>
           </div>
 </div>
@@ -355,7 +378,14 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
 
 <div class="wd" id="quantDemo"><div class="cap">Interactive 8.5</div><h3>Explore uniform quantization</h3><p class="sub">Change the number of bits to see how the quantized waveform and quantization error change.</p>
 <div class="ctl"><label>Quantizer resolution \(m\): <output id="qBitsVal">3 bits</output><input id="qBits" type="range" min="1" max="8" step="1" value="3"></label></div><canvas id="quantCanvas" width="900" height="410"></canvas><div class="readout" id="quantReadout"></div></div>
-<p>In practice, sampling and quantization are performed by an <b>analog-to-digital converter (ADC)</b>. In pulse code modulation (PCM), the quantized levels are encoded as binary words.</p>
+
+<div class="card"><h3>Analog-to-digital converter (ADC)</h3>
+    In practice, sampling and quantization are performed by a dedicated circuit called an <b>analog-to-digital converter (ADC)</b>. 
+</div>
+<p class="sub">The conversion from a contiuous time signal to a discrete-time quantized signal 
+    represented in binary is known as <b>pulse code modulation (PCM)</b>.
+</p>
+
 <div class="diagram"><div class="flow"><div class="block">Analog signal</div><span class="arrow">→</span><div class="block">Antialiasing LPF</div><span class="arrow">→</span><div class="block">Sampler</div><span class="arrow">→</span><div class="block">Quantizer / Encoder</div><span class="arrow">→</span><div class="block">PCM bit stream</div></div></div>
 <p>An ideal impulse sampler is not physically realizable. Practical systems use a <b>sample-and-hold</b> circuit, which holds each measured value for a short interval while the ADC performs quantization.</p>
 </section>
