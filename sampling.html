@@ -324,9 +324,6 @@ x_s(t)=x(t)\sum_{n=-\infty}^{\infty}\delta(t-nT_s)
     Speech signals are commonly filtered to about 4 kHz and sampled at 8 kHz. 
     Music is filtered to about 20 kHz and sampled at 44.1 kHz.</p>
 </div>
-
-<div class="wd" id="filterDemo"><div class="cap">Interactive 8.4</div><h3>Why use an antialiasing filter?</h3><p class="sub">A square wave contains harmonics. Increasing the filter cutoff retains more harmonics but also requires a higher sampling rate.</p>
-<div class="ctl"><label>Filter cutoff \(W\): <output id="fWVal">3</output> harmonics<input id="fW" type="range" min="1" max="15" step="1" value="3"></label></div><canvas id="filterCanvas" width="900" height="350"></canvas><div class="readout" id="filterReadout"></div></div>
 </section>
 
 <section id="quantization"><h2><small>6</small> Quantization and pulse code modulation</h2>
@@ -535,13 +532,6 @@ function reconUpdate(){
 
 
 
-function filterUpdate(){
- let H=+$('fW').value;$('fWVal').textContent=H;
- let {ctx,w,h}=setup('filterCanvas'),g=plot(ctx,w,h,0,2,-1.25,1.25,'Time t (s)','Amplitude',10,5);
- let f=t=>{let s=0;for(let k=1;k<=H;k+=2)s+=Math.sin(TAU*k*t)/k;return 4/Math.PI*s;};
- line(ctx,f,0,2,1600,g,C.cyan,2.3);
- setRead('filterReadout',`<span>Odd harmonics retained: <b>${Math.ceil(H/2)}</b></span><span>Highest retained harmonic: <b>${H%2?H:H-1}</b></span><span>Higher cutoff retains more square-wave detail.</span>`);
-}
 function quantUpdate(){
  let bits=+$('qBits').value,L=2**bits;$('qBitsVal').textContent=bits+' bits';
  let {ctx,w,h}=setup('quantCanvas'),g=plot(ctx,w,h,0,2,-1.35,1.35,'Time t (s)','Amplitude',10,6);
