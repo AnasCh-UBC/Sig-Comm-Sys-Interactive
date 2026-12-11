@@ -494,7 +494,7 @@ function quantUpdate(){
  let mse=0;for(let i=0;i<2000;i++){let t=2*i/2000,e=q(f(t))-f(t);mse+=e*e;}mse/=2000;
  setRead('quantReadout',`<span>Quantization levels: <b>L = ${L}</b></span><span>Step size: <b>Δ ≈ ${delta.toFixed(4)}</b></span><span>Approx. mean-square error: <b>${mse.toFixed(5)}</b></span>`);
 }
-[['sF0','sFs',sampleUpdate],['aW','aFs',aliasUpdate],['rFs','rCount',reconUpdate],['fW',null,filterUpdate],['qBits',null,quantUpdate]].forEach(([a,b,fn])=>{[a,b].filter(Boolean).forEach(id=>$(id).addEventListener('input',fn));});
+[['sF0','sFs',sampleUpdate],['aW','aFs',aliasUpdate],['rFs',null,reconUpdate],['fW',null,filterUpdate],['qBits',null,quantUpdate]].forEach(([a,b,fn])=>{[a,b].filter(Boolean).forEach(id=>$(id).addEventListener('input',fn));});
 sampleUpdate();aliasUpdate();reconUpdate();filterUpdate();quantUpdate();
 const answers={q1:'c',q2:'a',q3:'b',q4:'c'},quiz=$('samplingQuiz');
 $('gradeQuiz').addEventListener('click',()=>{let score=0;Object.entries(answers).forEach(([q,a],i)=>{let s=quiz.querySelector(`input[name="${q}"]:checked`),fb=$('f'+(i+1));if(s&&s.value===a){score++;fb.textContent='Correct.';fb.className='quiz-feedback correct';}else{fb.textContent=s?'Not quite. Review the relevant concept and try again.':'Please select an answer.';fb.className='quiz-feedback incorrect';}});$('quizScore').textContent=`Score: ${score}/4`;});
