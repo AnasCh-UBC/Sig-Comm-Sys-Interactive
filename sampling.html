@@ -25,13 +25,33 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 <main class="wrap">
 <div class="over">Lecture 08 · Digital Signal Processing</div><h1>Sampling and Reconstruction</h1>
 <p class="lede">How can a continuous-time signal be represented, stored, transmitted, and reconstructed using discrete-time samples?</p>
-<div class="meta"><div><b>Course</b>APSC 270 · Signals and Communication Systems</div><div><b>Focus</b>Sampling, the Nyquist theorem, aliasing, reconstruction, quantization, and PCM.</div></div>
+
+<div class="meta">
+    <div><b>Instructor</b>Dr. Anas Chaaban, P.Eng.<br>UBC School of Engineering</div>
+    <div><b>Course</b>APSC 270 · Signals and Communication Systems</div>
+    <div><b>Focus</b>Sampling, the Nyquist theorem, aliasing, reconstruction, quantization, and PCM.</div>
+</div>
+
 <div class="card"><h3>Contents</h3><ol class="toc">
 <li><a href="#digitization"><b>1</b> Analog vs. digital signals</a></li><li><a href="#sampling"><b>2</b> What is sampling?</a></li><li><a href="#theorem"><b>3</b> Sampling theorem and aliasing</a></li><li><a href="#reconstruction"><b>4</b> Signal reconstruction</a></li><li><a href="#nonbandlimited"><b>5</b> Nonbandlimited signals</a></li><li><a href="#quantization"><b>6</b> Quantization and PCM</a></li><li><a href="#quiz"><b>7</b> Self-assessment</a></li></ol></div>
 
 <section id="digitization"><h2><small>1</small> Analog vs. digital signals</h2>
-<p>An analog signal is continuous in time and can take a continuous range of amplitudes. Digital storage and transmission represent information using discrete-time samples and discrete amplitude levels.</p>
-<div class="grid"><div class="tile"><h3>Sampling</h3><p>Converts continuous time into discrete time:</p><div class="eq">\[x(t)\longrightarrow x[n]=x(nT_s)\]</div></div><div class="tile"><h3>Quantization</h3><p>Maps each sample to one of a finite set of amplitude levels:</p><div class="eq">\[x[n]\longrightarrow x_q[n]\]</div></div></div>
+<p>An analog signal is continuous in time and can take a continuous range of amplitudes. 
+    Digital storage and transmission represent information using discrete-time samples and discrete amplitude levels. 
+    This is done via sampling and quantization. 
+</p>
+
+<div class="grid">
+    <div class="tile"><h3>Sampling</h3>
+        <p>Converts a continuous time signal into a discrete time signal:</p>
+        <div class="eq">\[x(t)\longrightarrow s[n]=x(nT_s)\]</div>
+    </div>
+    <div class="tile"><h3>Quantization</h3>
+        <p>Maps each sample to one of a finite set of amplitude levels:</p>
+        <div class="eq">\[s[n]\in\mathbb{R}\longrightarrow q[n]\in\{a_0,a_1,\ldots,a_Q\}\]</div>
+    </div>
+</div>
+
 <div class="diagram"><div class="flow"><div class="block">Analog signal<br><small>\(x(t)\)</small></div><span class="arrow">→</span><div class="block">Sampler<br><small>discrete time</small></div><span class="arrow">→</span><div class="block">Quantizer / ADC<br><small>discrete amplitude</small></div><span class="arrow">→</span><div class="block">Digital sequence<br><small>bits</small></div></div></div>
 <p>For example, an 8-bit representation has \(2^8=256\) possible quantization levels. The sampler determines <em>when</em> the signal is measured; the quantizer determines <em>which amplitude value</em> is stored.</p>
 </section>
