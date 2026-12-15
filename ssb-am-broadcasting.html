@@ -815,10 +815,10 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 
 <div class="diagram vsb-demod-interactive" id="vsbDemodDemo">
 
-    <!-- Combined canvas: VSB demodulator block diagram above, sliding spectrum plot below -->
-    <svg id="vsbDemodSvg" class="mod" viewBox="0 2 580 282"
+    <!-- Compact canvas: VSB demodulator block diagram above, shorter sliding spectrum plot below -->
+    <svg id="vsbDemodSvg" class="mod" viewBox="0 2 580 220"
          style="display:block;width:100%;max-width:580px;height:auto;margin:auto"
-         role="img" aria-label="VSB demodulation block diagram with sliding spectrum plot">
+         role="img" aria-label="Compact VSB demodulation block diagram with sliding spectrum plot">
       <defs>
         <marker id="vsbDemodArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
                 markerWidth="7" markerHeight="6" orient="auto">
@@ -830,30 +830,30 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
           <path d="M0 0L9 4L0 8Z" fill="#aab6c5" stroke="none"/>
         </marker>
         <clipPath id="vsbDemodClip">
-          <rect x="6" y="15" width="228" height="72" rx="4"/>
+          <rect x="6" y="13" width="228" height="48" rx="4"/>
         </clipPath>
       </defs>
   
       <!-- Dashed vertical guide lines from signal positions down to sliding spectrum track -->
-      <g stroke="var(--muted,#94a3b8)" stroke-width=".8" stroke-dasharray="3 3" opacity=".45">
-        <path d="M122 64V136"/>
-        <path d="M276 64V136"/>
-        <path d="M462 64V136"/>
+      <g stroke="var(--muted,#94a3b8)" stroke-width=".75" stroke-dasharray="3 3" opacity=".45">
+        <path d="M122 52V104"/>
+        <path d="M276 52V104"/>
+        <path d="M462 52V104"/>
       </g>
   
-      <!-- Block Diagram (y = 4..124) -->
-      <foreignObject x="6" y="26" width="60" height="34">
+      <!-- Compact Block Diagram (y = 2..100) -->
+      <foreignObject x="6" y="20" width="60" height="28">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
           \(x_{\mathrm{VSB}}(t)\)
         </div>
       </foreignObject>
   
-      <path d="M68 43H168" fill="none" stroke="#000000" stroke-width="1.6"
+      <path d="M68 34H168" fill="none" stroke="#000000" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" marker-end="url(#vsbDemodArrow)"/>
   
-      <!-- Multiplier (otimes) centered at (186, 43) -->
-      <foreignObject x="170" y="25" width="32" height="36">
+      <!-- Multiplier (otimes) centered at (186, 34) -->
+      <foreignObject x="170" y="18" width="32" height="32">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
           \(\otimes\)
@@ -861,29 +861,29 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       </foreignObject>
   
       <!-- Local oscillator carrier below multiplier -->
-      <path d="M186 90V63" fill="none" stroke="#000000" stroke-width="1.6"
+      <path d="M186 74V52" fill="none" stroke="#000000" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" marker-end="url(#vsbDemodArrow)"/>
-      <foreignObject x="126" y="92" width="120" height="32">
+      <foreignObject x="126" y="76" width="120" height="24">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
-             style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
+             style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
           \(\cos(2\pi f_c t)\)
         </div>
       </foreignObject>
   
       <!-- Product signal above arrow between multiplier and LPF -->
-      <foreignObject x="208" y="4" width="128" height="24">
+      <foreignObject x="208" y="2" width="128" height="20">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
           \(v(t)\)
         </div>
       </foreignObject>
-      <path d="M204 43H342" fill="none" stroke="#000000" stroke-width="1.6"
+      <path d="M204 34H342" fill="none" stroke="#000000" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" marker-end="url(#vsbDemodArrow)"/>
   
-      <!-- Low-pass filter block [-W, W] -->
-      <rect x="346" y="23" width="76" height="40" rx="4.5"
+      <!-- Low-pass filter block -->
+      <rect x="346" y="16" width="76" height="36" rx="4.5"
             fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-      <foreignObject x="346" y="23" width="76" height="40">
+      <foreignObject x="346" y="16" width="76" height="36">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px;line-height:1.15">
           LPF
@@ -891,119 +891,89 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       </foreignObject>
   
       <!-- Output arrow & recovered message -->
-      <path d="M422 43H480" fill="none" stroke="#000000" stroke-width="1.6"
+      <path d="M422 34H480" fill="none" stroke="#000000" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" marker-end="url(#vsbDemodArrow)"/>
-      <foreignObject x="484" y="26" width="90" height="34">
+      <foreignObject x="484" y="20" width="90" height="28">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%">
           \(\hat{m}(t)\)
         </div>
       </foreignObject>
   
-      <!-- ================= SLIDING SPECTRUM PLOT =================
-           Frequency scale in plot coordinates:
-             f = 0      -> x = 120
-             f = +fc    -> x = 166  (dx = +46)
-             f = -fc    -> x = 74   (dx = -46)
-             f = +2fc   -> x = 212  (dx = +92)
-             f = -2fc   -> x = 28   (dx = -92)
-             W span     -> 24px (so W/2 = 12px, 3W/2 = 36px, 2W = 48px)
-  
-           Before multiplier: X_VSB(f) from previous demo:
-             Around +fc (166): x=154..166 ramps 0->1, x=166..178 flat top, drops at 178
-             Around -fc (74):  x=62..74 flat top, x=74..86 ramps 1->0
-  
-           After multiplying by cos(2 pi fc t) = 0.5*(e^{j 2 pi fc t} + e^{-j 2 pi fc t}):
-             Each sideband shifts by -fc (left by 46px) and +fc (right by 46px), scaled by 1/2:
-               Baseband components around f = 0 (x = 120):
-                 Left-shifted +fc sideband (shifted -46px from 154..178 -> 108..132):
-                   x=108..120 ramps 0->1, x=120..132 flat top (sum with right-shifted -fc sideband = constant flat top!)
-                 Right-shifted -fc sideband (shifted +46px from 62..86 -> 108..132):
-                   x=108..120 flat top, x=120..132 ramps 1->0
-                 Notice in VSB with complementary roll-off around fc and -fc, the two overlapping
-                 vestigial skirts add to a flat rectangular baseband passband across [-W/2, W/2] (x=108..132)!
-               High-frequency components around -2fc (x = 28) and +2fc (x = 212):
-                 Around -2fc (x = 28): shifted -46px from 62..86 -> 16..40 (flat 16..28, ramp 28..40)
-                 Around +2fc (x = 212): shifted +46px from 154..178 -> 200..224 (ramp 200..212, flat 212..224)
-  
-           After LPF [-W, W] (x = 96..144):
-             High-frequency components around +-2fc are rejected, retaining the flat baseband spectrum on [-W/2, W/2].
-      ============================================================ -->
-      <g id="vsbDemodPlot" transform="translate(8 138)">
-        <rect x="0" y="0" width="240" height="142" rx="7"
+      <!-- ================= COMPACT SLIDING SPECTRUM PLOT (height = 114, y = 106) ================= -->
+      <g id="vsbDemodPlot" transform="translate(8 106)">
+        <rect x="0" y="0" width="240" height="114" rx="7"
               fill="#05090f" stroke="#263444" stroke-width="1.2"/>
   
-        <text id="vsbDemodHeader" x="120" y="12" text-anchor="middle"
-              fill="#cbd5e1" font-size="9" font-weight="600">Before multiplier: X_VSB(f)</text>
+        <text id="vsbDemodHeader" x="120" y="11" text-anchor="middle"
+              fill="#cbd5e1" font-size="8.8" font-weight="600">Before multiplier: X_VSB(f)</text>
   
         <g clip-path="url(#vsbDemodClip)">
           <g stroke="#1e2b3b" stroke-width=".6">
-            <path d="M12 26H228 M12 54H228"/>
+            <path d="M12 22H228 M12 40H228"/>
           </g>
   
           <!-- Center f = 0 reference -->
-          <path d="M120 16V88" stroke="#64748b" stroke-width=".75" stroke-dasharray="2.5 2.5"/>
+          <path d="M120 14V64" stroke="#64748b" stroke-width=".75" stroke-dasharray="2.5 2.5"/>
   
           <!-- Carrier lines at -fc (x=74) and +fc (x=166) -->
           <g id="vsbDemodCarrierLines" stroke="#ffb454" stroke-width=".8" stroke-dasharray="2.5 2">
-            <path d="M74 20V88"/>
-            <path d="M166 20V88"/>
+            <path d="M74 17V64"/>
+            <path d="M166 17V64"/>
           </g>
   
           <!-- Double-carrier lines at -2fc (x=28) and +2fc (x=212) -->
           <g id="vsbDemodDoubleFcLines" stroke="#f59e0b" stroke-width=".75" stroke-dasharray="2 2" opacity="0">
-            <path d="M28 24V88"/>
-            <path d="M212 24V88"/>
+            <path d="M28 20V64"/>
+            <path d="M212 20V64"/>
           </g>
   
-          <!-- Stage 0: Before multiplier — VSB input spectrum around -fc (x=74) and +fc (x=166) -->
-          <g id="vsbDemodInputGroup" fill="#62d99a" stroke="#62d99a" stroke-width="1.5">
-            <polygon points="62,82 62,40 74,40 86,82" fill-opacity=".25"/>
-            <polygon points="154,82 166,40 178,40 178,82" fill-opacity=".25"/>
+          <!-- Stage 0: Before multiplier — VSB input spectrum around -fc (x=74) and +fc (x=166), base y=58 -->
+          <g id="vsbDemodInputGroup" fill="#62d99a" stroke="#62d99a" stroke-width="1.4">
+            <polygon points="62,58 62,24 74,24 86,58" fill-opacity=".25"/>
+            <polygon points="154,58 166,24 178,24 178,58" fill-opacity=".25"/>
           </g>
   
           <!-- Stage 1: After multiplying by cos(2 pi fc t) — baseband around 0 (x=108..132) + sidebands around +-2fc -->
-          <g id="vsbDemodProdGroup" fill="#55c8f2" stroke="#55c8f2" stroke-width="1.5" opacity="0">
-            <!-- Recovered baseband around f = 0 (x = 108..132, top y=40) -->
-            <polygon points="108,82 108,40 132,40 132,82" fill-opacity=".25"/>
-            <!-- Shifted images around -2fc (x=28, span 16..40) and +2fc (x=212, span 200..224) -->
-            <polygon points="16,82 16,56 28,56 40,82" fill-opacity=".22"/>
-            <polygon points="200,82 212,56 224,56 224,82" fill-opacity=".22"/>
+          <g id="vsbDemodProdGroup" fill="#55c8f2" stroke="#55c8f2" stroke-width="1.4" opacity="0">
+            <polygon points="108,58 108,24 132,24 132,58" fill-opacity=".25"/>
+            <polygon points="16,58 16,36 28,36 40,58" fill-opacity=".22"/>
+            <polygon points="200,58 212,36 224,36 224,58" fill-opacity=".22"/>
           </g>
   
           <!-- LPF passband window [-W, W] (x = 96..144) -->
           <g id="vsbDemodLpfWin" fill="#62d99a" fill-opacity=".1" stroke="#62d99a"
-             stroke-width=".95" stroke-dasharray="3 2" opacity="0">
-            <rect x="96" y="20" width="48" height="62"/>
+             stroke-width=".9" stroke-dasharray="3 2" opacity="0">
+            <rect x="96" y="16" width="48" height="42"/>
           </g>
   
           <!-- Stage 2: After LPF [-W, W] — clean baseband spectrum around f = 0 -->
-          <g id="vsbDemodOutGroup" fill="#62d99a" stroke="#62d99a" stroke-width="1.5" opacity="0">
-            <polygon points="108,82 108,40 132,40 132,82" fill-opacity=".26"/>
+          <g id="vsbDemodOutGroup" fill="#62d99a" stroke="#62d99a" stroke-width="1.4" opacity="0">
+            <polygon points="108,58 108,24 132,24 132,58" fill-opacity=".26"/>
           </g>
         </g>
   
         <!-- Frequency axis -->
-        <path d="M12 82H226" fill="none" stroke="#d2dbe7" stroke-width="1"
+        <path d="M12 58H226" fill="none" stroke="#d2dbe7" stroke-width="1"
               marker-end="url(#vsbDemodSpecArrow)"/>
         <g fill="#d2dbe7" font-size="8.2" text-anchor="middle">
-          <text x="120" y="95">0</text>
-          <text id="vsbDemodNegFc" x="74" y="95">-fc</text>
-          <text id="vsbDemodPosFc" x="166" y="95">fc</text>
-          <text id="vsbDemodNeg2Fc" x="28" y="95" opacity="0">-2fc</text>
-          <text id="vsbDemodPos2Fc" x="212" y="95" opacity="0">2fc</text>
-          <text x="216" y="106" fill="#94a3b8" font-size="8">f</text>
+          <text x="120" y="69">0</text>
+          <text id="vsbDemodNegFc" x="74" y="69">-fc</text>
+          <text id="vsbDemodPosFc" x="166" y="69">fc</text>
+          <text id="vsbDemodNeg2Fc" x="28" y="69" opacity="0">-2fc</text>
+          <text id="vsbDemodPos2Fc" x="212" y="69" opacity="0">2fc</text>
+          <text x="216" y="80" fill="#94a3b8" font-size="7.8">f</text>
         </g>
   
-        <text id="vsbDemodFoot" x="120" y="128" text-anchor="middle"
-              fill="#94a3b8" font-size="8">VSB spectrum around ±fc</text>
+        <text id="vsbDemodFoot" x="120" y="103" text-anchor="middle"
+              fill="#94a3b8" font-size="7.8">VSB spectrum around ±fc</text>
       </g>
     </svg>
   
-    <!-- Video & Stage Controls -->
-    <div style="max-width:540px;margin:8px auto 0">
+    <!-- Compact Video & Stage Controls -->
+    <div style="max-width:540px;margin:6px auto 0">
       <div style="display:flex;align-items:center;justify-content:center;
-                  gap:8px;flex-wrap:wrap">
+                  gap:6px;flex-wrap:wrap">
         <button type="button" class="btn" id="vsbDemodPlay">▶ Play</button>
         <button type="button" class="btn" id="vsbDemodPrev">← Prev</button>
         <button type="button" class="btn" id="vsbDemodNext">Next →</button>
@@ -1011,13 +981,14 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       </div>
   
       <div id="vsbDemodExplanation"
-           style="font-size:12px;line-height:1.45;margin-top:8px;
-                  padding:8px 10px;border-radius:6px;
+           style="font-size:11.5px;line-height:1.4;margin-top:6px;
+                  padding:7px 9px;border-radius:6px;
                   background:var(--surface-2,#f1f5f9);color:var(--text,#172033)">
         Before the multiplier, the VSB input spectrum \(X_{\mathrm{VSB}}(f)\) sits around \(-f_c\) and \(+f_c\).
       </div>
     </div>
   </div>
+
 
 <div class="wd" id="vsbDemo"><div class="cap">Interactive 9.2</div><h3>Explore the VSB complementary-filter condition</h3><p class="sub">The two curves represent the overlapping portions of the shifted bandpass-filter responses. Their sum should be approximately constant across the baseband.</p><div class="ctl"><label>Vestige width (relative): <output id="vsbVVal">0.35</output><input id="vsbV" type="range" min="0.1" max="0.9" step="0.05" value="0.35"></label><label>Message bandwidth \(W\): <output id="vsbWVal">5 kHz</output><input id="vsbW" type="range" min="2" max="10" step="1" value="5"></label></div><canvas id="vsbCanvas" width="900" height="330"></canvas><div class="readout" id="vsbRead"></div></div>
 <div class="callout"><b>Key idea:</b> Unlike SSB, VSB does not eliminate the unwanted sideband completely. The vestige makes practical filtering easier, while the complementary-response condition preserves the message after demodulation.</div>
@@ -1582,22 +1553,22 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     const stageIdx = p < 0.5 ? 0 : (p < 1.5 ? 1 : 2);
     const meta = [
       {
-        hdr: 'M(f): Rectangular, BW W at f = 0',
+        hdr: 'M(f)',
         hdrColor: '#cbd5e1',
-        foot: 'Rectangular spectrum on [-W/2, W/2]',
-        exp: 'Below the input \\(m(t)\\), \\(M(f)\\) is a rectangular spectrum of bandwidth \\(W\\) centered at \\(f=0\\).'
+        foot: 'Rectangular spectrum on [-W, W]',
+        exp: '\\(M(f)\\) is a rectangular spectrum of bandwidth \\(W\\) centered at \\(f=0\\).'
       },
       {
-        hdr: 'X_DSB(f): Two shifted rectangular replicas',
+        hdr: 'X_DSB(f)',
         hdrColor: '#55c8f2',
-        foot: 'Shifted to ±fc with half amplitude',
+        foot: 'Shifted to ±fc',
         exp: 'Multiplying by \\(A_c\\cos(2\\pi f_c t)\\) yields two shifted rectangular replicas around \\(\\pm f_c\\) (as in DSB-SC AM).'
       },
       {
-        hdr: 'X_VSB(f): After trapezoidal BPF',
+        hdr: 'X_VSB(f)',
         hdrColor: '#62d99a',
-        foot: 'Top [fc, fc+W], slopes [fc−W/2, fc] & [fc+W, fc+3W/2]',
-        exp: 'The trapezoidal BPF has top flat span \\([f_c, f_c+W]\\) with slanted transitions over \\([f_c - W/2, f_c]\\) and \\([f_c+W, f_c+3W/2]\\) (and symmetrically for \\(f<0\\)), shaping the VSB output spectrum.'
+        foot: 'filtered signal spectrum',
+        exp: 'The trapezoidal BPF passes the USB and a vestige of the LSB between  \\(f_c - W/2\\) and \\(f_c\\).'
       }
     ][stageIdx];
 
@@ -1687,10 +1658,6 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
 
   const $ = id => root.querySelector('#' + id);
 
-  // p in [0, 2]:
-  // 0.0 -> before multiplier (x = 8)
-  // 1.0 -> after multiplier with cos(2 pi fc t) (x = 170)
-  // 2.0 -> after LPF [-W, W] (x = 332)
   let progress = 0;
   let playing = false;
   let rafId = null;
@@ -1720,17 +1687,13 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     const lpfT = smoothstep(p <= 1 ? 0 : p - 1);
 
     const plotX = 8 + (modT * (170 - 8)) + (lpfT * (332 - 170));
-    $('vsbDemodPlot').setAttribute('transform', 'translate(' + plotX.toFixed(1) + ' 138)');
+    $('vsbDemodPlot').setAttribute('transform', 'translate(' + plotX.toFixed(1) + ' 106)');
 
-    // Stage 0 -> 1: VSB spectrum around +-fc shifts to baseband (f=0) and +-2fc
     setGroupVis($('vsbDemodInputGroup'), 1 - modT);
     setGroupVis($('vsbDemodProdGroup'), modT * (1 - lpfT));
-
-    // Stage 1 -> 2: LPF [-W, W] isolates baseband and removes +-2fc images
     setGroupVis($('vsbDemodLpfWin'), lpfT * 0.9);
     setGroupVis($('vsbDemodOutGroup'), lpfT);
 
-    // Axis ticks visibility
     const show2Fc = modT * (1 - lpfT);
     $('vsbDemodDoubleFcLines').setAttribute('opacity', show2Fc.toFixed(3));
     $('vsbDemodNeg2Fc').setAttribute('opacity', show2Fc.toFixed(3));
@@ -1746,22 +1709,22 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     const stageIdx = p < 0.5 ? 0 : (p < 1.5 ? 1 : 2);
     const meta = [
       {
-        hdr: 'X_VSB(f)',
+        hdr: 'Before multiplier: X_VSB(f)',
         hdrColor: '#62d99a',
         foot: 'VSB spectrum around ±fc',
-        exp: 'The VSB input \\(x_{\\mathrm{VSB}}(t)\\) has its vestigial sideband spectrum centered around \\(-f_c\\) and \\(+f_c\\).'
+        exp: 'Before the multiplier, the VSB input \\(x_{\\mathrm{VSB}}(t)\\) has its vestigial sideband spectrum centered around \\(-f_c\\) and \\(+f_c\\).'
       },
       {
-        hdr: 'V(f)',
+        hdr: 'After multiplier: V(f) at 0 & ±2fc',
         hdrColor: '#55c8f2',
         foot: 'Baseband around f = 0 plus images at ±2fc',
-        exp: 'Multiplying \\(x_{\\mathrm{VSB}}(t)\\) by \\(\\cos(2\\pi f_c t)\\) shifts components to \\(f=0\\) and \\(\\pm 2f_c\\).'
+        exp: 'Multiplying \\(x_{\\mathrm{VSB}}(t)\\) by \\(\\cos(2\\pi f_c t)\\) shifts components to baseband (\\(f=0\\)) and \\(\\pm 2f_c\\); complementary VSB roll-off restores a flat baseband passband.'
       },
       {
-        hdr: 'M̂(f)',
+        hdr: 'After LPF [-W, W]: Baseband M̂(f)',
         hdrColor: '#62d99a',
-        foot: 'Images at ±2fc removed; baseband kept',
-        exp: 'Passing through the LPF rejects the high-frequency images and recovers the message signal.'
+        foot: 'Images at ±2fc removed; baseband [-W, W] kept',
+        exp: 'Passing through the low-pass filter over \\([-W, W]\\) rejects the high-frequency images around \\(\\pm 2f_c\\) and recovers the baseband message spectrum.'
       }
     ][stageIdx];
 
