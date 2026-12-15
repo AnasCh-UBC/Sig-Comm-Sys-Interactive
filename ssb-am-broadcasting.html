@@ -528,6 +528,90 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     <p class="sub">The Hilbert-transformed signal \(\tilde{m}(t)\) causes distortion when \(\phi\ne0\). 
         A pilot tone at the carrier frequency can assist carrier recovery at the receiver.</p>
 </div>
+<div class="diagram">
+    <svg class="mod" viewBox="0 2 520 156"
+         style="display:block;width:100%;max-width:520px;height:auto;margin:auto"
+         role="img" aria-label="Coherent SSB and VSB receiver with carrier recovery">
+      <defs>
+        <marker id="rxArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
+                markerWidth="7" markerHeight="6" orient="auto">
+          <path d="M0 0.8L9 4L0 7.2L2.2 4Z"
+                fill="#000000" stroke="none"/>
+        </marker>
+      </defs>
+  
+      <!-- Input signal: r(t) -->
+      <foreignObject x="6" y="34" width="48" height="32">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+             style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
+          \(r(t)\)
+        </div>
+      </foreignObject>
+  
+      <!-- Main signal path: r(t) -> multiplier -->
+      <path d="M56 50H178" fill="none" stroke="#000000" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rxArrow)"/>
+  
+      <!-- Tap down to Carrier recovery block -->
+      <path d="M84 50V122H144" fill="none" stroke="#000000" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rxArrow)"/>
+      <circle cx="84" cy="50" r="2.6" fill="#000000"/>
+  
+      <!-- Multiplier symbol (otimes) centered at (196, 50) -->
+      <foreignObject x="180" y="32" width="32" height="36">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+             style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
+          \(\otimes\)
+        </div>
+      </foreignObject>
+  
+      <!-- Recovered carrier label above multiplier -->
+      <foreignObject x="136" y="4" width="120" height="22">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+             style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
+          \(\cos(2\pi f_c t + \phi)\)
+        </div>
+      </foreignObject>
+  
+      <!-- Multiplier -> LPF -->
+      <path d="M214 50H292" fill="none" stroke="#000000" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rxArrow)"/>
+  
+      <!-- LPF block -->
+      <rect x="296" y="30" width="68" height="40" rx="4.5"
+            fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
+      <foreignObject x="296" y="30" width="68" height="40">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+             style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
+          LPF
+        </div>
+      </foreignObject>
+  
+      <!-- LPF -> output m(t) -->
+      <path d="M364 50H446" fill="none" stroke="#000000" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rxArrow)"/>
+      <foreignObject x="450" y="34" width="64" height="32">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+             style="display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%">
+          \(m(t)\)
+        </div>
+      </foreignObject>
+  
+      <!-- Carrier recovery block (x = 148..264, y = 102..142) -->
+      <rect x="148" y="102" width="116" height="40" rx="4.5"
+            fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
+      <foreignObject x="148" y="102" width="116" height="40">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+             style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
+          Carrier recovery
+        </div>
+      </foreignObject>
+  
+      <!-- Carrier recovery -> up to multiplier -->
+      <path d="M196 102V72" fill="none" stroke="#000000" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rxArrow)"/>
+    </svg>
+  </div>
 </section>
 
 
@@ -541,12 +625,12 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 <div class="card"><h3>Generation of VSB AM signal</h3>
     Let us filter a DSB-SC AM signal using a nonideal BPF with impulse response \(h(t)\).
     <div class="eq">\[x_{\mathrm{VSB}}(t)=\left[A_c m(t)\cos(2\pi f_ct)\right]\circledast h(t)\]</div>
-    The resulting spectrum is
-    <div class="eq">\[X_{\mathrm{VSB}}(f)=\frac{A_c}{2}\big[M(f-f_c)+M(f+f_c)\big]H(f).\]</div>
-    After coherent demodulation, we get
-    <div class="eq">\[\frac{A_c}{4}\big[M(f-2f_c)+M(f)\big]H(f-f_c)+\frac{A_c}{4}\big[M(f)+M(f+2f_c)\big]H(f+f_c).</div>
-    Applying a LPF yields
-    <div class="eq">\[\frac{A_c}{4}M(f)\left(H(f-f_c)+H(f+f_c)\right).</div>
+    <ul>
+        <li>The resulting spectrum is \(X_{\mathrm{VSB}}(f)=\frac{A_c}{2}\big[M(f-f_c)+M(f+f_c)\big]H(f).\)</li>
+        <li>After coherent demodulation, we get \[\frac{A_c}{4}\big[M(f-2f_c)+M(f)\big]H(f-f_c)
+            +\frac{A_c}{4}\big[M(f)+M(f+2f_c)\big]H(f+f_c).\]</li>
+        <li>Applying a LPF yields \(\frac{A_c}{4}M(f)\left(H(f-f_c)+H(f+f_c)\right).\)</li>
+    </ul>
     <p>If the filter is designed so that the two shifted responses add to a constant over the message band:</p>
     <div class="eq">\[H(f-f_c)+H(f+f_c)=\text{constant} ,\quad |f|\le W.\]</div>
     <p>Then the coherent demodulator produces a scaled version of \(M(f)\) at its output.</p>
@@ -558,7 +642,6 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 
 <section id="demod"><h2><small>3</small> Implementation of SSB/VSB demodulation</h2>
 <p>The general receiver architecture is the same coherent structure used for DSB-SC: recover a carrier, multiply the received signal by the synchronized carrier, and apply a lowpass filter.</p>
-<div class="diagram"><svg class="flow-svg" viewBox="0 0 760 190" role="img" aria-label="Coherent SSB and VSB receiver with carrier recovery"><defs><marker id="darr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker></defs><g class="wire" marker-end="url(#darr)"><path d="M115 55H225M285 55H390M450 55H560M145 55V135H225M285 135H255V78"/></g><rect class="blk" x="225" y="32" width="60" height="46" rx="5"/><rect class="blk" x="390" y="32" width="60" height="46" rx="5"/><rect class="blk" x="225" y="112" width="110" height="46" rx="5"/><g text-anchor="middle"><text x="55" y="60">r(t)</text><text x="255" y="60">×</text><text x="420" y="60">LPF</text><text x="635" y="60">m(t)</text><text x="280" y="140">Carrier recovery</text><text x="255" y="20">cos(2π fct + φ)</text></g></svg></div>
 <p>In SSB and VSB systems, a small carrier (pilot) is often transmitted with the signal. A narrowband BPF centered at the carrier frequency extracts this pilot for carrier recovery.</p>
 <div class="grid"><div class="tile"><h3>Why coherent detection?</h3><p>SSB and VSB generally do not have the strong carrier component needed for a simple envelope detector. The receiver must use a phase-coherent local oscillator.</p></div><div class="tile"><h3>Role of the pilot</h3><p>A weak carrier component gives the receiver a frequency and phase reference, reducing carrier-recovery error.</p></div></div>
 </section>
@@ -952,40 +1035,40 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     const stopIdx = p < 0.5 ? 0 : (p < 1.5 ? 1 : (p < 2.5 ? 2 : 3));
     const info = [
       {
-        upHdr: 'Upper: M(f) (before Hilbert)',
+        upHdr: 'M(f)',
         upColor: '#cbd5e1',
-        upFoot: 'Stop 0: M(f) on upper branch',
-        loHdr: 'Lower: M(f) (before Hilbert)',
+        upFoot: '',
+        loHdr: 'M(f)',
         loColor: '#cbd5e1',
-        loFoot: 'Stop 0: M(f) on lower branch',
-        exp: '<strong>Stop 0 (before Hilbert filter):</strong> Both branches show the baseband spectrum \\(M(f)\\) centered at \\(f=0\\).'
+        loFoot: '',
+        exp: 'Both branches show the baseband spectrum \\(M(f)\\) centered at \\(f=0\\).'
       },
       {
-        upHdr: 'Upper: M(f) (unchanged)',
+        upHdr: 'M(f)',
         upColor: '#cbd5e1',
-        upFoot: 'Stop 1: M(f) unchanged',
-        loHdr: 'Lower: -j sgn(f) M(f)',
+        upFoot: '',
+        loHdr: '-j sign(f) M(f)',
         loColor: '#a78bfa',
-        loFoot: 'Stop 1: M(f) multiplied by -j sgn(f)',
-        exp: '<strong>Stop 1 (after Hilbert filter):</strong> The upper branch keeps \\(M(f)\\) unchanged, while the lower branch shows \\(-j\\operatorname{sgn}(f)M(f)\\).'
+        loFoot: '',
+        exp: 'The Hilbert filter produces \\(-j\\operatorname{sign}(f)M(f)\\).'
       },
       {
-        upHdr: 'Upper: cos branch at ±fc',
+        upHdr: 'Modulated by cos(2πfc t)',
         upColor: '#55c8f2',
-        upFoot: 'Stop 2: Shifted by cos(2πfc t)',
-        loHdr: 'Lower: sin branch × 1/(2j) at ±fc',
-        loColor: '#a78bfa',
-        loFoot: 'Stop 2: Shifted to ±fc with factor 1/(2j)',
-        exp: '<strong>Stop 2 (aligned multipliers):</strong> Multiplying with \\(\\sin(2\\pi f_c t)\\) shifts the lower-branch spectrum to \\(\\pm f_c\\) scaled by \\(\\tfrac{1}{2j}\\), while the upper branch shifts with \\(\\cos(2\\pi f_c t)\\).'
+        upFoot: '',
+        loHdr: 'Modulated by sin(2πfc t)',
+        loColor: '#55c8f2',
+        loFoot: '',
+        exp: 'Multiplying with \\(\\cos(2\\pi f_c t)\\) and \\(\\sin(2\\pi f_c t)\\) shifts the spectra to \\(\\pm f_c\\).'
       },
       {
-        upHdr: 'Combined: x_SSB(t) after ± adder',
+        upHdr: 'X_SSB(f)',
         upColor: '#62d99a',
-        upFoot: 'Stop 3: Single combined SSB spectrum',
+        upFoot: '',
         loHdr: '',
         loColor: '#62d99a',
         loFoot: '',
-        exp: '<strong>Stop 3 (after \\(\\pm\\) adder):</strong> Combining the upper and lower branches at \\(\\pm\\) cancels one sideband pair and leaves a single combined SSB AM spectrum.'
+        exp: 'Combining the upper and lower branches at \\(\\pm\\) cancels one sideband pair and leaves an SSB AM spectrum.'
       }
     ][stopIdx];
 
