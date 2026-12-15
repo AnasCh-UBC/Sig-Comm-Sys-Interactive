@@ -35,17 +35,117 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     </select>
 </div>
 </header>
+
 <main class="wrap">
+
 <div class="over">Lecture 09 · Analog Modulation and Broadcasting</div><h1>SSB AM and Broadcasting</h1>
 <p class="lede">Single-sideband and vestigial-sideband modulation reduce transmission bandwidth, while radio receivers translate broadcast channels to convenient intermediate frequencies for demodulation.</p>
 <div class="meta"><div><b>Instructor</b>Dr. Anas Chaaban, P.Eng.<br>UBC School of Engineering</div><div><b>Course</b>APSC 270 · Signals and Communication Systems</div><div><b>Focus</b>SSB AM, Hilbert transforms, VSB AM, coherent demodulation, AM/FM broadcasting.</div></div>
 <div class="card"><h3>Contents</h3><ol class="toc">
 <li><a href="#ssb"><b>1</b> Single-sideband AM</a></li><li><a href="#vsb"><b>2</b> Vestigial-sideband AM</a></li><li><a href="#demod"><b>3</b> SSB/VSB demodulation</a></li><li><a href="#amradio"><b>4</b> AM radio broadcasting</a></li><li><a href="#fmradio"><b>5</b> FM radio broadcasting</a></li><li><a href="#quiz"><b>6</b> Self-assessment</a></li></ol></div>
 
+
+
 <section id="ssb"><h2><small>1</small> Single-sideband (SSB) AM modulation</h2>
-<p>For a real message signal, its Fourier transform is Hermitian symmetric. The upper and lower sidebands of a DSB-SC signal therefore contain redundant information: either sideband is sufficient to represent the message. Transmitting only one sideband approximately halves the required bandwidth.</p>
-<div class="grid"><div class="tile"><h3>DSB-SC bandwidth</h3><p>If the message is bandlimited to \,\(W\) Hz, conventional DSB-SC occupies:</p><div class="eq">\[B_{\mathrm{DSB}}=2W.\]</div></div><div class="tile"><h3>SSB bandwidth</h3><p>Keeping only the USB or LSB requires:</p><div class="eq">\[B_{\mathrm{SSB}}=W.\]</div></div></div>
-<p>Starting with DSB-SC, one approach is to use a bandpass filter (BPF) to select the desired sideband. In practice, a very sharp filter is needed near the carrier frequency.</p>
+<p>For a real message signal, its Fourier transform is Hermitian symmetric. 
+    The upper and lower sidebands of a DSB-SC signal therefore contain redundant information: 
+    Either sideband is sufficient to represent the message.</p>
+<p class="sub">Transmitting only one sideband approximately halves the required bandwidth!</p>
+
+<div class="card">
+    If the message is bandlimited to \(W\) Hz:
+<div class="grid">
+    <div class="tile"><h3>DSB-SC bandwidth</h3>
+        <p>Conventional DSB-SC occupies:</p>
+        <div class="eq">\[B_{\mathrm{DSB}}=2W.\]</div>
+    </div>
+    <div class="tile"><h3>SSB bandwidth</h3>
+        <p>Keeping only the USB or LSB requires:</p>
+        <div class="eq">\[B_{\mathrm{SSB}}=W.\]</div>
+    </div>
+</div>
+</div>
+
+<p>There are two methods to generate an SSB AM signal:</p>
+<ul>
+    <li>Using a BPF</li>
+    <li>Using a Hilbert filter</li>
+</ul>
+
+<div class="card"><h3> SSB AM using BPF</h3>
+    <p>Starting with DSB-SC, we use a bandpass filter to select the desired sideband (USB or LSB).</p> 
+    <div class="diagram">
+        <svg class="mod" viewBox="0 2 520 128"
+             style="display:block;width:100%;max-width:520px;height:auto;margin:auto"
+             role="img" aria-label="SSB generation by DSB modulator followed by a bandpass filter">
+          <defs>
+            <marker id="ssbArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
+                    markerWidth="7" markerHeight="6" orient="auto">
+              <path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/>
+            </marker>
+          </defs>
+      
+          <!-- Input signal: m(t) -->
+          <foreignObject x="2" y="24" width="54" height="34">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;">
+              \(m(t)\)
+            </div>
+          </foreignObject>
+      
+          <!-- Arrow: m(t) -> multiplier -->
+          <path class="ln" d="M58 41H124" marker-end="url(#ssbArrow)"/>
+      
+          <!-- Multiplier symbol (otimes) centered at (142, 41) -->
+          <foreignObject x="126" y="23" width="32" height="36">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;">
+              \(\otimes\)
+            </div>
+          </foreignObject>
+      
+          <!-- Carrier input from below into multiplier -->
+          <path class="ln" d="M142 88V61" marker-end="url(#ssbArrow)"/>
+          <foreignObject x="72" y="90" width="140" height="34">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;">
+              \(A_c\cos(2\pi f_c t)\)
+            </div>
+          </foreignObject>
+      
+          <!-- Arrow: multiplier -> BPF with x_DSB(t) above -->
+          <foreignObject x="164" y="4" width="114" height="28">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;">
+              \(x_{\mathrm{DSB}}(t)\)
+            </div>
+          </foreignObject>
+          <path class="ln" d="M160 41H284" marker-end="url(#ssbArrow)"/>
+      
+          <!-- BPF block -->
+          <rect x="288" y="21" width="68" height="40" rx="4.5"
+                fill="var(--surface, #ffffff)" stroke="var(--ln, currentColor)" stroke-width="1.6"/>
+          <foreignObject x="288" y="21" width="68" height="40">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;">
+              BPF
+            </div>
+          </foreignObject>
+      
+          <!-- Arrow: BPF -> output x_LSB(t) -->
+          <path class="ln" d="M356 41H426" marker-end="url(#ssbArrow)"/>
+          <foreignObject x="430" y="24" width="88" height="34">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                 style="display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;text-align:left;">
+              \(x_{\mathrm{LSB}}(t)\)
+            </div>
+          </foreignObject>
+        </svg>
+      </div>
+    <p class="sub">In practice, a very sharp filter transition is needed near the carrier frequency.</p>
+</div>
+
+
 <div class="diagram"><svg class="flow-svg" viewBox="0 0 760 118" role="img" aria-label="SSB generation by DSB modulator followed by a bandpass filter"><defs><marker id="s1arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker></defs><g class="wire" marker-end="url(#s1arr)"><path d="M92 48H205M257 48H365M435 48H565"/></g><rect class="blk" x="205" y="25" width="52" height="46" rx="5"/><rect class="blk" x="365" y="25" width="70" height="46" rx="5"/><g text-anchor="middle"><text x="45" y="53">m(t)</text><text x="231" y="54" font-size="22">×</text><text x="400" y="53">BPF</text><text x="635" y="53">xSSB(t)</text><text x="231" y="91">Ac cos(2π fct)</text></g><path class="wire" d="M231 91V72"/></svg></div>
 <h3>Hilbert-transform method</h3>
 <p>A second method creates a 90° phase-shifted version of the message using a Hilbert transform:</p>
