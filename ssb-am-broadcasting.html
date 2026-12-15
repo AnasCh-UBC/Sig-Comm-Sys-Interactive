@@ -1379,10 +1379,6 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
 
   const $ = id => root.querySelector('#' + id);
 
-  // Stop 0 (p=0): plotX = 51  (center 154) -> before Hilbert filter
-  // Stop 1 (p=1): plotX = 173 (center 276) -> between Hilbert filter and lower multiplier
-  // Stop 2 (p=2): plotX = 275 (center 378) -> at aligned cos/sin multipliers
-  // Stop 3 (p=3): plotX = 445 (center 548) -> after +/- adder, positioned cleanly below the diagram text/blocks at y = 378
   let progress = 0;
   let playing = false;
   let rafId = null;
@@ -1417,13 +1413,12 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
       + t12 * (275 - 173)
       + t23 * (445 - 275);
 
-    // At Stop 3, move the single combined plot down below the block diagram & labels (y = 378)
-    // so it never overlaps any text or blocks in the diagram
-    const upperY = 10 + t23 * (378 - 10);
+    // At Stop 3, move the single combined plot to y = 304 below the diagram text/blocks
+    const upperY = 8 + t23 * (304 - 8);
     $('hilbUpperPlot').setAttribute('transform', 'translate(' + plotX.toFixed(1) + ' ' + upperY.toFixed(1) + ')');
 
     const lowerOp = 1 - t23;
-    $('hilbLowerPlot').setAttribute('transform', 'translate(' + plotX.toFixed(1) + ' 378)');
+    $('hilbLowerPlot').setAttribute('transform', 'translate(' + plotX.toFixed(1) + ' 304)');
     setGroupVis($('hilbLowerPlot'), lowerOp);
 
     setGroupVis($('upperBaseGroup'), 1 - t12);
@@ -1447,40 +1442,40 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     const stopIdx = p < 0.5 ? 0 : (p < 1.5 ? 1 : (p < 2.5 ? 2 : 3));
     const info = [
       {
-        upHdr: 'M(f)',
+        upHdr: 'Upper: M(f) (before Hilbert)',
         upColor: '#cbd5e1',
-        upFoot: '',
-        loHdr: 'M(f)',
+        upFoot: 'Stop 0: M(f) on upper branch',
+        loHdr: 'Lower: M(f) (before Hilbert)',
         loColor: '#cbd5e1',
-        loFoot: '',
-        exp: 'Both branches show the baseband spectrum \\(M(f)\\) centered at \\(f=0\\).'
+        loFoot: 'Stop 0: M(f) on lower branch',
+        exp: '<strong>Stop 0 (before Hilbert filter):</strong> Both branches show the baseband spectrum \\(M(f)\\) centered at \\(f=0\\).'
       },
       {
-        upHdr: 'M(f)',
+        upHdr: 'Upper: M(f) (unchanged)',
         upColor: '#cbd5e1',
-        upFoot: '',
-        loHdr: '-j sign(f) M(f)',
+        upFoot: 'Stop 1: M(f) unchanged',
+        loHdr: 'Lower: -j sgn(f) M(f)',
         loColor: '#a78bfa',
-        loFoot: '',
-        exp: 'The Hilbert filter produces \\(-j\\operatorname{sign}(f)M(f)\\).'
+        loFoot: 'Stop 1: M(f) multiplied by -j sgn(f)',
+        exp: '<strong>Stop 1 (after Hilbert filter):</strong> The upper branch keeps \\(M(f)\\) unchanged, while the lower branch shows \\(-j\\operatorname{sgn}(f)M(f)\\).'
       },
       {
-        upHdr: 'Modulated by cos(2πfc t)',
+        upHdr: 'Upper: cos branch at ±fc',
         upColor: '#55c8f2',
-        upFoot: '',
-        loHdr: 'Modulated by sin(2πfc t)',
-        loColor: '#55c8f2',
-        loFoot: '',
-        exp: 'Multiplying with \\(\\cos(2\\pi f_c t)\\) and \\(\\sin(2\\pi f_c t)\\) shifts the spectra to \\(\\pm f_c\\).'
+        upFoot: 'Stop 2: Shifted by cos(2πfc t)',
+        loHdr: 'Lower: sin branch × 1/(2j) at ±fc',
+        loColor: '#a78bfa',
+        loFoot: 'Stop 2: Shifted to ±fc with factor 1/(2j)',
+        exp: '<strong>Stop 2 (aligned multipliers):</strong> Multiplying with \\(\\sin(2\\pi f_c t)\\) shifts the lower-branch spectrum to \\(\\pm f_c\\) scaled by \\(\\tfrac{1}{2j}\\), while the upper branch shifts with \\(\\cos(2\\pi f_c t)\\).'
       },
       {
-        upHdr: 'X_SSB(f)',
+        upHdr: 'Combined: x_SSB(t) after ± adder',
         upColor: '#62d99a',
-        upFoot: '',
+        upFoot: 'Stop 3: Single combined SSB spectrum',
         loHdr: '',
         loColor: '#62d99a',
         loFoot: '',
-        exp: 'Combining the upper and lower branches at \\(\\pm\\) cancels one sideband pair and leaves an SSB AM spectrum.'
+        exp: '<strong>Stop 3 (after \\(\\pm\\) adder):</strong> Combining the upper and lower branches at \\(\\pm\\) cancels one sideband pair and leaves a single combined SSB AM spectrum.'
       }
     ][stopIdx];
 
