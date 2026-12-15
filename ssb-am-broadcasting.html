@@ -248,10 +248,10 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 
 <div class="diagram ssb-hilbert-interactive" id="ssbHilbertDemo">
 
-    <!-- Combined canvas: upper spectrum plot, Hilbert SSB block diagram, lower spectrum plot -->
-    <svg id="ssbHilbertSvg" class="mod" viewBox="0 2 680 462"
+    <!-- Combined canvas: upper plot, Hilbert SSB diagram, lower plot (merges into one plot after adder) -->
+    <svg id="ssbHilbertSvg" class="mod" viewBox="0 2 680 486"
          style="display:block;width:100%;max-width:680px;height:auto;margin:auto"
-         role="img" aria-label="Hilbert transform SSB modulator with aligned multipliers and four stops">
+         role="img" aria-label="Hilbert transform SSB modulator with centered frequency axes and single combined spectrum after adder">
       <defs>
         <marker id="hilbArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
                 markerWidth="7" markerHeight="6" orient="auto">
@@ -263,245 +263,235 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
           <path d="M0 0L9 4L0 8Z" fill="#aab6c5" stroke="none"/>
         </marker>
         <clipPath id="upperPlotClip">
-          <rect x="6" y="14" width="194" height="58" rx="4"/>
+          <rect x="6" y="14" width="194" height="72" rx="4"/>
         </clipPath>
         <clipPath id="lowerPlotClip">
-          <rect x="6" y="14" width="194" height="58" rx="4"/>
+          <rect x="6" y="14" width="194" height="72" rx="4"/>
         </clipPath>
       </defs>
   
-      <!-- Aligned stop guide lines across upper plot, block diagram, and lower plot:
-           Stop 0 (x=154): before Hilbert filter (original M(f) on both branches)
+      <!-- Aligned stop guide lines:
+           Stop 0 (x=154): before Hilbert filter
            Stop 1 (x=276): between Hilbert filter and lower multiplier (aligned with upper branch)
            Stop 2 (x=378): aligned at upper & lower multipliers
-           Stop 3 (x=548): after +/- adder -->
+           Stop 3 (x=548): after +/- adder (single combined plot) -->
       <g stroke="var(--muted,#94a3b8)" stroke-width=".75" stroke-dasharray="3 3" opacity=".32">
-        <path d="M154 118V334"/>
-        <path d="M276 118V334"/>
-        <path d="M378 118V334"/>
-        <path d="M548 118V334"/>
+        <path d="M154 126V348"/>
+        <path d="M276 126V348"/>
+        <path d="M378 126V348"/>
+        <path d="M548 126V254"/>
       </g>
   
       <!-- ================= UPPER SPECTRUM PLOT ================= -->
+      <!-- Vertical axis center inside clip/plot is y = 50 (top = 24, bottom = 76, span = +-26) -->
       <g id="hilbUpperPlot" transform="translate(51 10)">
-        <rect x="0" y="0" width="206" height="106" rx="7"
+        <rect x="0" y="0" width="206" height="114" rx="7"
               fill="#05090f" stroke="#263444" stroke-width="1.2"/>
   
         <text id="hilbUpperHeader" x="103" y="11" text-anchor="middle"
-              fill="#cbd5e1" font-size="8.5" font-weight="600">Upper: M(f) at input</text>
+              fill="#cbd5e1" font-size="8.5" font-weight="600">Upper: M(f) (before Hilbert)</text>
   
         <g clip-path="url(#upperPlotClip)">
           <g stroke="#1e2b3b" stroke-width=".6">
-            <path d="M10 26H196 M10 42H196 M10 58H196"/>
+            <path d="M10 26H196 M10 74H196"/>
           </g>
   
-          <path d="M103 15V72" stroke="#64748b" stroke-width=".7" stroke-dasharray="2.5 2.5"/>
+          <!-- Vertical f = 0 and +/- fc lines -->
+          <path d="M103 15V84" stroke="#64748b" stroke-width=".7" stroke-dasharray="2.5 2.5"/>
           <g id="upperCarrierLines" stroke="#ffb454" stroke-width=".75" stroke-dasharray="2.5 2" opacity="0">
-            <path d="M58 18V72"/>
-            <path d="M148 18V72"/>
+            <path d="M58 18V84"/>
+            <path d="M148 18V84"/>
           </g>
   
-          <!-- Original baseband M(f) centered at x=103 (peak y=22, base y=68) -->
+          <!-- Original baseband M(f) centered at x=103, upright above y=50 (peak y=24, base y=50) -->
           <g id="upperBaseGroup" fill="#55c8f2" stroke="#55c8f2" stroke-width="1.4">
-            <path d="M78 68L103 22L128 68Z" fill-opacity=".24"/>
+            <path d="M78 50L103 24L128 50Z" fill-opacity=".25"/>
           </g>
   
-          <!-- After multiplier with Ac cos(2 pi fc t): real sidebands around -fc (x=58) and +fc (x=148) -->
+          <!-- After cos multiplier: real sidebands Ac/2 [M(f-fc)+M(f+fc)] centered at x=58 (-fc) and x=148 (+fc) -->
           <g id="upperModGroup" fill="#55c8f2" stroke="#55c8f2" stroke-width="1.4" opacity="0">
-            <path d="M33 68L58 45L58 68Z" fill-opacity=".24"/>
-            <path d="M58 68L58 45L83 68Z" fill-opacity=".24"/>
-            <path d="M123 68L148 45L148 68Z" fill-opacity=".24"/>
-            <path d="M148 68L148 45L173 68Z" fill-opacity=".24"/>
+            <path d="M33 50L58 34L83 50Z" fill-opacity=".25"/>
+            <path d="M123 50L148 34L173 50Z" fill-opacity=".25"/>
           </g>
   
-          <!-- After +/- adder: resulting SSB spectrum -->
+          <!-- After +/- adder: single combined SSB output spectrum -->
           <g id="upperFinalGroup" fill="#62d99a" stroke="#62d99a" stroke-width="1.4" opacity="0">
-            <path d="M58 68L58 45L83 68Z" fill-opacity=".24"/>
-            <path d="M123 68L148 45L148 68Z" fill-opacity=".24"/>
+            <path d="M58 50L58 34L83 50Z" fill-opacity=".25"/>
+            <path d="M123 50L148 34L148 50Z" fill-opacity=".25"/>
           </g>
         </g>
   
-        <path d="M10 68H194" fill="none" stroke="#d2dbe7" stroke-width=".95"
+        <!-- Vertically centered frequency axis at y = 50 -->
+        <path d="M10 50H194" fill="none" stroke="#d2dbe7" stroke-width=".95"
               marker-end="url(#hilbSpecArrow)"/>
         <g fill="#d2dbe7" font-size="8" text-anchor="middle">
-          <text x="103" y="79">0</text>
-          <text id="upperNegFc" x="58" y="79" opacity="0">-fc</text>
-          <text id="upperPosFc" x="148" y="79" opacity="0">fc</text>
-          <text x="182" y="89" fill="#94a3b8" font-size="7.5">f</text>
+          <text x="103" y="95">0</text>
+          <text id="upperNegFc" x="58" y="95" opacity="0">-fc</text>
+          <text id="upperPosFc" x="148" y="95" opacity="0">fc</text>
+          <text x="186" y="61" fill="#94a3b8" font-size="7.5">f</text>
         </g>
   
-        <text id="upperPlotFoot" x="103" y="99" text-anchor="middle"
+        <text id="upperPlotFoot" x="103" y="107" text-anchor="middle"
               fill="#94a3b8" font-size="7.8">Stop 0: M(f) before Hilbert stage</text>
       </g>
   
       <!-- ================= HILBERT SSB BLOCK DIAGRAM (aligned multipliers at x = 378) ================= -->
-      <!-- Input m(t) -->
-      <foreignObject x="6" y="146" width="48" height="32">
+      <foreignObject x="6" y="156" width="48" height="32">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
           \(m(t)\)
         </div>
       </foreignObject>
   
-      <!-- Upper branch: m(t) -> aligned upper multiplier at x = 378 -->
-      <path d="M54 162H360" fill="none" stroke="#000000" stroke-width="1.6"
+      <path d="M54 172H360" fill="none" stroke="#000000" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" marker-end="url(#hilbArrow)"/>
   
-      <!-- Split down to Hilbert filter block -->
-      <path d="M74 162V248H186" fill="none" stroke="#000000" stroke-width="1.6"
+      <path d="M74 172V258H186" fill="none" stroke="#000000" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" marker-end="url(#hilbArrow)"/>
-      <circle cx="74" cy="162" r="2.6" fill="#000000"/>
+      <circle cx="74" cy="172" r="2.6" fill="#000000"/>
   
-      <!-- Stop 0 markers (aligned at x = 154, before Hilbert filter) -->
-      <circle cx="154" cy="162" r="3" fill="#0ea5e9"/>
-      <circle cx="154" cy="248" r="3" fill="#0ea5e9"/>
+      <!-- Stop 0 markers (x = 154) -->
+      <circle cx="154" cy="172" r="3" fill="#0ea5e9"/>
+      <circle cx="154" cy="258" r="3" fill="#0ea5e9"/>
   
-      <!-- Hilbert filter block (x = 190..272, y = 228..268) -->
-      <rect x="190" y="228" width="82" height="40" rx="4.5"
+      <!-- Hilbert filter block -->
+      <rect x="190" y="238" width="82" height="40" rx="4.5"
             fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-      <foreignObject x="190" y="228" width="82" height="40">
+      <foreignObject x="190" y="238" width="82" height="40">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px;line-height:1.15">
           Hilbert<br/>filter
         </div>
       </foreignObject>
   
-      <!-- Hilbert output -> aligned lower multiplier at x = 378 -->
-      <path d="M272 248H360" fill="none" stroke="#000000" stroke-width="1.6"
+      <path d="M272 258H360" fill="none" stroke="#000000" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" marker-end="url(#hilbArrow)"/>
   
-      <!-- Stop 1 markers (aligned at x = 276, after Hilbert filter / before lower multiplier) -->
-      <circle cx="276" cy="162" r="3" fill="#0ea5e9"/>
-      <circle cx="276" cy="248" r="3" fill="#0ea5e9"/>
+      <!-- Stop 1 markers (x = 276) -->
+      <circle cx="276" cy="172" r="3" fill="#0ea5e9"/>
+      <circle cx="276" cy="258" r="3" fill="#0ea5e9"/>
   
-      <!-- Upper multiplier (otimes) centered at (378, 162) -->
-      <foreignObject x="362" y="144" width="32" height="36">
+      <!-- Upper multiplier -->
+      <foreignObject x="362" y="154" width="32" height="36">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
           \(\otimes\)
         </div>
       </foreignObject>
   
-      <!-- Upper carrier: Ac cos(2 pi fc t) -->
-      <path d="M378 128V144" fill="none" stroke="#000000" stroke-width="1.6"
+      <path d="M378 138V154" fill="none" stroke="#000000" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" marker-end="url(#hilbArrow)"/>
-      <foreignObject x="322" y="116" width="112" height="16">
+      <foreignObject x="322" y="126" width="112" height="16">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:11.5px">
           \(A_c\cos(2\pi f_c t)\)
         </div>
       </foreignObject>
   
-      <!-- Lower multiplier (otimes) centered at (378, 248) -->
-      <foreignObject x="362" y="230" width="32" height="36">
+      <!-- Lower multiplier -->
+      <foreignObject x="362" y="240" width="32" height="36">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
           \(\otimes\)
         </div>
       </foreignObject>
   
-      <!-- Stop 2 markers (aligned at x = 378, at upper & lower multipliers) -->
-      <circle cx="378" cy="162" r="3" fill="#0ea5e9"/>
-      <circle cx="378" cy="248" r="3" fill="#0ea5e9"/>
+      <!-- Stop 2 markers (x = 378) -->
+      <circle cx="378" cy="172" r="3" fill="#0ea5e9"/>
+      <circle cx="378" cy="258" r="3" fill="#0ea5e9"/>
   
-      <!-- Lower carrier: Ac sin(2 pi fc t) -->
-      <path d="M378 282V266" fill="none" stroke="#000000" stroke-width="1.6"
+      <path d="M378 292V276" fill="none" stroke="#000000" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" marker-end="url(#hilbArrow)"/>
-      <foreignObject x="322" y="282" width="112" height="18">
+      <foreignObject x="322" y="292" width="112" height="18">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:11.5px">
           \(A_c\sin(2\pi f_c t)\)
         </div>
       </foreignObject>
   
-      <!-- Upper branch -> adder/subtractor (+/-) -->
-      <path d="M396 162H448V198H482" fill="none" stroke="#000000" stroke-width="1.6"
+      <!-- Upper & lower branches -> adder/subtractor (+/-) -->
+      <path d="M396 172H448V208H482" fill="none" stroke="#000000" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" marker-end="url(#hilbArrow)"/>
+      <path d="M396 258H448V222H482" fill="none" stroke="#000000" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" marker-end="url(#hilbArrow)"/>
   
-      <!-- Lower branch -> adder/subtractor (+/-) -->
-      <path d="M396 248H448V212H482" fill="none" stroke="#000000" stroke-width="1.6"
-            stroke-linecap="round" stroke-linejoin="round" marker-end="url(#hilbArrow)"/>
-  
-      <!-- Adder / subtractor block (+/-) -->
-      <rect x="486" y="184" width="44" height="44" rx="4.5"
+      <rect x="486" y="194" width="44" height="44" rx="4.5"
             fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-      <foreignObject x="486" y="184" width="44" height="44">
+      <foreignObject x="486" y="194" width="44" height="44">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
           \(\pm\)
         </div>
       </foreignObject>
   
-      <!-- Final output after adder: x_SSB(t) -->
-      <path d="M530 206H592" fill="none" stroke="#000000" stroke-width="1.6"
+      <path d="M530 216H592" fill="none" stroke="#000000" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" marker-end="url(#hilbArrow)"/>
-      <circle cx="548" cy="206" r="3" fill="#0ea5e9"/>
-      <foreignObject x="596" y="190" width="78" height="32">
+      <circle cx="548" cy="216" r="3" fill="#0ea5e9"/>
+      <foreignObject x="596" y="200" width="78" height="32">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%">
           \(x_{\mathrm{SSB}}(t)\)
         </div>
       </foreignObject>
   
-      <!-- ================= LOWER SPECTRUM PLOT ================= -->
-      <g id="hilbLowerPlot" transform="translate(51 336)">
-        <rect x="0" y="0" width="206" height="106" rx="7"
+      <!-- ================= LOWER SPECTRUM PLOT (fades out at Stop 3 so only one combined plot shows) ================= -->
+      <g id="hilbLowerPlot" transform="translate(51 348)">
+        <rect x="0" y="0" width="206" height="114" rx="7"
               fill="#05090f" stroke="#263444" stroke-width="1.2"/>
   
         <text id="hilbLowerHeader" x="103" y="11" text-anchor="middle"
-              fill="#cbd5e1" font-size="8.5" font-weight="600">Lower: M(f) before Hilbert</text>
+              fill="#cbd5e1" font-size="8.5" font-weight="600">Lower: M(f) (before Hilbert)</text>
   
         <g clip-path="url(#lowerPlotClip)">
           <g stroke="#1e2b3b" stroke-width=".6">
-            <path d="M10 26H196 M10 42H196 M10 58H196"/>
+            <path d="M10 26H196 M10 74H196"/>
           </g>
   
-          <path d="M103 15V72" stroke="#64748b" stroke-width=".7" stroke-dasharray="2.5 2.5"/>
+          <path d="M103 15V84" stroke="#64748b" stroke-width=".7" stroke-dasharray="2.5 2.5"/>
           <g id="lowerCarrierLines" stroke="#ffb454" stroke-width=".75" stroke-dasharray="2.5 2" opacity="0">
-            <path d="M58 18V72"/>
-            <path d="M148 18V72"/>
+            <path d="M58 18V84"/>
+            <path d="M148 18V84"/>
           </g>
   
-          <!-- Stop 0: Original baseband M(f) centered at x=103 -->
+          <!-- Stop 0: Original baseband M(f) centered at x=103, upright above y=50 -->
           <g id="lowerBaseGroup" fill="#55c8f2" stroke="#55c8f2" stroke-width="1.4">
-            <path d="M78 68L103 22L128 68Z" fill-opacity=".24"/>
+            <path d="M78 50L103 24L128 50Z" fill-opacity=".25"/>
           </g>
   
-          <!-- Stop 1 (after Hilbert filter): imaginary part only, with negative frequencies (f < 0, x < 103) flipped in sign -->
+          <!-- Stop 1 (after Hilbert filter): M(f) * (-j sgn(f))
+               For f < 0 (x = 78..103): -j sgn(f) = +j (positive imaginary, upright above y=50)
+               For f > 0 (x = 103..128): -j sgn(f) = -j (negative imaginary, below y=50) -->
           <g id="lowerHilbGroup" opacity="0">
-            <!-- Negative frequencies (x = 78..103): flipped vertically below axis (y = 68 down to y = 92) -->
-            <path d="M78 68L103 68L103 92Z" fill="#f472b6" fill-opacity=".24" stroke="#f472b6" stroke-width="1.4"/>
-            <!-- Positive frequencies (x = 103..128): upright imaginary part (y = 68 up to y = 22) -->
-            <path d="M103 68L103 22L128 68Z" fill="#a78bfa" fill-opacity=".24" stroke="#a78bfa" stroke-width="1.4"/>
+            <path d="M78 50L103 24L103 50Z" fill="#a78bfa" fill-opacity=".25" stroke="#a78bfa" stroke-width="1.4"/>
+            <path d="M103 50L103 76L128 50Z" fill="#f472b6" fill-opacity=".25" stroke="#f472b6" stroke-width="1.4"/>
           </g>
   
-          <!-- Stop 2 (after lower multiplier with sin): shifted real sidebands appearing around -fc (x=58) and +fc (x=148) -->
-          <g id="lowerModGroup" fill="#55c8f2" stroke="#55c8f2" stroke-width="1.4" opacity="0">
-            <!-- Around -fc (x=58): USB [33..58], LSB [58..83] -->
-            <path d="M33 68L58 45L58 68Z" fill-opacity=".24"/>
-            <path d="M58 68L58 45L83 68Z" fill-opacity=".24"/>
-            <!-- Around +fc (x=148): LSB [123..148], USB [148..173] -->
-            <path d="M123 68L148 45L148 68Z" fill-opacity=".24"/>
-            <path d="M148 68L148 45L173 68Z" fill-opacity=".24"/>
-          </g>
+          <!-- Stop 2 (after sin multiplier): same spectrum before sin, shifted to -fc (x=58) and +fc (x=148),
+               multiplied by 1/(2j) = -j/2:
+               For f < 0 branch (upright before sin): x = 33..58 is upright, x = 58..83 is inverted below y=50
+               For f > 0 branch (inverted before sin): x = 123..148 is inverted below y=50, x = 148..173 is upright -->
+          <g id="lowerModGroup" opacity="0">
+            <!-- Around -fc (x = 58): USB [33..58] above y=50, LSB [58..83] below y=50 -->
+            <path d="M33 50L58 34L58 50Z" fill="#a78bfa" fill-opacity=".25" stroke="#a78bfa" stroke-width="1.4"/>
+            <path d="M58 50L58 66L83 50Z" fill="#f472b6" fill-opacity=".25" stroke="#f472b6" stroke-width="1.4"/>
   
-          <!-- Stop 3 (after +/- adder): resulting SSB spectrum -->
-          <g id="lowerFinalGroup" fill="#62d99a" stroke="#62d99a" stroke-width="1.4" opacity="0">
-            <path d="M58 68L58 45L83 68Z" fill-opacity=".24"/>
-            <path d="M123 68L148 45L148 68Z" fill-opacity=".24"/>
+            <!-- Around +fc (x = 148): LSB [123..148] below y=50, USB [148..173] above y=50 -->
+            <path d="M123 50L148 66L148 50Z" fill="#f472b6" fill-opacity=".25" stroke="#f472b6" stroke-width="1.4"/>
+            <path d="M148 50L148 34L173 50Z" fill="#a78bfa" fill-opacity=".25" stroke="#a78bfa" stroke-width="1.4"/>
           </g>
         </g>
   
-        <path d="M10 68H194" fill="none" stroke="#d2dbe7" stroke-width=".95"
+        <!-- Vertically centered frequency axis at y = 50 -->
+        <path d="M10 50H194" fill="none" stroke="#d2dbe7" stroke-width=".95"
               marker-end="url(#hilbSpecArrow)"/>
         <g fill="#d2dbe7" font-size="8" text-anchor="middle">
-          <text x="103" y="79">0</text>
-          <text id="lowerNegFc" x="58" y="79" opacity="0">-fc</text>
-          <text id="lowerPosFc" x="148" y="79" opacity="0">fc</text>
-          <text x="182" y="89" fill="#94a3b8" font-size="7.5">f</text>
+          <text x="103" y="95">0</text>
+          <text id="lowerNegFc" x="58" y="95" opacity="0">-fc</text>
+          <text id="lowerPosFc" x="148" y="95" opacity="0">fc</text>
+          <text x="186" y="61" fill="#94a3b8" font-size="7.5">f</text>
         </g>
   
-        <text id="lowerPlotFoot" x="103" y="99" text-anchor="middle"
+        <text id="lowerPlotFoot" x="103" y="107" text-anchor="middle"
               fill="#94a3b8" font-size="7.8">Stop 0: M(f) before Hilbert filter</text>
       </g>
     </svg>
@@ -520,7 +510,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
            style="font-size:12px;line-height:1.45;margin-top:8px;
                   padding:8px 10px;border-radius:6px;
                   background:var(--surface-2,#f1f5f9);color:var(--text,#172033)">
-        <strong>Stop 0 (before Hilbert filter):</strong> Both the upper and lower branches start with the original message spectrum \(M(f)\) centered at \(f=0\).
+        <strong>Stop 0 (before Hilbert filter):</strong> Both the upper and lower branches start with the baseband spectrum \(M(f)\) centered at \(f=0\).
       </div>
     </div>
   </div>
@@ -572,13 +562,17 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     while a small vestige of the other sideband is retained.</p>
 
 <div class="card"><h3>Generation of VSB AM signal</h3>
-    Let us filter a DSB-SC AM signal using a filter with impulse response \(h(t)\).
+    Let us filter a DSB-SC AM signal using a nonideal BPF with impulse response \(h(t)\).
     <div class="eq">\[x_{\mathrm{VSB}}(t)=\left[A_c m(t)\cos(2\pi f_ct)\right]\circledast h(t)\]</div>
     The resulting spectrum is
     <div class="eq">\[X_{\mathrm{VSB}}(f)=\frac{A_c}{2}\big[M(f-f_c)+M(f+f_c)\big]H(f).\]</div>
+    After coherent demodulation, we get
+    <div class="eq">\[\frac{A_c}{4}\big[M(f-2f_c)+M(f)\big]H(f-f_c)+\frac{A_c}{4}\big[M(f)+M(f+2f_c)\big]H(f+f_c).</div>
+    Applying a LPF yields
+    <div class="eq">\[\frac{A_c}{4}M(f)\left(H(f-f_c)+H(f+f_c)\right).</div>
     <p>If the filter is designed so that the two shifted responses add to a constant over the message band:</p>
     <div class="eq">\[H(f-f_c)+H(f+f_c)=\text{constant} ,\quad |f|\le W.\]</div>
-    <p>Then a coherent demodulator can recover a scaled version of the message.</p>
+    <p>Then the coherent demodulator produces a scaled version of \(M(f)\) at its output.</p>
 </div>
 
 
@@ -914,11 +908,10 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
 
   const $ = id => root.querySelector('#' + id);
 
-  // 4 aligned stops across p in [0, 3] (plot width = 206, center = plotX + 103):
-  // Stop 0 (p = 0): plotX = 51   (center 154) -> before Hilbert filter (M(f) on both branches)
-  // Stop 1 (p = 1): plotX = 173  (center 276) -> between Hilbert filter and lower multiplier (aligned)
-  // Stop 2 (p = 2): plotX = 275  (center 378) -> at aligned multipliers (cos & sin)
-  // Stop 3 (p = 3): plotX = 445  (center 548) -> after +/- adder
+  // Stop 0 (p=0): plotX = 51  (center 154) -> before Hilbert filter
+  // Stop 1 (p=1): plotX = 173 (center 276) -> between Hilbert filter and lower multiplier
+  // Stop 2 (p=2): plotX = 275 (center 378) -> at aligned cos/sin multipliers
+  // Stop 3 (p=3): plotX = 445 (center 548) -> after +/- adder (single combined plot)
   let progress = 0;
   let playing = false;
   let rafId = null;
@@ -953,15 +946,17 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
       + t12 * (275 - 173)
       + t23 * (445 - 275);
 
-    $('hilbUpperPlot').setAttribute('transform', 'translate(' + plotX.toFixed(1) + ' 10)');
-    $('hilbLowerPlot').setAttribute('transform', 'translate(' + plotX.toFixed(1) + ' 336)');
+    // Upper plot moves to vertical center y = 158 at Stop 3 so a single combined spectrum is displayed
+    const upperY = 10 + t23 * (158 - 10);
+    $('hilbUpperPlot').setAttribute('transform', 'translate(' + plotX.toFixed(1) + ' ' + upperY.toFixed(1) + ')');
 
-    // Upper plot:
-    // Stop 0 & Stop 1: M(f) unchanged
-    // Stop 2: shifted sidebands after cos multiplier
-    // Stop 3: combined SSB output spectrum
-    const upperBaseOp = 1 - t12;
-    setGroupVis($('upperBaseGroup'), upperBaseOp);
+    // Lower plot stays along lower branch and fades out as Stop 3 merges into the single combined plot
+    const lowerOp = 1 - t23;
+    $('hilbLowerPlot').setAttribute('transform', 'translate(' + plotX.toFixed(1) + ' 348)');
+    setGroupVis($('hilbLowerPlot'), lowerOp);
+
+    // Upper plot states
+    setGroupVis($('upperBaseGroup'), 1 - t12);
     setGroupVis($('upperModGroup'), t12 * (1 - t23));
     setGroupVis($('upperFinalGroup'), t23);
 
@@ -969,15 +964,10 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     $('upperNegFc').setAttribute('opacity', t12.toFixed(3));
     $('upperPosFc').setAttribute('opacity', t12.toFixed(3));
 
-    // Lower plot:
-    // Stop 0: original M(f) before Hilbert filter
-    // Stop 1: imaginary part only after Hilbert filter (f < 0 flipped, f > 0 upright)
-    // Stop 2: shifted real sidebands after sin multiplier around -fc and +fc
-    // Stop 3: combined SSB output spectrum
+    // Lower plot states
     setGroupVis($('lowerBaseGroup'), 1 - t01);
     setGroupVis($('lowerHilbGroup'), t01 * (1 - t12));
     setGroupVis($('lowerModGroup'), t12 * (1 - t23));
-    setGroupVis($('lowerFinalGroup'), t23);
 
     $('lowerCarrierLines').setAttribute('opacity', t12.toFixed(3));
     $('lowerNegFc').setAttribute('opacity', t12.toFixed(3));
@@ -990,38 +980,38 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
       {
         upHdr: 'Upper: M(f) (before Hilbert)',
         upColor: '#cbd5e1',
-        upFoot: 'Stop 0: Original M(f) unchanged',
+        upFoot: 'Stop 0: M(f) on upper branch',
         loHdr: 'Lower: M(f) (before Hilbert)',
         loColor: '#cbd5e1',
-        loFoot: 'Stop 0: Original M(f) before filter',
-        exp: '<strong>Stop 0 (before Hilbert filter):</strong> Both the upper and lower branches start with the original baseband spectrum \\(M(f)\\) centered at \\(f=0\\).'
+        loFoot: 'Stop 0: M(f) on lower branch',
+        exp: '<strong>Stop 0 (before Hilbert filter):</strong> Both branches show the baseband spectrum \\(M(f)\\) centered at \\(f=0\\) with a vertically centered frequency axis.'
       },
       {
         upHdr: 'Upper: M(f) (unchanged)',
         upColor: '#cbd5e1',
-        upFoot: 'Stop 1: Still M(f) unchanged',
-        loHdr: 'Lower: Im{H[M(f)]} (f < 0 flipped)',
+        upFoot: 'Stop 1: M(f) unchanged',
+        loHdr: 'Lower: -j sgn(f) M(f)',
         loColor: '#a78bfa',
-        loFoot: 'Stop 1: Imaginary part; f < 0 sign-flipped',
-        exp: '<strong>Stop 1 (after Hilbert filter):</strong> The upper branch leaves \\(M(f)\\) unchanged, while the lower branch shows the imaginary part of the Hilbert-filtered spectrum with the negative-frequency side (\\(f<0\\)) flipped in sign.'
+        loFoot: 'Stop 1: M(f) multiplied by -j sgn(f)',
+        exp: '<strong>Stop 1 (after Hilbert filter):</strong> The upper branch keeps \\(M(f)\\) unchanged, while the lower branch shows \\(-j\\operatorname{sgn}(f)M(f)\\).'
       },
       {
-        upHdr: 'Upper: Re after cos multiplier',
+        upHdr: 'Upper: cos branch at ±fc',
         upColor: '#55c8f2',
-        upFoot: 'Stop 2: Shifted around ±fc',
-        loHdr: 'Lower: Re after sin multiplier',
-        loColor: '#55c8f2',
-        loFoot: 'Stop 2: Real shifted shape at ±fc',
-        exp: '<strong>Stop 2 (aligned multipliers):</strong> Multiplying the upper branch by \\(A_c\\cos(2\\pi f_c t)\\) and the lower branch by \\(A_c\\sin(2\\pi f_c t)\\) shifts the spectra to \\(-f_c\\) and \\(+f_c\\), where the quadrature product appears as a shifted real spectrum around \\(\\pm f_c\\).'
+        upFoot: 'Stop 2: Shifted by cos(2πfc t)',
+        loHdr: 'Lower: sin branch × 1/(2j) at ±fc',
+        loColor: '#a78bfa',
+        loFoot: 'Stop 2: Shifted to ±fc with factor 1/(2j)',
+        exp: '<strong>Stop 2 (aligned multipliers):</strong> Multiplying with \\(\\sin(2\\pi f_c t) = \\tfrac{1}{2j}(e^{j2\\pi f_c t}-e^{-j2\\pi f_c t})\\) shifts the lower-branch spectrum to \\(\\pm f_c\\) scaled by \\(\\tfrac{1}{2j}\\), while the upper branch shifts with \\(\\cos(2\\pi f_c t)\\).'
       },
       {
-        upHdr: 'Combined: After ± adder (SSB)',
+        upHdr: 'Combined: x_SSB(t) after ± adder',
         upColor: '#62d99a',
-        upFoot: 'Stop 3: SSB output spectrum',
-        loHdr: 'Combined: After ± adder (SSB)',
+        upFoot: 'Stop 3: Single combined SSB spectrum',
+        loHdr: '',
         loColor: '#62d99a',
-        loFoot: 'Stop 3: Unwanted sideband cancelled',
-        exp: '<strong>Stop 3 (after \\(\\pm\\) adder):</strong> Adding or subtracting the upper and lower branches cancels one sideband pair and produces the single-sideband SSB AM spectrum.'
+        loFoot: '',
+        exp: '<strong>Stop 3 (after \\(\\pm\\) adder):</strong> Combining the upper and lower branches at \\(\\pm\\) cancels one sideband pair and leaves a single combined SSB AM spectrum.'
       }
     ][stopIdx];
 
@@ -1029,9 +1019,11 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     $('hilbUpperHeader').setAttribute('fill', info.upColor);
     $('upperPlotFoot').textContent = info.upFoot;
 
-    $('hilbLowerHeader').textContent = info.loHdr;
-    $('hilbLowerHeader').setAttribute('fill', info.loColor);
-    $('lowerPlotFoot').textContent = info.loFoot;
+    if (info.loHdr) {
+      $('hilbLowerHeader').textContent = info.loHdr;
+      $('hilbLowerHeader').setAttribute('fill', info.loColor);
+      $('lowerPlotFoot').textContent = info.loFoot;
+    }
 
     if ($('hilbStageExplanation').dataset.stop !== String(stopIdx)) {
       $('hilbStageExplanation').dataset.stop = String(stopIdx);
