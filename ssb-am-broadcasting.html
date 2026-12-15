@@ -776,9 +776,9 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
           <g id="vsbBpfOutline" fill="none" stroke="#f59e0b" stroke-width="1.2"
              stroke-dasharray="3 2" opacity="0">
             <!-- Negative frequency trapezoid: x = 38 (0) -> 50 (1) -> 74 (1) -> 86 (0) -->
-            <polyline points="38,82 50,26 74,26 86,82"/>
+            <polyline points="50,82 62,26 74,26 86,82"/>
             <!-- Positive frequency trapezoid: x = 154 (0) -> 166 (1) -> 190 (1) -> 202 (0) -->
-            <polyline points="154,82 166,26 190,26 202,82"/>
+            <polyline points="154,82 166,26 178,26 192,82"/>
           </g>
   
           <!-- Stage 2: VSB output spectrum = DSB-SC multiplied by trapezoidal BPF:
@@ -1422,22 +1422,22 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     const stageIdx = p < 0.5 ? 0 : (p < 1.5 ? 1 : 2);
     const meta = [
       {
-        hdr: 'M(f): Rectangular, BW W at f = 0',
+        hdr: 'M(f)',
         hdrColor: '#cbd5e1',
-        foot: 'Rectangular spectrum on [-W/2, W/2]',
+        foot: 'Rectangular spectrum on [-W, W]',
         exp: 'Below the input \\(m(t)\\), \\(M(f)\\) is a rectangular spectrum of bandwidth \\(W\\) centered at \\(f=0\\).'
       },
       {
-        hdr: 'X_DSB(f): Two shifted rectangular replicas',
+        hdr: 'X_DSB(f)',
         hdrColor: '#55c8f2',
         foot: 'Shifted to ±fc with half amplitude',
-        exp: 'Multiplying by \\(A_c\\cos(2\\pi f_c t)\\) yields two shifted rectangular replicas around \\(\\pm f_c\\) (as in DSB-SC AM).'
+        exp: 'Multiplying by \\(A_c\\cos(2\\pi f_c t)\\) yields two shifted rectangular replicas around \\(\\pm f_c\\).'
       },
       {
-        hdr: 'X_VSB(f): After trapezoidal BPF',
+        hdr: 'X_VSB(f)',
         hdrColor: '#62d99a',
-        foot: 'Top [fc, fc+W], slopes [fc−W/2, fc] & [fc+W, fc+3W/2]',
-        exp: 'The trapezoidal BPF has top flat span \\([f_c, f_c+W]\\) with slanted transitions over \\([f_c - W/2, f_c]\\) and \\([f_c+W, f_c+3W/2]\\) (and symmetrically for \\(f<0\\)), shaping the VSB output spectrum.'
+        foot: 'After trapezoidal BPF',
+        exp: 'The trapezoidal BPF is flat on \\([f_c, f_c+W]\\) with slanted transitions over \\([f_c - W/2, f_c]\\) and \\([f_c+W, f_c+3W/2]\\).'
       }
     ][stageIdx];
 
