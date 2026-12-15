@@ -633,10 +633,10 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 
 <div class="diagram vsb-interactive" id="vsbGenerationDemo">
 
-    <!-- Combined canvas: VSB block diagram above, sliding spectrum plot below -->
-    <svg id="vsbStageSvg" class="mod" viewBox="0 2 580 282"
+    <!-- Compact combined canvas: VSB block diagram above, sliding spectrum plot below -->
+    <svg id="vsbStageSvg" class="mod" viewBox="0 2 580 220"
          style="display:block;width:100%;max-width:580px;height:auto;margin:auto"
-         role="img" aria-label="VSB modulation block diagram with sliding spectrum plot">
+         role="img" aria-label="Compact VSB modulation block diagram with sliding spectrum plot">
       <defs>
         <marker id="vsbArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
                 markerWidth="7" markerHeight="6" orient="auto">
@@ -648,30 +648,30 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
           <path d="M0 0L9 4L0 8Z" fill="#aab6c5" stroke="none"/>
         </marker>
         <clipPath id="vsbPlotInnerClip">
-          <rect x="6" y="15" width="228" height="72" rx="4"/>
+          <rect x="6" y="13" width="228" height="48" rx="4"/>
         </clipPath>
       </defs>
   
       <!-- Dashed vertical guide lines from signal positions down to sliding spectrum track -->
-      <g stroke="var(--muted,#94a3b8)" stroke-width=".8" stroke-dasharray="3 3" opacity=".45">
-        <path d="M122 64V136"/>
-        <path d="M276 64V136"/>
-        <path d="M462 64V136"/>
+      <g stroke="var(--muted,#94a3b8)" stroke-width=".75" stroke-dasharray="3 3" opacity=".45">
+        <path d="M122 52V104"/>
+        <path d="M276 52V104"/>
+        <path d="M462 52V104"/>
       </g>
   
-      <!-- Block Diagram (y = 4..124) -->
-      <foreignObject x="12" y="26" width="54" height="34">
+      <!-- Compact Block Diagram (y = 2..100) -->
+      <foreignObject x="12" y="20" width="54" height="28">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
           \(m(t)\)
         </div>
       </foreignObject>
   
-      <path d="M68 43H168" fill="none" stroke="#000000" stroke-width="1.6"
+      <path d="M68 34H168" fill="none" stroke="#000000" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" marker-end="url(#vsbArrow)"/>
   
-      <!-- Multiplier (otimes) centered at (186, 43) -->
-      <foreignObject x="170" y="25" width="32" height="36">
+      <!-- Multiplier (otimes) centered at (186, 34) -->
+      <foreignObject x="170" y="18" width="32" height="32">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
           \(\otimes\)
@@ -679,29 +679,29 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       </foreignObject>
   
       <!-- Carrier below multiplier -->
-      <path d="M186 90V63" fill="none" stroke="#000000" stroke-width="1.6"
+      <path d="M186 74V52" fill="none" stroke="#000000" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" marker-end="url(#vsbArrow)"/>
-      <foreignObject x="116" y="92" width="140" height="32">
+      <foreignObject x="116" y="76" width="140" height="24">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
-             style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
+             style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
           \(A_c\cos(2\pi f_c t)\)
         </div>
       </foreignObject>
   
       <!-- DSB-SC signal above arrow between multiplier and VSB BPF -->
-      <foreignObject x="208" y="4" width="128" height="24">
+      <foreignObject x="208" y="2" width="128" height="20">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
           \(x_{\mathrm{DSB}}(t)\)
         </div>
       </foreignObject>
-      <path d="M204 43H342" fill="none" stroke="#000000" stroke-width="1.6"
+      <path d="M204 34H342" fill="none" stroke="#000000" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" marker-end="url(#vsbArrow)"/>
   
       <!-- Bandpass filter block -->
-      <rect x="346" y="23" width="76" height="40" rx="4.5"
+      <rect x="346" y="16" width="76" height="36" rx="4.5"
             fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-      <foreignObject x="346" y="23" width="76" height="40">
+      <foreignObject x="346" y="16" width="76" height="36">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
           BPF
@@ -709,112 +709,81 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       </foreignObject>
   
       <!-- Output arrow & VSB signal -->
-      <path d="M422 43H480" fill="none" stroke="#000000" stroke-width="1.6"
+      <path d="M422 34H480" fill="none" stroke="#000000" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round" marker-end="url(#vsbArrow)"/>
-      <foreignObject x="484" y="26" width="90" height="34">
+      <foreignObject x="484" y="20" width="90" height="28">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%">
           \(x_{\mathrm{VSB}}(t)\)
         </div>
       </foreignObject>
   
-      <!-- ================= SLIDING SPECTRUM PLOT =================
-           Frequency scale in plot coordinates:
-             f = 0      -> x = 120
-             f = +fc    -> x = 166  (dx = +46)
-             f = -fc    -> x = 74   (dx = -46)
-             W span     -> 24px (so W/2 = 12px, 3W/2 = 36px)
-  
-           Positive sideband around +fc (x = 166):
-             f_c - W/2   = 166 - 12 = 154
-             f_c         = 166
-             f_c + W     = 166 + 24 = 190
-             f_c + 3W/2  = 166 + 36 = 202
-  
-           Trapezoidal BPF passband on +f (top flat from f_c [166] to f_c+W [190],
-           slanted from f_c-W/2 [154] to f_c [166] and from f_c+W [190] to f_c+3W/2 [202]):
-             Top gain = 1.0 (y = 26), base = 0.0 (y = 82)
-             At x=154: 0; at x=166: 1; at x=190: 1; at x=202: 0.
-  
-           Symmetric negative sideband around -fc (x = 74):
-             -(f_c + 3W/2) = 74 - 36 = 38
-             -(f_c + W)    = 74 - 24 = 50
-             -f_c          = 74
-             -(f_c - W/2)  = 74 + 12 = 86
-      ============================================================ -->
-      <g id="vsbSlidingPlot" transform="translate(8 138)">
-        <rect x="0" y="0" width="240" height="132" rx="7"
+      <!-- ================= COMPACT SLIDING SPECTRUM PLOT (height = 114, y = 106) ================= -->
+      <g id="vsbSlidingPlot" transform="translate(8 106)">
+        <rect x="0" y="0" width="240" height="114" rx="7"
               fill="#05090f" stroke="#263444" stroke-width="1.2"/>
   
-        <text id="vsbPlotHeader" x="120" y="12" text-anchor="middle"
-              fill="#cbd5e1" font-size="9" font-weight="600">M(f): Rectangular, BW W at f = 0</text>
+        <text id="vsbPlotHeader" x="120" y="11" text-anchor="middle"
+              fill="#cbd5e1" font-size="8.8" font-weight="600">M(f): Rectangular, BW W at f = 0</text>
   
         <g clip-path="url(#vsbPlotInnerClip)">
           <g stroke="#1e2b3b" stroke-width=".6">
-            <path d="M12 26H228 M12 54H228"/>
+            <path d="M12 22H228 M12 40H228"/>
           </g>
   
           <!-- Center f = 0 reference -->
-          <path d="M120 16V88" stroke="#64748b" stroke-width=".75" stroke-dasharray="2.5 2.5"/>
+          <path d="M120 14V64" stroke="#64748b" stroke-width=".75" stroke-dasharray="2.5 2.5"/>
   
           <!-- Carrier lines at -fc (x=74) and +fc (x=166) -->
           <g id="vsbCarrierLines" stroke="#ffb454" stroke-width=".8" stroke-dasharray="2.5 2" opacity="0">
-            <path d="M74 20V88"/>
-            <path d="M166 20V88"/>
+            <path d="M74 17V64"/>
+            <path d="M166 17V64"/>
           </g>
   
-          <!-- Stage 0: Rectangular baseband M(f) centered at x=120, width 24px ([-W/2, +W/2] -> x=108..132), top y=26, base y=82 -->
-          <g id="vsbBaseGroup" fill="#55c8f2" stroke="#55c8f2" stroke-width="1.5">
-            <polygon points="108,82 108,26 132,26 132,82" fill-opacity=".24"/>
+          <!-- Stage 0: Rectangular baseband M(f) centered at x=120, width 24px (x=108..132), top y=20, base y=58 -->
+          <g id="vsbBaseGroup" fill="#55c8f2" stroke="#55c8f2" stroke-width="1.45">
+            <polygon points="108,58 108,20 132,20 132,58" fill-opacity=".24"/>
           </g>
   
-          <!-- Stage 1: DSB-SC two shifted rectangular replicas around -fc (x=74, span 62..86) and +fc (x=166, span 154..178), half height (top y=54) -->
-          <g id="vsbDsbGroup" fill="#55c8f2" stroke="#55c8f2" stroke-width="1.5" opacity="0">
-            <polygon points="62,82 62,54 86,54 86,82" fill-opacity=".24"/>
-            <polygon points="154,82 154,54 178,54 178,82" fill-opacity=".24"/>
+          <!-- Stage 1: DSB-SC two shifted rectangular replicas around -fc (x=74) and +fc (x=166), top y=38 -->
+          <g id="vsbDsbGroup" fill="#55c8f2" stroke="#55c8f2" stroke-width="1.45" opacity="0">
+            <polygon points="62,58 62,38 86,38 86,58" fill-opacity=".24"/>
+            <polygon points="154,58 154,38 178,38 178,58" fill-opacity=".24"/>
           </g>
   
-          <!-- Trapezoidal BPF response outline (shown during filtering / output stage) -->
-          <g id="vsbBpfOutline" fill="none" stroke="#f59e0b" stroke-width="1.2"
+          <!-- Trapezoidal BPF response outline -->
+          <g id="vsbBpfOutline" fill="none" stroke="#f59e0b" stroke-width="1.15"
              stroke-dasharray="3 2" opacity="0">
-            <!-- Negative frequency trapezoid: x = 38 (0) -> 50 (1) -> 74 (1) -> 86 (0) -->
-            <polyline points="50,82 62,26 74,26 86,82"/>
-            <!-- Positive frequency trapezoid: x = 154 (0) -> 166 (1) -> 190 (1) -> 202 (0) -->
-            <polyline points="154,82 166,26 178,26 192,82"/>
+            <polyline points="50,58 62,20 74,20 86,58"/>
+            <polyline points="154,58 166,20 178,20 192,58"/>
           </g>
   
-          <!-- Stage 2: VSB output spectrum = DSB-SC multiplied by trapezoidal BPF:
-               Around +fc (166):
-                 x = 154..166: DSB is 1, BPF ramps 0->1 => linear ramp from (154,82) to (166,54)
-                 x = 166..178: DSB is 1, BPF is 1 => flat top at y=54 from x=166 to x=178, then drops to (178,82)
-               Symmetric around -fc (74):
-                 x = 62..74: DSB is 1, BPF is 1 => flat top at y=54 from x=62 to x=74
-                 x = 74..86: DSB is 1, BPF ramps 1->0 => linear ramp from (74,54) to (86,82) -->
-          <g id="vsbOutGroup" fill="#62d99a" stroke="#62d99a" stroke-width="1.5" opacity="0">
-            <polygon points="62,82 62,54 74,54 86,82" fill-opacity=".26"/>
-            <polygon points="154,82 166,54 178,54 178,82" fill-opacity=".26"/>
+          <!-- Stage 2: VSB output spectrum after trapezoidal BPF -->
+          <g id="vsbOutGroup" fill="#62d99a" stroke="#62d99a" stroke-width="1.45" opacity="0">
+            <polygon points="62,58 62,38 74,38 86,58" fill-opacity=".26"/>
+            <polygon points="154,58 166,38 178,38 178,58" fill-opacity=".26"/>
           </g>
         </g>
   
         <!-- Frequency axis -->
-        <path d="M12 82H226" fill="none" stroke="#d2dbe7" stroke-width="1"
+        <path d="M12 58H226" fill="none" stroke="#d2dbe7" stroke-width="1"
               marker-end="url(#vsbSpecArrow)"/>
         <g fill="#d2dbe7" font-size="8.2" text-anchor="middle">
-          <text x="120" y="95">0</text>
-          <text id="vsbNegFc" x="74" y="95" opacity="0">-fc</text>
-          <text id="vsbPosFc" x="166" y="95" opacity="0">fc</text>
-          <text x="214" y="106" fill="#94a3b8" font-size="8">f</text>
+          <text x="120" y="69">0</text>
+          <text id="vsbNegFc" x="74" y="69" opacity="0">-fc</text>
+          <text id="vsbPosFc" x="166" y="69" opacity="0">fc</text>
+          <text x="214" y="80" fill="#94a3b8" font-size="8">f</text>
         </g>
   
-        <text id="vsbPlotFoot" x="120" y="128" text-anchor="middle"
-              fill="#94a3b8" font-size="8">Rect. M(f) on [-W/2, W/2]</text>
+        <text id="vsbPlotFoot" x="120" y="103" text-anchor="middle"
+              fill="#94a3b8" font-size="7.8">Rect. M(f) on [-W/2, W/2]</text>
       </g>
     </svg>
   
-    <!-- Video & Stage Controls -->
-    <div style="max-width:540px;margin:8px auto 0">
+    <!-- Compact Video & Stage Controls -->
+    <div style="max-width:540px;margin:6px auto 0">
       <div style="display:flex;align-items:center;justify-content:center;
-                  gap:8px;flex-wrap:wrap">
+                  gap:6px;flex-wrap:wrap">
         <button type="button" class="btn" id="vsbPlay">▶ Play</button>
         <button type="button" class="btn" id="vsbPrev">← Prev</button>
         <button type="button" class="btn" id="vsbNext">Next →</button>
@@ -822,8 +791,8 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       </div>
   
       <div id="vsbStageExplanation"
-           style="font-size:12px;line-height:1.45;margin-top:8px;
-                  padding:8px 10px;border-radius:6px;
+           style="font-size:11.5px;line-height:1.4;margin-top:6px;
+                  padding:7px 9px;border-radius:6px;
                   background:var(--surface-2,#f1f5f9);color:var(--text,#172033)">
         The rectangular baseband spectrum \(M(f)\) (bandwidth \(W\), centered at \(f=0\)) starts below the input \(m(t)\).
       </div>
@@ -1568,10 +1537,6 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
 
   const $ = id => root.querySelector('#' + id);
 
-  // p in [0, 2]:
-  // 0.0 -> below input m(t) (x = 8)
-  // 1.0 -> after multiplier / DSB-SC (x = 170)
-  // 2.0 -> after trapezoidal BPF / VSB output (x = 332)
   let progress = 0;
   let playing = false;
   let rafId = null;
@@ -1601,16 +1566,11 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     const bpfT = smoothstep(p <= 1 ? 0 : p - 1);
 
     const plotX = 8 + (modT * (170 - 8)) + (bpfT * (332 - 170));
-    $('vsbSlidingPlot').setAttribute('transform', 'translate(' + plotX.toFixed(1) + ' 138)');
+    $('vsbSlidingPlot').setAttribute('transform', 'translate(' + plotX.toFixed(1) + ' 106)');
 
-    // Stage 0 -> 1: Rectangular M(f) shifts into two DSB-SC rectangular replicas around -fc and +fc
     setGroupVis($('vsbBaseGroup'), 1 - modT);
     setGroupVis($('vsbDsbGroup'), modT * (1 - bpfT));
-
-    // Trapezoidal BPF passband guide appears during filtering and output
     setGroupVis($('vsbBpfOutline'), bpfT * 0.95);
-
-    // Stage 1 -> 2: VSB output spectrum after trapezoidal BPF shaping
     setGroupVis($('vsbOutGroup'), bpfT);
 
     $('vsbCarrierLines').setAttribute('opacity', modT.toFixed(3));
@@ -1622,22 +1582,22 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     const stageIdx = p < 0.5 ? 0 : (p < 1.5 ? 1 : 2);
     const meta = [
       {
-        hdr: 'M(f)',
+        hdr: 'M(f): Rectangular, BW W at f = 0',
         hdrColor: '#cbd5e1',
-        foot: 'Rectangular spectrum on [-W, W]',
-        exp: '\\(M(f)\\) is a rectangular spectrum of bandwidth \\(W\\) centered at \\(f=0\\).'
+        foot: 'Rectangular spectrum on [-W/2, W/2]',
+        exp: 'Below the input \\(m(t)\\), \\(M(f)\\) is a rectangular spectrum of bandwidth \\(W\\) centered at \\(f=0\\).'
       },
       {
-        hdr: 'X_DSB(f)',
+        hdr: 'X_DSB(f): Two shifted rectangular replicas',
         hdrColor: '#55c8f2',
         foot: 'Shifted to ±fc with half amplitude',
-        exp: 'Multiplying by \\(A_c\\cos(2\\pi f_c t)\\) yields two shifted rectangular replicas around \\(\\pm f_c\\).'
+        exp: 'Multiplying by \\(A_c\\cos(2\\pi f_c t)\\) yields two shifted rectangular replicas around \\(\\pm f_c\\) (as in DSB-SC AM).'
       },
       {
-        hdr: 'X_VSB(f)',
+        hdr: 'X_VSB(f): After trapezoidal BPF',
         hdrColor: '#62d99a',
-        foot: 'After trapezoidal BPF',
-        exp: 'The trapezoidal BPF passes the USB and a vestige of the LSB between \\(f_c- W/2\\) and \\(f_c\\).'
+        foot: 'Top [fc, fc+W], slopes [fc−W/2, fc] & [fc+W, fc+3W/2]',
+        exp: 'The trapezoidal BPF has top flat span \\([f_c, f_c+W]\\) with slanted transitions over \\([f_c - W/2, f_c]\\) and \\([f_c+W, f_c+3W/2]\\) (and symmetrically for \\(f<0\\)), shaping the VSB output spectrum.'
       }
     ][stageIdx];
 
@@ -1714,6 +1674,7 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
 
   render();
 })();
+
 
 
 
