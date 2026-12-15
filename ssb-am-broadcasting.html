@@ -77,26 +77,25 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     <div class="diagram ssb-interactive" id="ssbGenerationDemo">
 
         <!-- Combined canvas: block diagram above, sliding spectrum plot below -->
-        <svg id="ssbStageSvg" class="mod" viewBox="0 0 560 330"
+        <svg id="ssbStageSvg" class="mod" viewBox="0 2 560 264"
              style="display:block;width:100%;max-width:560px;height:auto;margin:auto"
              role="img" aria-label="SSB generation block diagram with sliding spectrum plot">
           <defs>
             <marker id="ssbArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
                     markerWidth="7" markerHeight="6" orient="auto">
               <path d="M0 0.8L9 4L0 7.2L2.2 4Z"
-                    fill="var(--ln,#000)" stroke="none"/>
+                    fill="#000000" stroke="none"/>
             </marker>
             <marker id="ssbSpecArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
                     markerWidth="5.5" markerHeight="4.5" orient="auto">
-              <path d="M0 0L9 4L0 8Z" fill="#aab6c5"/>
+              <path d="M0 0L9 4L0 8Z" fill="#aab6c5" stroke="none"/>
             </marker>
             <clipPath id="ssbPlotInnerClip">
-              <rect x="6" y="18" width="212" height="94" rx="4"/>
+              <rect x="6" y="15" width="212" height="68" rx="4"/>
             </clipPath>
           </defs>
       
-          <!-- Block Diagram (y = 22..126) -->
-          <!-- Input: m(t) at x = 42 -->
+          <!-- Block Diagram (y = 4..124) -->
           <foreignObject x="14" y="26" width="56" height="34">
             <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
                  style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
@@ -104,9 +103,9 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
             </div>
           </foreignObject>
       
-          <path class="ln" d="M72 43H164" marker-end="url(#ssbArrow)"/>
+          <path d="M72 43H164" fill="none" stroke="#000000" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ssbArrow)"/>
       
-          <!-- Multiplier (otimes) at x = 182 -->
           <foreignObject x="166" y="25" width="32" height="36">
             <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
                  style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
@@ -114,8 +113,8 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
             </div>
           </foreignObject>
       
-          <!-- Carrier below multiplier -->
-          <path class="ln" d="M182 90V63" marker-end="url(#ssbArrow)"/>
+          <path d="M182 90V63" fill="none" stroke="#000000" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ssbArrow)"/>
           <foreignObject x="112" y="92" width="140" height="32">
             <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
                  style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
@@ -123,18 +122,17 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
             </div>
           </foreignObject>
       
-          <!-- x_DSB(t) above arrow between multiplier and BPF (midpoint x = 258) -->
           <foreignObject x="204" y="4" width="108" height="26">
             <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
                  style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
               \(x_{\mathrm{DSB}}(t)\)
             </div>
           </foreignObject>
-          <path class="ln" d="M200 43H328" marker-end="url(#ssbArrow)"/>
+          <path d="M200 43H328" fill="none" stroke="#000000" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ssbArrow)"/>
       
-          <!-- BPF block (x = 332..400) -->
           <rect x="332" y="23" width="68" height="40" rx="4.5"
-                fill="var(--surface,#fff)" stroke="var(--ln,currentColor)" stroke-width="1.6"/>
+                fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
           <foreignObject x="332" y="23" width="68" height="40">
             <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
                  style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
@@ -142,8 +140,8 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
             </div>
           </foreignObject>
       
-          <!-- Output arrow & x_LSB(t) at x = 492 -->
-          <path class="ln" d="M400 43H458" marker-end="url(#ssbArrow)"/>
+          <path d="M400 43H458" fill="none" stroke="#000000" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ssbArrow)"/>
           <foreignObject x="462" y="26" width="84" height="34">
             <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
                  style="display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%">
@@ -152,77 +150,70 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
           </foreignObject>
       
           <!-- Dashed vertical guide lines from signal positions down to sliding spectrum track -->
-          <g stroke="var(--muted,#94a3b8)" stroke-width=".8" stroke-dasharray="3 3" opacity=".55">
-            <path d="M122 62V144"/>
-            <path d="M264 62V144"/>
-            <path d="M442 62V144"/>
+          <g stroke="var(--muted,#94a3b8)" stroke-width=".8" stroke-dasharray="3 3" opacity=".5">
+            <path d="M122 62V130"/>
+            <path d="M264 62V130"/>
+            <path d="M442 62V130"/>
           </g>
       
-          <!-- Sliding Spectrum Plot (moves horizontally from below input -> after multiplier -> output) -->
-          <g id="ssbSlidingPlot" transform="translate(10 146)">
-            <!-- Plot card -->
-            <rect x="0" y="0" width="224" height="162" rx="7"
+          <!-- Compact Sliding Spectrum Plot (height = 132) -->
+          <g id="ssbSlidingPlot" transform="translate(10 132)">
+            <rect x="0" y="0" width="224" height="132" rx="7"
                   fill="#05090f" stroke="#263444" stroke-width="1.2"/>
       
-            <!-- Title header inside top of plot -->
-            <text id="ssbPlotHeader" x="112" y="13" text-anchor="middle"
-                  fill="#cbd5e1" font-size="9.5" font-weight="600">M(f) at input</text>
+            <text id="ssbPlotHeader" x="112" y="12" text-anchor="middle"
+                  fill="#cbd5e1" font-size="9" font-weight="600">M(f) at input</text>
       
-            <!-- Clipped waveform area -->
             <g clip-path="url(#ssbPlotInnerClip)">
-              <!-- Horizontal grid -->
-              <g stroke="#1e2b3b" stroke-width=".65">
-                <path d="M10 34H214 M10 60H214 M10 86H214"/>
+              <g stroke="#1e2b3b" stroke-width=".6">
+                <path d="M10 28H214 M10 47H214 M10 66H214"/>
               </g>
       
-              <!-- Vertical center / carrier reference lines -->
-              <path d="M112 20V108" stroke="#64748b" stroke-width=".75" stroke-dasharray="2.5 2.5"/>
+              <path d="M112 16V86" stroke="#64748b" stroke-width=".75" stroke-dasharray="2.5 2.5"/>
               <g id="ssbPlotCarrierLines" stroke="#ffb454" stroke-width=".8" stroke-dasharray="2.5 2" opacity="0">
-                <path d="M62 24V108"/>
-                <path d="M162 24V108"/>
+                <path d="M62 20V86"/>
+                <path d="M162 20V86"/>
               </g>
       
-              <!-- Baseband spectrum M(f) centered at x=112 (peak y=32, base y=104) -->
-              <g id="ssbBasebandGroup" fill="#55c8f2" stroke="#55c8f2" stroke-width="1.6">
-                <path d="M84 104L112 32L140 104Z" fill-opacity=".24"/>
+              <!-- Baseband spectrum M(f) centered at x=112 (peak y=24, base y=80) -->
+              <g id="ssbBasebandGroup" fill="#55c8f2" stroke="#55c8f2" stroke-width="1.5">
+                <path d="M84 80L112 24L140 80Z" fill-opacity=".24"/>
               </g>
       
-              <!-- Modulated / SSB sidebands centered at -fc (x=62) and +fc (x=162), half-peak y=68 -->
-              <g id="ssbModGroup" fill="#55c8f2" stroke="#55c8f2" stroke-width="1.6" opacity="0">
-                <!-- Around -fc (x = 34..90): USB [34..62], LSB [62..90] -->
-                <path id="ssbPlotNegUsb" d="M34 104L62 68L62 104Z" fill-opacity=".24"/>
-                <path id="ssbPlotNegLsb" d="M62 104L62 68L90 104Z" fill-opacity=".24"/>
+              <!-- Modulated / SSB sidebands centered at -fc (x=62) and +fc (x=162), half-peak y=52 -->
+              <g id="ssbModGroup" fill="#55c8f2" stroke="#55c8f2" stroke-width="1.5" opacity="0">
+                <path id="ssbPlotNegUsb" d="M34 80L62 52L62 80Z" fill-opacity=".24"/>
+                <path id="ssbPlotNegLsb" d="M62 80L62 52L90 80Z" fill-opacity=".24"/>
       
-                <!-- Around +fc (x = 134..190): LSB [134..162], USB [162..190] -->
-                <path id="ssbPlotPosLsb" d="M134 104L162 68L162 104Z" fill-opacity=".24"/>
-                <path id="ssbPlotPosUsb" d="M162 104L162 68L190 104Z" fill-opacity=".24"/>
+                <path id="ssbPlotPosLsb" d="M134 80L162 52L162 80Z" fill-opacity=".24"/>
+                <path id="ssbPlotPosUsb" d="M162 80L162 52L190 80Z" fill-opacity=".24"/>
               </g>
       
-              <!-- BPF passband highlight over LSB after multiplier->BPF transition -->
+              <!-- BPF passband highlight over LSB -->
               <g id="ssbPlotBpfWin" fill="#62d99a" fill-opacity=".12" stroke="#62d99a"
                  stroke-width=".9" stroke-dasharray="3 2" opacity="0">
-                <rect x="62" y="26" width="28" height="78"/>
-                <rect x="134" y="26" width="28" height="78"/>
+                <rect x="62" y="20" width="28" height="60"/>
+                <rect x="134" y="20" width="28" height="60"/>
               </g>
             </g>
       
             <!-- Frequency axis -->
-            <path d="M10 104H212" stroke="#d2dbe7" stroke-width="1" marker-end="url(#ssbSpecArrow)"/>
-            <g fill="#d2dbe7" font-size="9" text-anchor="middle">
-              <text x="112" y="117">0</text>
-              <text id="ssbPlotNegFc" x="62" y="117" opacity="0">-fc</text>
-              <text id="ssbPlotPosFc" x="162" y="117" opacity="0">fc</text>
-              <text x="196" y="129" fill="#94a3b8" font-size="8.5">f</text>
+            <path d="M10 80H212" fill="none" stroke="#d2dbe7" stroke-width="1"
+                  marker-end="url(#ssbSpecArrow)"/>
+            <g fill="#d2dbe7" font-size="8.5" text-anchor="middle">
+              <text x="112" y="92">0</text>
+              <text id="ssbPlotNegFc" x="62" y="92" opacity="0">-fc</text>
+              <text id="ssbPlotPosFc" x="162" y="92" opacity="0">fc</text>
+              <text x="196" y="103" fill="#94a3b8" font-size="8">f</text>
             </g>
       
-            <!-- Footer note inside bottom of plot -->
-            <text id="ssbPlotFoot" x="112" y="148" text-anchor="middle"
-                  fill="#94a3b8" font-size="8.5">Baseband around f = 0 (amp. 1)</text>
+            <text id="ssbPlotFoot" x="112" y="121" text-anchor="middle"
+                  fill="#94a3b8" font-size="8">Baseband around f = 0 (amp. 1)</text>
           </g>
         </svg>
       
-        <!-- Video & Stage Controls -->
-        <div style="max-width:560px;margin:10px auto 0">
+        <!-- Video & Stage Controls (without slider) -->
+        <div style="max-width:520px;margin:8px auto 0">
           <div style="display:flex;align-items:center;justify-content:center;
                       gap:8px;flex-wrap:wrap">
             <button type="button" class="btn" id="ssbPlay">▶ Play</button>
@@ -231,21 +222,9 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
             <button type="button" class="btn" id="ssbReset">Reset</button>
           </div>
       
-          <div style="margin-top:9px">
-            <input id="ssbProgressSlider" type="range" min="0" max="200" step="1"
-                   value="0" style="width:100%;accent-color:#55c8f2"
-                   aria-label="Slide spectrum plot from input to output"/>
-            <div style="display:flex;justify-content:space-between;
-                        font-size:10px;color:var(--muted,#64748b)">
-              <span>Below input m(t)</span>
-              <span>After multiplier (DSB-SC)</span>
-              <span>After BPF (SSB output)</span>
-            </div>
-          </div>
-      
           <div id="ssbStageExplanation"
-               style="font-size:12px;line-height:1.5;margin-top:9px;
-                      padding:9px 11px;border-radius:6px;
+               style="font-size:12px;line-height:1.45;margin-top:8px;
+                      padding:8px 10px;border-radius:6px;
                       background:var(--surface-2,#f1f5f9);color:var(--text,#172033)">
             The spectrum plot starts below the input \(m(t)\), showing \(M(f)\) centered at \(f=0\).
           </div>
@@ -376,12 +355,9 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     const modT = smoothstep(p <= 1 ? p : 1);
     const bpfT = smoothstep(p <= 1 ? 0 : p - 1);
 
-    // Move the entire spectrum plot card horizontally from below input (x=10)
-    // -> below multiplier output (x=168) -> below final output (x=326)
     const plotX = 10 + (modT * (168 - 10)) + (bpfT * (326 - 168));
-    $('ssbSlidingPlot').setAttribute('transform', 'translate(' + plotX.toFixed(1) + ' 146)');
+    $('ssbSlidingPlot').setAttribute('transform', 'translate(' + plotX.toFixed(1) + ' 132)');
 
-    // Transition 0 -> 1: baseband M(f) shifts to +/-fc sidebands with half amplitude
     const baseOpacity = 1 - modT;
     $('ssbBasebandGroup').setAttribute('opacity', baseOpacity.toFixed(3));
     $('ssbBasebandGroup').style.display = baseOpacity <= 0.01 ? 'none' : '';
@@ -393,13 +369,11 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     $('ssbPlotNegFc').setAttribute('opacity', modT.toFixed(3));
     $('ssbPlotPosFc').setAttribute('opacity', modT.toFixed(3));
 
-    // Transition 1 -> 2: BPF attenuates upper sidebands (USB), leaving LSB around +fc and -fc
     const usbOpacity = 1 - bpfT;
     $('ssbPlotNegUsb').setAttribute('opacity', usbOpacity.toFixed(3));
     $('ssbPlotPosUsb').setAttribute('opacity', usbOpacity.toFixed(3));
     $('ssbPlotBpfWin').setAttribute('opacity', (bpfT * 0.9).toFixed(3));
 
-    $('ssbProgressSlider').value = Math.round(p * 100);
     $('ssbPlay').textContent = playing ? '⏸ Pause' : '▶ Play';
 
     const stageIdx = p < 0.5 ? 0 : (p < 1.5 ? 1 : 2);
@@ -492,12 +466,6 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
   $('ssbReset').addEventListener('click', () => {
     stopPlay();
     progress = 0;
-    render();
-  });
-
-  $('ssbProgressSlider').addEventListener('input', e => {
-    stopPlay();
-    progress = Number(e.target.value) / 100;
     render();
   });
 
