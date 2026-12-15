@@ -835,10 +835,11 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
             +\frac{A_c}{4}\big[M(f)+M(f+2f_c)\big]H(f+f_c).\]
     </p>
 
-    <p>Then we apply a LPF to obtain \(\frac{A_c}{4}M(f)\left(H(f-f_c)+H(f+f_c)\right).\)</p>
-    <p>If the filter is designed so that the two shifted responses add to a constant over the message band:</p>
-    <div class="eq">\[H(f-f_c)+H(f+f_c)=\text{constant} ,\quad |f|\le W.\]</div>
-    <p>Then the coherent demodulator produces a scaled version of \(M(f)\) at its output.</p>
+    <p>Then we apply a LPF to obtain \[\frac{A_c}{4}M(f)\left(H(f-f_c)+H(f+f_c)\right).\]</p>
+    <div class="eq">
+        If the VSB-AM BPF is designed so that \(H(f-f_c)+H(f+f_c)=\text{constant} ,\quad |f|\le W,\)
+        then the coherent demodulator produces a scaled version of \(M(f)\) at its output.
+    </div>
 </div>
 
 <div class="diagram vsb-demod-interactive" id="vsbDemodDemo">
@@ -914,7 +915,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       <foreignObject x="346" y="23" width="76" height="40">
         <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
              style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px;line-height:1.15">
-          LPF<br/><span style="font-size:10.5px">\([-W, W]\)</span>
+          LPF
         </div>
       </foreignObject>
   
@@ -1791,22 +1792,22 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     const stageIdx = p < 0.5 ? 0 : (p < 1.5 ? 1 : 2);
     const meta = [
       {
-        hdr: 'Before multiplier: X_VSB(f)',
+        hdr: 'X_VSB(f)',
         hdrColor: '#62d99a',
         foot: 'VSB spectrum around ±fc',
-        exp: 'Before the multiplier, the VSB input \\(x_{\\mathrm{VSB}}(t)\\) has its vestigial sideband spectrum centered around \\(-f_c\\) and \\(+f_c\\).'
+        exp: 'The VSB input \\(x_{\\mathrm{VSB}}(t)\\) has its vestigial sideband spectrum centered around \\(-f_c\\) and \\(+f_c\\).'
       },
       {
-        hdr: 'After multiplier: V(f) at 0 & ±2fc',
+        hdr: 'V(f)',
         hdrColor: '#55c8f2',
         foot: 'Baseband around f = 0 plus images at ±2fc',
-        exp: 'Multiplying \\(x_{\\mathrm{VSB}}(t)\\) by \\(\\cos(2\\pi f_c t)\\) shifts components to baseband (\\(f=0\\)) and \\(\\pm 2f_c\\); complementary VSB roll-off restores a flat baseband passband.'
+        exp: 'Multiplying \\(x_{\\mathrm{VSB}}(t)\\) by \\(\\cos(2\\pi f_c t)\\) shifts components to \\(f=0\\) and \\(\\pm 2f_c\\).'
       },
       {
-        hdr: 'After LPF [-W, W]: Baseband M̂(f)',
+        hdr: 'M̂(f)',
         hdrColor: '#62d99a',
-        foot: 'Images at ±2fc removed; baseband [-W, W] kept',
-        exp: 'Passing through the low-pass filter over \\([-W, W]\\) rejects the high-frequency images around \\(\\pm 2f_c\\) and recovers the baseband message spectrum.'
+        foot: 'Images at ±2fc removed; baseband kept',
+        exp: 'Passing through the LPF rejects the high-frequency images and recovers the message signal.'
       }
     ][stageIdx];
 
