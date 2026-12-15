@@ -741,7 +741,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
              -(f_c - W/2)  = 74 + 12 = 86
       ============================================================ -->
       <g id="vsbSlidingPlot" transform="translate(8 138)">
-        <rect x="0" y="0" width="240" height="142" rx="7"
+        <rect x="0" y="0" width="240" height="122" rx="7"
               fill="#05090f" stroke="#263444" stroke-width="1.2"/>
   
         <text id="vsbPlotHeader" x="120" y="12" text-anchor="middle"
@@ -1425,7 +1425,7 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
         hdr: 'M(f)',
         hdrColor: '#cbd5e1',
         foot: 'Rectangular spectrum on [-W, W]',
-        exp: 'Below the input \\(m(t)\\), \\(M(f)\\) is a rectangular spectrum of bandwidth \\(W\\) centered at \\(f=0\\).'
+        exp: '\\(M(f)\\) is a rectangular spectrum of bandwidth \\(W\\) centered at \\(f=0\\).'
       },
       {
         hdr: 'X_DSB(f)',
@@ -1437,7 +1437,7 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
         hdr: 'X_VSB(f)',
         hdrColor: '#62d99a',
         foot: 'After trapezoidal BPF',
-        exp: 'The trapezoidal BPF is flat on \\([f_c, f_c+W]\\) with slanted transitions over \\([f_c - W/2, f_c]\\) and \\([f_c+W, f_c+3W/2]\\).'
+        exp: 'The trapezoidal BPF filters the signal, passing the USB and a vestige of the LSB between \\(f_c- W/2\\) and \\(f_c\\).'
       }
     ][stageIdx];
 
