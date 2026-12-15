@@ -453,11 +453,17 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 
 
 <div class="wd" id="ssbDemo"><div class="cap">Interactive 9.1</div><h3>Compare USB and LSB for a single-tone message</h3>
-    <p class="sub">For \(m(t)=\cos(2\pi f_mt)\), the Hilbert transform is \(\widetilde m(t)=\sin(2\pi f_mt)\). Switch sidebands and adjust the carrier and message frequencies.</p>
-    <div class="ctl">
+<p class="sub">For \(m(t)=\cos(2\pi f_mt)\), compare DSB-SC, USB, and LSB modulation. Adjust the message and carrier frequencies to explore their time-domain waveforms and frequency spectra.</p>
+<div class="ctl">
         <label>Message frequency \(f_m\): <output id="ssbFmVal">1 Hz</output><input id="ssbFm" type="range" min="0.5" max="3" step="0.25" value="1"></label>
         <label>Carrier frequency fc: <output id="ssbFcVal">10 Hz</output><input id="ssbFc" type="range" min="6" max="18" step="1" value="10"></label>
-        <label>Sideband: <select id="ssbSide"><option value="lsb">Lower sideband (LSB)</option><option value="usb">Upper sideband (USB)</option></select></label>
+        <label>Modulation:
+            <select id="ssbSide">
+              <option value="dsb">DSB-SC</option>
+              <option value="lsb" selected>Lower sideband (LSB)</option>
+              <option value="usb">Upper sideband (USB)</option>
+            </select>
+        </label>
     </div>
     <div class="two">
         <div><p class="sub">Time-domain waveform</p>
@@ -534,7 +540,112 @@ function setup(id){const c=$(id),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx
 function plot(ctx,w,h,x0,x1,y0,y1,xlabel,ylabel,xt=8,yt=4){const p={l:76,r:w-22,t:28,b:h-55},X=x=>p.l+(x-x0)/(x1-x0)*(p.r-p.l),Y=y=>p.t+(y1-y)/(y1-y0)*(p.b-p.t);ctx.font='12px Arial';ctx.lineWidth=1;ctx.strokeStyle=C.grid;ctx.fillStyle=C.tick;ctx.textAlign='center';for(let i=0;i<=xt;i++){let x=x0+(x1-x0)*i/xt,px=X(x);ctx.beginPath();ctx.moveTo(px,p.t);ctx.lineTo(px,p.b);ctx.stroke();ctx.fillText(Number(x.toFixed(2)),px,p.b+18);}ctx.textAlign='right';for(let i=0;i<=yt;i++){let y=y0+(y1-y0)*i/yt,py=Y(y);ctx.beginPath();ctx.moveTo(p.l,py);ctx.lineTo(p.r,py);ctx.stroke();ctx.fillText(Number(y.toFixed(2)),p.l-8,py+4);}ctx.strokeStyle=C.axis;ctx.lineWidth=1.4;if(x0<=0&&x1>=0){ctx.beginPath();ctx.moveTo(X(0),p.t);ctx.lineTo(X(0),p.b);ctx.stroke();}if(y0<=0&&y1>=0){ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.r,Y(0));ctx.stroke();}ctx.font='14px Arial';ctx.fillStyle=C.tick;ctx.textAlign='center';ctx.fillText(xlabel,(p.l+p.r)/2,h-9);ctx.save();ctx.translate(19,(p.t+p.b)/2);ctx.rotate(-Math.PI/2);ctx.fillText(ylabel,0,0);ctx.restore();return{X,Y,p};}
 function line(ctx,fn,a,b,n,g,color,width=2.3){ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();for(let i=0;i<=n;i++){let x=a+(b-a)*i/n,y=fn(x);if(i===0)ctx.moveTo(g.X(x),g.Y(y));else ctx.lineTo(g.X(x),g.Y(y));}ctx.stroke();ctx.restore();}
 function read(id,s){$(id).innerHTML=s;}
-function ssbUpdate(){let fm=+$('ssbFm').value,fc=+$('ssbFc').value,side=$('ssbSide').value; $('ssbFmVal').textContent=fm.toFixed(2)+' Hz';$('ssbFcVal').textContent=fc.toFixed(0)+' Hz';let {ctx,w,h}=setup('ssbCanvas'),g=plot(ctx,w,h,0,1,-1.5,1.5,'Time (s)','Amplitude',10,6);const x=t=>Math.cos(TAU*(fc-fm)*t);const y=t=>Math.cos(TAU*(fc+fm)*t);line(ctx,t=>Math.cos(TAU*fm*t),0,1,900,g,C.green,1.8);line(ctx,side==='lsb'?x:y,0,1,1400,g,C.cyan,2.2);let sp=setup('ssbSpectrumCanvas'),sg=plot(sp.ctx,sp.w,sp.h,-fc-4,fc+4,0,1.2,'Frequency (Hz)','Magnitude',8,3);const tones=side==='lsb'?[-fc+fm,fc-fm]:[-fc-fm,fc+fm];tones.forEach(f=>{sp.ctx.strokeStyle=C.cyan;sp.ctx.lineWidth=3;sp.ctx.beginPath();sp.ctx.moveTo(sg.X(f),sg.Y(0));sp.ctx.lineTo(sg.X(f),sg.Y(1));sp.ctx.stroke();sp.ctx.fillStyle=C.tick;sp.ctx.font='12px Arial';sp.ctx.textAlign='center';sp.ctx.fillText(f.toFixed(2),sg.X(f),sg.Y(1)-8);});ctx.font='12px Arial';ctx.fillStyle=C.green;ctx.fillText('Message m(t)',g.p.l+10,g.p.t+16);ctx.fillStyle=C.cyan;ctx.fillText(side==='lsb'?'LSB output':'USB output',g.p.l+10,g.p.t+33);read('ssbRead',`<span>Selected sideband: <b>${side.toUpperCase()}</b></span><span>Output frequency: <b>${(fc+(side==='usb'?fm:-fm)).toFixed(2)} Hz</b></span><span>DSB would use both sidebands</span>`);}
+
+
+function ssbUpdate(){
+  const fm=+$('ssbFm').value;
+  const fc=+$('ssbFc').value;
+  const mode=$('ssbSide').value;
+
+  $('ssbFmVal').textContent=fm.toFixed(2)+' Hz';
+  $('ssbFcVal').textContent=fc.toFixed(0)+' Hz';
+
+  // Message and modulated signals
+  const message=t=>Math.cos(TAU*fm*t);
+
+  const output=t=>{
+    if(mode==='dsb'){
+      return Math.cos(TAU*fm*t)*Math.cos(TAU*fc*t);
+    }
+    return Math.cos(TAU*(fc+(mode==='usb'?fm:-fm))*t);
+  };
+
+  // Fixed time axis: 0 to 1 second, amplitude -1.5 to 1.5
+  const {ctx,w,h}=setup('ssbCanvas');
+  const g=plot(ctx,w,h,0,1,-1.5,1.5,
+    'Time (s)','Amplitude',10,6);
+
+  line(ctx,message,0,1,900,g,C.green,1.8);
+  line(ctx,output,0,1,1600,g,C.cyan,2.2);
+
+  // Plot labels
+  ctx.font='12px Arial';
+  ctx.textAlign='left';
+
+  ctx.fillStyle=C.green;
+  ctx.fillText('Message m(t)',g.p.l+10,g.p.t+16);
+
+  ctx.fillStyle=C.cyan;
+  ctx.fillText(
+    mode==='dsb'?'DSB-SC output':
+    mode==='lsb'?'LSB output':'USB output',
+    g.p.l+10,g.p.t+33
+  );
+
+  // Frequency spectrum: fixed frequency and magnitude axes
+  // Maximum possible sideband frequency = 18 + 3 = 21 Hz.
+  const sp=setup('ssbSpectrumCanvas');
+  const sg=plot(sp.ctx,sp.w,sp.h,-22,22,0,1.2,
+    'Frequency (Hz)','Relative magnitude',8,3);
+
+  // Build the positive and negative frequency components.
+  let tones=[];
+
+  if(mode==='dsb'){
+    tones=[
+      {f:-fc-fm,a:0.5},
+      {f:-fc+fm,a:0.5},
+      {f: fc-fm,a:0.5},
+      {f: fc+fm,a:0.5}
+    ];
+  }else{
+    const f=fc+(mode==='usb'?fm:-fm);
+    tones=[
+      {f:-f,a:1},
+      {f: f,a:1}
+    ];
+  }
+
+  // Draw spectral lines
+  tones.forEach(({f,a})=>{
+    sp.ctx.strokeStyle=C.cyan;
+    sp.ctx.lineWidth=3;
+    sp.ctx.beginPath();
+    sp.ctx.moveTo(sg.X(f),sg.Y(0));
+    sp.ctx.lineTo(sg.X(f),sg.Y(a));
+    sp.ctx.stroke();
+
+    sp.ctx.fillStyle=C.tick;
+    sp.ctx.font='11px Arial';
+    sp.ctx.textAlign='center';
+    sp.ctx.fillText(f.toFixed(2),sg.X(f),sg.Y(a)-8);
+  });
+
+  // Readout
+  let description,frequencies;
+
+  if(mode==='dsb'){
+    description='Both sidebands';
+    frequencies=
+      `${(fc-fm).toFixed(2)} Hz and ${(fc+fm).toFixed(2)} Hz`;
+  }else{
+    description=mode.toUpperCase();
+    frequencies=`${(fc+(mode==='usb'?fm:-fm)).toFixed(2)} Hz`;
+  }
+
+  read('ssbRead',`
+    <span>Modulation: <b>${mode==='dsb'?'DSB-SC':mode.toUpperCase()}</b></span>
+    <span>Message frequency: <b>${fm.toFixed(2)} Hz</b></span>
+    <span>Carrier frequency: <b>${fc.toFixed(2)} Hz</b></span>
+    <span>Sideband frequencies: <b>${frequencies}</b></span>
+    <span>Selected components: <b>${description}</b></span>
+    <span>Spectrum amplitude: <b>${mode==='dsb'?'0.5 per component':'1 per component'}</b></span>
+  `);
+}
+
+
+
+
 function vsbUpdate(){let v=+$('vsbV').value,W=+$('vsbW').value;$('vsbVVal').textContent=v.toFixed(2);$('vsbWVal').textContent=W+' kHz';let {ctx,w,h}=setup('vsbCanvas'),g=plot(ctx,w,h,-W,W,0,1.5,'Baseband frequency f (kHz)','Relative response',8,3);const left=f=>Math.max(0,Math.min(1,(1+f/(W*v))/2));const right=f=>Math.max(0,Math.min(1,1-left(f)));line(ctx,left,-W,W,900,g,C.cyan,2.4);line(ctx,right,-W,W,900,g,C.green,2.4);line(ctx,f=>left(f)+right(f),-W,W,900,g,C.orange,2.8);ctx.font='12px Arial';ctx.textAlign='left';ctx.fillStyle=C.cyan;ctx.fillText('Shifted response 1',g.p.l+10,g.p.t+16);ctx.fillStyle=C.green;ctx.fillText('Shifted response 2',g.p.l+10,g.p.t+33);ctx.fillStyle=C.orange;ctx.fillText('Sum',g.p.l+10,g.p.t+50);read('vsbRead',`<span>Message band: <b>±${W} kHz</b></span><span>Complementary sum: <b>1.00 (normalized)</b></span><span>Interpretation: <b>overlap fills the vestige transition</b></span>`);}
 function amUpdate(){let fc=+$('amFc').value,IF=455,lo=fc+IF,img=fc+2*IF;$('amFcVal').textContent=fc+' kHz';let {ctx,w,h}=setup('amCanvas'),g=plot(ctx,w,h,0,Math.max(1900,img+100),0,1.2,'Frequency (kHz)','Relative level',10,3);function mark(f,label,color,top){ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(g.X(f),g.Y(0));ctx.lineTo(g.X(f),g.Y(1));ctx.stroke();ctx.fillStyle=color;ctx.textAlign='center';ctx.font='13px Arial';ctx.fillText(label,g.X(f),g.Y(top));}mark(fc,'Desired '+fc,C.cyan,1.12);mark(lo,'LO '+lo,C.green,0.96);mark(img,'Image '+img,C.red,1.12);ctx.strokeStyle=C.orange;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(g.X(lo-IF),g.Y(.72));ctx.lineTo(g.X(lo-IF),g.Y(0));ctx.stroke();ctx.setLineDash([]);read('amRead',`<span>Desired carrier: <b>${fc} kHz</b></span><span>Local oscillator: <b>${lo} kHz</b></span><span>IF: <b>${IF} kHz</b></span><span>Image frequency: <b>${img} kHz</b></span><span>Image separation: <b>${2*IF} kHz</b></span>`);}
 ['ssbFm','ssbFc','ssbSide'].forEach(id=>$(id).addEventListener('input',ssbUpdate));['vsbV','vsbW'].forEach(id=>$(id).addEventListener('input',vsbUpdate));$('amFc').addEventListener('input',amUpdate);ssbUpdate();vsbUpdate();amUpdate();
