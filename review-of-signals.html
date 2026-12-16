@@ -604,12 +604,12 @@ x(t)=Ae^{j(2\pi f_0t+\theta)}
 
     <div class="readout small">
       <strong>Real:</strong>
-      <div id="realOut">1.0</div>
+      <div id="realOut"> A cos(&phi) = 1.0</div>
     </div>
 
     <div class="readout small">
       <strong>Imaginary:</strong>
-      <div id="imagOut">0.0</div>
+      <div id="imagOut">A sin(&phi) = 0.0</div>
     </div>
 
   </div>
@@ -980,11 +980,9 @@ const cy = h / 2;
 // Original axis scale
 const scalePx = Math.min((w-110)/7,(h-90)/7);
 
-// Enlarged scale for the unit circle and phasor
-const circleScale = scalePx * 1.7;
+const X = x => cx + x * scalePx;
+const Y = y => cy - y * scalePx;
 
-const X = x => cx + x * circleScale;
-const Y = y => cy - y * circleScale;
 
 // ----------------------------------------
 // Background
@@ -1004,15 +1002,15 @@ ctx.lineWidth = 1;
 
 for(let k=-3;k<=3;k++){
 
-  ctx.beginPath();
-  ctx.moveTo(cx + k * scalePx,15);
-  ctx.lineTo(cx + k * scalePx,h-35);
-  ctx.stroke();
+ctx.beginPath();
+ctx.moveTo(X(k),15);
+ctx.lineTo(X(k),h-35);
+ctx.stroke();
 
-  ctx.beginPath();
-  ctx.moveTo(35,cy - k * scalePx);
-  ctx.lineTo(w-20,cy - k * scalePx);
-  ctx.stroke();
+ctx.beginPath();
+ctx.moveTo(35,Y(k));
+ctx.lineTo(w-20,Y(k));
+ctx.stroke();
 }
 
 // ----------------------------------------
@@ -1053,17 +1051,8 @@ ctx.textAlign = 'center';
 
 for(let k=-3;k<=3;k++){
 
-  ctx.fillText(
-    k.toString(),
-    cx + k * scalePx,
-    cy+16
-  );
-
-  ctx.fillText(
-    k.toString(),
-    cx-10,
-    cy - k * scalePx + 4
-  );
+ctx.fillText(k.toString(),X(k),cy+16);
+ctx.fillText(k.toString(),cx-10,Y(k)+4);
 }
 
 // ----------------------------------------
