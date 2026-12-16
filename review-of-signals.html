@@ -410,7 +410,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <div class="callout">
 <h3>Example: Combining signal operations</h3>
 <p>Consider \(x(t)=2\Pi\!\left(\frac{t-1}{2}\right)\). Starting from the unit rectangular pulse \(\Pi(t)\), the signal is shifted right by 1, expanded in time by a factor of 2, and scaled in amplitude by 2.</p>
-<div class="eq-box">\[x(t)=\begin{cases}2,&amp;0\leq t\leq 2\\0,&amp;\text{otherwise}\end{cases}\]</div>
+\[x(t)=\begin{cases}2,&amp;0\leq t\leq 2\\0,&amp;\text{otherwise}\end{cases}\]
 <p>The pulse therefore has height 2, width 2, and is centered at \(t=1\).</p>
 </div>
 </section><section id="classification"><h2 id="classification"><small>4</small>Classification of signals</h2>
@@ -995,21 +995,6 @@ ctx.fillText(k.toString(),X(k),cy+16);
 ctx.fillText(k.toString(),cx-10,Y(k)+4);
 }
 
-// ----------------------------------------
-// Draw the rotating circle
-// ----------------------------------------
-
-if(A>0){
-
-  ctx.beginPath();
-  ctx.arc(cx,cy,A*circleScale,0,2*Math.PI);
-
-  ctx.strokeStyle = 'rgba(243,180,95,0.45)';
-  ctx.lineWidth = 1.8;
-  ctx.setLineDash([5,5]);
-  ctx.stroke();
-  ctx.setLineDash([]);
-}
 
 // ----------------------------------------
 // Draw the rotating phasor
