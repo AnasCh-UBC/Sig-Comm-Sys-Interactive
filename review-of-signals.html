@@ -275,7 +275,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
   These elementary signals are useful building blocks for describing and analyzing communication systems.
 </p>
 <div class="demo-card">
-<div class="cap">Interactive 2.1</div><h3>explore important signals</h3>
+<div class="cap">Interactive 2.1</div><h3>Explore important signals</h3>
 <div class="demo-controls">
 <label>
       Choose a signal
@@ -396,7 +396,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 </div>
 </div>
 <div class="demo-card">
-<div class="cap">Interactive 2.3</div><h3>transform a signal</h3>
+<div class="cap">Interactive 2.3</div><h3>Transform a signal</h3>
 <div class="demo-controls">
 <label>Time shift \(t_0\) <input id="shift" max="2" min="-2" step="0.1" type="range" value="0.8"/><output id="shiftOut">0.8</output></label>
 <label>Time scale \(a\) <input id="scale" max="2" min="-2" step="0.1" type="range" value="1"/><output id="scaleOut">1.0</output></label>
@@ -407,8 +407,8 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <div class="readout"><span id="transformFormula">\(y(t)=A x(a(t-t_0))\)</span><span id="transformDescription">Positive shift: delayed to the right.</span></div>
 <p class="demo-note">The reference signal is \(x(t)=t\) for \(0 \lt t \lt 1\), and zero otherwise. The transformed signal is \(y(t)=A\,x(a(t-t_0))\). Negative \(a\) produces time reversal as well as scaling.</p>
 </div>
-<div class="card">
-<h3>Worked example: combining signal operations</h3>
+<div class="callout">
+<h3>Example: Combining signal operations</h3>
 <p>Consider \(x(t)=2\Pi\!\left(\frac{t-1}{2}\right)\). Starting from the unit rectangular pulse \(\Pi(t)\), the signal is shifted right by 1, expanded in time by a factor of 2, and scaled in amplitude by 2.</p>
 <div class="eq-box">\[x(t)=\begin{cases}2,&amp;0\leq t\leq 2\\0,&amp;\text{otherwise}\end{cases}\]</div>
 <p>The pulse therefore has height 2, width 2, and is centered at \(t=1\).</p>
@@ -416,7 +416,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 </section><section id="classification"><h2 id="classification"><small>4</small>Classification of signals</h2>
 <p class="sub">Signals can be classified according to their independent variable, predictability, periodicity, time support, symmetry, and energy or power.</p>
 <div class="demo-card" id="classificationExplorer">
-<div class="cap">Interactive 2.4</div><h3>classification of signals</h3>
+<div class="cap">Interactive 2.4</div><h3>Classification of signals</h3>
 <div class="demo-controls">
 <label>
       Signal property
@@ -434,7 +434,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 </div>
 <!--even/odd demo-->
 <div class="demo-card" id="symDecompDemo">
-<div class="cap">Interactive 2.5</div><h3>even and odd decomposition</h3>
+<div class="cap">Interactive 2.5</div><h3>Even and odd decomposition</h3>
 <div class="demo-controls">
 <label>Example signal
       <select id="symDecompType">
@@ -505,7 +505,7 @@ x(t)=Ae^{j(2\pi f_0t+\theta)}
 </div>
 </div>
 <div class="demo-card">
-<div class="cap">Interactive 2.6</div><h3>complex number and rotating phasor</h3>
+<div class="cap">Interactive 2.6</div><h3>Complex number and rotating phasor</h3>
 <div class="demo-controls">
 <label>
       Magnitude \(A\):
