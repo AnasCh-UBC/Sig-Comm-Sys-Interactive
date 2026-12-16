@@ -977,9 +977,13 @@ const mag = Math.hypot(real,imag);
 const cx = w / 2;
 const cy = h / 2;
 
-// Original axis scale
+// Use more of the available canvas height
 const axisLimit = 3.5;
-const scalePx = Math.min((w-110)/(2*axisLimit),(h-90)/(2*axisLimit));
+const scaleX = (w-110)/(2*axisLimit);
+const scaleY = (h-30)/(2*axisLimit);
+
+// Keep the complex plane circular
+const scalePx = Math.min(scaleX,scaleY);
 const circleScale = scalePx;
 
 const X = x => cx + x * scalePx;
@@ -1027,8 +1031,8 @@ ctx.beginPath();
 ctx.moveTo(30,cy);
 ctx.lineTo(w-20,cy);
 
-ctx.moveTo(cx,15);
-ctx.lineTo(cx,h-25);
+ctx.moveTo(cx,5);
+ctx.lineTo(cx,h-5);
 
 ctx.stroke();
 
