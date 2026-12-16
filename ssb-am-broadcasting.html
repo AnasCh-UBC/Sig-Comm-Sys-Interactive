@@ -2761,7 +2761,7 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     const stageIdx = p < 0.5 ? 0 : (p < 1.5 ? 1 : 2);
     const meta = [
       {
-        hdr: 'Mono Baseband — sum signal (0–15 kHz)',
+        hdr: 'Mono Baseband — s(t) (0–15 kHz)',
         hdrColor: '#bae6fd',
         foot: 'Occupies 0–15 kHz for backward-compatible mono reception',
         exp: 'Left and right signals \\(m_l(t)\\) and \\(m_r(t)\\) form the \\(0\\text{–}15\\text{ kHz}\\) mono baseband spectrum (compatible with mono FM receivers).'
@@ -2773,7 +2773,7 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
         exp: 'A \\(19\\text{ kHz}\\) pilot tone is inserted above the \\(15\\text{ kHz}\\) mono band and fed to a frequency doubler to generate a coherent \\(38\\text{ kHz}\\) subcarrier.'
       },
       {
-        hdr: 'The difference, AM modulated to 38 kHz is added',
+        hdr: 'difference d(t), AM modulated to 38 kHz is added',
         hdrColor: '#6ee7b7',
         foot: 'Difference signal is DSB–SC AM modulated onto a 38 kHz carrier and added to the rest',
         exp: 'The resulting signal spans 0–53 kHz and combines \\(s(t)\\), the \\(19\\text{ kHz}\\) pilot, and \\(d(t)\\) shifted to 38 kHz. It is sent to the FM modulator.'
