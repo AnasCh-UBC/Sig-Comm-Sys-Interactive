@@ -1024,11 +1024,12 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
             <li>and then demodulates the message from the IF to baseband.</li>
         </ul>        
     </div>
-    <p class="sub">Why is reception done in two steps?</p>
-    <p>This allows the receiver to use a single demodulator for all AM channels. 
+
+    <div class="callout"><h3>Why is reception done in two steps?</h3>
+        This allows the receiver to use a single demodulator for all AM channels. 
         The demodulator always demodulators from IF to baseband, regardless of the frequency of the selected AM channel. 
-    The first step takes care of shifting the selected AM channel to the IF.
-    </p>
+        The first step takes care of shifting the selected AM channel to the IF.
+    </div>
 
     <div class="diagram">
         <svg class="mod" viewBox="0 2 680 140"
@@ -1069,10 +1070,10 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
                 stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
       
           <!-- Carrier frequency label fc above mixer -->
-          <foreignObject x="228" y="4" width="44" height="22">
+          <foreignObject x="196" y="4" width="44" height="22">
             <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
                  style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
-              \(f_c\)
+              centered at \(f_c\)
             </div>
           </foreignObject>
       
@@ -1148,6 +1149,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
         </svg>
       </div>
 
+    
     <p>The RF amplifier selects the desired station and rejects the image channel. The mixer shifts the desired station to the fixed IF, where a fixed IF amplifier provides most of the channel selectivity. An envelope detector then recovers the audio message.</p>
     <div class="card"><h3>Superheterodyne frequency relationships</h3><div class="eq">\[f_{IF}=455\text{ kHz},\qquad f_{LO}=f_c+f_{IF},\qquad f'_c=f_{LO}+f_{IF}=f_c+2f_{IF}.\]</div><p>The image frequency is separated from the desired carrier by \(2f_{IF}\). The RF filter must reject this image before mixing, because it would otherwise also translate to the same IF.</p></div>
     <div class="wd" id="amDemo"><div class="cap">Interactive 9.3</div><h3>Calculate the local oscillator and image frequencies</h3><p class="sub">Tune the receiver to a station in the AM broadcast band. The IF is fixed at 455 kHz.</p><div class="ctl"><label>Desired station carrier fc (kHz): <output id="amFcVal">740 kHz</output><input id="amFc" type="range" min="535" max="1605" step="5" value="740"></label></div><canvas id="amCanvas" width="900" height="290"></canvas><div class="readout" id="amRead"></div></div>
