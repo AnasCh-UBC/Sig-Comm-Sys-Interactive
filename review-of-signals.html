@@ -995,6 +995,22 @@ ctx.fillText(k.toString(),X(k),cy+16);
 ctx.fillText(k.toString(),cx-10,Y(k)+4);
 }
 
+// ----------------------------------------
+// Draw the rotating circle
+// ----------------------------------------
+// ----------------------------------------
+// Draw the magnitude circle (radius = A)
+// ----------------------------------------
+
+if (A > 0) {
+  ctx.beginPath();
+  ctx.arc(cx, cy, A * scalePx, 0, 2 * Math.PI);
+  ctx.strokeStyle = 'rgba(243,180,95,0.65)';
+  ctx.lineWidth = 1.8;
+  ctx.setLineDash([5, 5]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
 
 // ----------------------------------------
 // Draw the rotating phasor
@@ -1082,13 +1098,12 @@ ctx.fillText(`Im = ${imag.toFixed(2)}`,cx+12,py-8);
 // Angle arc
 // ----------------------------------------
 
-if(A>0){
-
+if (A > 0 && Math.abs(theta) > 0.01) {
   ctx.beginPath();
   ctx.arc(
     cx,
     cy,
-    Math.min(35,A*circleScale*0.3),
+    25,
     0,
     -theta,
     theta > 0
