@@ -462,7 +462,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 
   <canvas id="symDecompCanvas"
           class="demo-canvas"
-          width="1100" height="480"
+          width="1100" height="420"
           aria-label="Animated even and odd signal decomposition">
   </canvas>
 
@@ -601,7 +601,7 @@ x(t)=Ae^{j(2\pi f_0t+\theta)}
       <strong>Inst. phase (rad):</strong>
       <div id="complexPhase">0.0</div>
     </div>
-    
+
     <div class="readout small">
       <strong>Real:</strong>
       <div id="realOut">1.0</div>
@@ -612,15 +612,7 @@ x(t)=Ae^{j(2\pi f_0t+\theta)}
       <div id="imagOut">0.0</div>
     </div>
 
-    
-
   </div>
-
-  <p class="demo-note">
-    The complex-plane plot shows the rotating phasor.
-    The time-domain plot shows its real and imaginary projections:
-    cosine and sine, respectively.
-  </p>
 
 </div>
 
@@ -958,14 +950,14 @@ let complexLastTime = null;
 // ------------------------------------------
 // Draw the complex plane and rotating phasor
 // ------------------------------------------
-
 function drawComplex() {
 
-  const c = document.getElementById('complexPlot');
-  if (!c || !complexMagnitude || !complexFrequency || !complexPhaseShift) return;
-  const {ctx,w,h} = setupCanvas(c);
+const c = document.getElementById('complexPlot');
+if (!c || !complexMagnitude || !complexFrequency || !complexPhaseShift) return;
 
-  const A = +complexMagnitude.value;
+const {ctx,w,h} = setupCanvas(c);
+
+const A = +complexMagnitude.value;
 const f = +complexFrequency.value;
 const phi = +complexPhaseShift.value;
 
@@ -978,227 +970,248 @@ complexPhase.textContent = `${theta.toFixed(2)} rad`;
 const real = A * Math.cos(theta);
 const imag = A * Math.sin(theta);
 
-  // Magnitude and phase
-  const mag = Math.hypot(real,imag);
+// Magnitude and phase
+const mag = Math.hypot(real,imag);
 
-  // Canvas coordinates
-  const cx = w / 2;
-  const cy = h / 2;
+// Canvas coordinates
+const cx = w / 2;
+const cy = h / 2;
 
-  const scalePx = Math.min((w-110)/7,(h-90)/7);
+// Original axis scale
+const scalePx = Math.min((w-110)/7,(h-90)/7);
 
-  const X = x => cx + x * scalePx;
-  const Y = y => cy - y * scalePx;
+// Enlarged scale for the unit circle and phasor
+const circleScale = scalePx * 1.7;
 
-  // ----------------------------------------
-  // Background
-  // ----------------------------------------
+const X = x => cx + x * circleScale;
+const Y = y => cy - y * circleScale;
 
-  ctx.clearRect(0,0,w,h);
+// ----------------------------------------
+// Background
+// ----------------------------------------
 
-  ctx.fillStyle = C.background;
-  ctx.fillRect(0,0,w,h);
+ctx.clearRect(0,0,w,h);
 
-  // ----------------------------------------
-  // Grid
-  // ----------------------------------------
+ctx.fillStyle = C.background;
+ctx.fillRect(0,0,w,h);
 
-  ctx.strokeStyle = C.grid;
-  ctx.lineWidth = 1;
+// ----------------------------------------
+// Grid (original axis dimensions)
+// ----------------------------------------
 
-  for(let k=-3;k<=3;k++){
+ctx.strokeStyle = C.grid;
+ctx.lineWidth = 1;
 
-    ctx.beginPath();
-    ctx.moveTo(X(k),15);
-    ctx.lineTo(X(k),h-35);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(35,Y(k));
-    ctx.lineTo(w-20,Y(k));
-    ctx.stroke();
-  }
-
-  // ----------------------------------------
-  // Real and imaginary axes
-  // ----------------------------------------
-
-  ctx.strokeStyle = C.axis;
-  ctx.lineWidth = 1.5;
+for(let k=-3;k<=3;k++){
 
   ctx.beginPath();
-
-  ctx.moveTo(30,cy);
-  ctx.lineTo(w-20,cy);
-
-  ctx.moveTo(cx,15);
-  ctx.lineTo(cx,h-25);
-
+  ctx.moveTo(cx + k * scalePx,15);
+  ctx.lineTo(cx + k * scalePx,h-35);
   ctx.stroke();
 
-  // Axis labels
-  ctx.fillStyle = C.text;
-  ctx.font = '13px system-ui';
-
-  ctx.textAlign = 'right';
-  ctx.fillText('Real',w-25,cy-10);
-
-  ctx.textAlign = 'left';
-  ctx.fillText('Imaginary',cx+10,22);
-
-  // ----------------------------------------
-  // Tick labels
-  // ----------------------------------------
-
-  ctx.fillStyle = C.muted;
-  ctx.font = '11px system-ui';
-
-  ctx.textAlign = 'center';
-
-  for(let k=-3;k<=3;k++){
-    ctx.fillText(k.toString(),X(k),cy+16);
-    ctx.fillText(k.toString(),cx-10,Y(k)+4);
-  }
-
-  // ----------------------------------------
-  // Draw the rotating circle
-  // ----------------------------------------
-
-  if(A>0){
-
-    ctx.beginPath();
-    ctx.arc(cx,cy,A*scalePx,0,2*Math.PI);
-
-    ctx.strokeStyle = 'rgba(243,180,95,0.35)';
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([5,5]);
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
-
-  // ----------------------------------------
-  // Draw the rotating phasor
-  // ----------------------------------------
-
-  const px = X(real);
-  const py = Y(imag);
-
-  // Phasor vector
   ctx.beginPath();
-  ctx.moveTo(cx,cy);
-  ctx.lineTo(px,py);
+  ctx.moveTo(35,cy - k * scalePx);
+  ctx.lineTo(w-20,cy - k * scalePx);
+  ctx.stroke();
+}
+
+// ----------------------------------------
+// Real and imaginary axes
+// ----------------------------------------
+
+ctx.strokeStyle = C.axis;
+ctx.lineWidth = 1.5;
+
+ctx.beginPath();
+
+ctx.moveTo(30,cy);
+ctx.lineTo(w-20,cy);
+
+ctx.moveTo(cx,15);
+ctx.lineTo(cx,h-25);
+
+ctx.stroke();
+
+// Axis labels
+ctx.fillStyle = C.text;
+ctx.font = '13px system-ui';
+
+ctx.textAlign = 'right';
+ctx.fillText('Real',w-25,cy-10);
+
+ctx.textAlign = 'left';
+ctx.fillText('Imaginary',cx+10,22);
+
+// ----------------------------------------
+// Tick labels (original axis scale)
+// ----------------------------------------
+
+ctx.fillStyle = C.muted;
+ctx.font = '11px system-ui';
+
+ctx.textAlign = 'center';
+
+for(let k=-3;k<=3;k++){
+
+  ctx.fillText(
+    k.toString(),
+    cx + k * scalePx,
+    cy+16
+  );
+
+  ctx.fillText(
+    k.toString(),
+    cx-10,
+    cy - k * scalePx + 4
+  );
+}
+
+// ----------------------------------------
+// Draw the rotating circle
+// ----------------------------------------
+
+if(A>0){
+
+  ctx.beginPath();
+  ctx.arc(cx,cy,A*circleScale,0,2*Math.PI);
+
+  ctx.strokeStyle = 'rgba(243,180,95,0.45)';
+  ctx.lineWidth = 1.8;
+  ctx.setLineDash([5,5]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+// ----------------------------------------
+// Draw the rotating phasor
+// ----------------------------------------
+
+const px = X(real);
+const py = Y(imag);
+
+// Phasor vector
+ctx.beginPath();
+ctx.moveTo(cx,cy);
+ctx.lineTo(px,py);
+
+ctx.strokeStyle = C.orange;
+ctx.lineWidth = 3;
+ctx.stroke();
+
+// Arrowhead
+const angle = Math.atan2(py-cy,px-cx);
+const arrowSize = 10;
+
+ctx.beginPath();
+
+ctx.moveTo(px,py);
+
+ctx.lineTo(
+  px-arrowSize*Math.cos(angle-Math.PI/6),
+  py-arrowSize*Math.sin(angle-Math.PI/6)
+);
+
+ctx.lineTo(
+  px-arrowSize*Math.cos(angle+Math.PI/6),
+  py-arrowSize*Math.sin(angle+Math.PI/6)
+);
+
+ctx.closePath();
+
+ctx.fillStyle = C.orange;
+ctx.fill();
+
+// Rotating point
+ctx.beginPath();
+ctx.arc(px,py,5,0,2*Math.PI);
+ctx.fillStyle = C.orange;
+ctx.fill();
+
+// ----------------------------------------
+// Projection lines
+// ----------------------------------------
+
+ctx.setLineDash([4,4]);
+ctx.lineWidth = 1.5;
+
+// Real projection
+ctx.strokeStyle = C.cyan;
+ctx.beginPath();
+ctx.moveTo(px,py);
+ctx.lineTo(px,cy);
+ctx.stroke();
+
+// Imaginary projection
+ctx.strokeStyle = C.green;
+ctx.beginPath();
+ctx.moveTo(px,py);
+ctx.lineTo(cx,py);
+ctx.stroke();
+
+ctx.setLineDash([]);
+
+// ----------------------------------------
+// Labels for projections
+// ----------------------------------------
+
+ctx.font = '12px system-ui';
+
+ctx.fillStyle = C.cyan;
+ctx.textAlign = 'center';
+ctx.fillText(`Re = ${real.toFixed(2)}`,px,cy+30);
+
+ctx.fillStyle = C.green;
+ctx.textAlign = 'left';
+ctx.fillText(`Im = ${imag.toFixed(2)}`,cx+12,py-8);
+
+// ----------------------------------------
+// Angle arc
+// ----------------------------------------
+
+if(A>0){
+
+  ctx.beginPath();
+  ctx.arc(
+    cx,
+    cy,
+    Math.min(35,A*circleScale*0.3),
+    0,
+    -theta,
+    theta > 0
+  );
 
   ctx.strokeStyle = C.orange;
-  ctx.lineWidth = 3;
+  ctx.lineWidth = 1.8;
   ctx.stroke();
+}
 
-  // Arrowhead
-  const angle = Math.atan2(py-cy,px-cx);
-  const arrowSize = 10;
+// ----------------------------------------
+// Update numerical readouts
+// ----------------------------------------
 
-  ctx.beginPath();
+document.getElementById('realOut').textContent =
+  real.toFixed(1);
 
-  ctx.moveTo(px,py);
+document.getElementById('imagOut').textContent =
+  imag.toFixed(1);
 
-  ctx.lineTo(
-    px-arrowSize*Math.cos(angle-Math.PI/6),
-    py-arrowSize*Math.sin(angle-Math.PI/6)
-  );
+document.getElementById('complexMag').textContent =
+  mag.toFixed(1);
 
-  ctx.lineTo(
-    px-arrowSize*Math.cos(angle+Math.PI/6),
-    py-arrowSize*Math.sin(angle+Math.PI/6)
-  );
+complexPhase.textContent = `${theta.toFixed(1)} rad`;
 
-  ctx.closePath();
+document.getElementById('complexPolar').textContent =
+  `z(t) = ${A.toFixed(1)} ∠ ${theta.toFixed(1)} rad`;
 
-  ctx.fillStyle = C.orange;
-  ctx.fill();
+// Control readouts
+document.getElementById('complexMagnitudeOut').textContent =
+  A.toFixed(1);
 
-  // Rotating point
-  ctx.beginPath();
-  ctx.arc(px,py,5,0,2*Math.PI);
-  ctx.fillStyle = C.orange;
-  ctx.fill();
+document.getElementById('complexFrequencyOut').textContent =
+  f.toFixed(1);
 
-  // ----------------------------------------
-  // Projection lines
-  // ----------------------------------------
-
-  ctx.setLineDash([4,4]);
-  ctx.lineWidth = 1.5;
-
-  // Real projection
-  ctx.strokeStyle = C.cyan;
-  ctx.beginPath();
-  ctx.moveTo(px,py);
-  ctx.lineTo(px,cy);
-  ctx.stroke();
-
-  // Imaginary projection
-  ctx.strokeStyle = C.green;
-  ctx.beginPath();
-  ctx.moveTo(px,py);
-  ctx.lineTo(cx,py);
-  ctx.stroke();
-
-  ctx.setLineDash([]);
-
-  // ----------------------------------------
-  // Labels for projections
-  // ----------------------------------------
-
-  ctx.font = '12px system-ui';
-
-  ctx.fillStyle = C.cyan;
-  ctx.textAlign = 'center';
-  ctx.fillText(`Re = ${real.toFixed(2)}`,px,cy+30);
-
-  ctx.fillStyle = C.green;
-  ctx.textAlign = 'left';
-  ctx.fillText(`Im = ${imag.toFixed(2)}`,cx+12,py-8);
-
-  // ----------------------------------------
-  // Angle arc
-  // ----------------------------------------
-
-  if(A>0){
-
-    ctx.beginPath();
-    ctx.arc(cx, cy, Math.min(35, A * scalePx * 0.3), 0, -theta, theta > 0);
-
-    ctx.strokeStyle = C.orange;
-    ctx.lineWidth = 1.8;
-    ctx.stroke();
-  }
-
-  // ----------------------------------------
-  // Update numerical readouts
-  // ----------------------------------------
-
-  document.getElementById('realOut').textContent =
-    real.toFixed(1);
-
-  document.getElementById('imagOut').textContent =
-    imag.toFixed(1);
-
-  document.getElementById('complexMag').textContent =
-    mag.toFixed(1);
-
-  complexPhase.textContent = `${theta.toFixed(1)} rad`;
-
-  document.getElementById('complexPolar').textContent =
-    `z(t) = ${A.toFixed(1)} ∠ ${theta.toFixed(1)} rad`;
-
-  // Control readouts
-  document.getElementById('complexMagnitudeOut').textContent =
-    A.toFixed(1);
-
-  document.getElementById('complexFrequencyOut').textContent =
-    f.toFixed(1);
-
-  complexPhaseShiftOut.textContent =
-    (+complexPhaseShift.value).toFixed(1);
+complexPhaseShiftOut.textContent =
+  (+complexPhaseShift.value).toFixed(1);
 }
 
 
@@ -1234,25 +1247,25 @@ complexRaf = requestAnimationFrame(animateComplex);
 
 function toggleComplexAnimation(){
 
-  complexPlaying=!complexPlaying;
+complexPlaying = !complexPlaying;
 
-  if(complexPlaying){
+if(complexPlaying){
 
-    complexLastTime=null;
+  complexLastTime = null;
 
-    complexPlay.textContent='Pause';
+  complexPlay.textContent = 'Pause';
 
-    complexRaf=requestAnimationFrame(animateComplex);
+  complexRaf = requestAnimationFrame(animateComplex);
 
-  }else{
+}else{
 
-    if(complexRaf!==null){
-      cancelAnimationFrame(complexRaf);
-      complexRaf=null;
-    }
-
-    complexPlay.textContent='Resume animation';
+  if(complexRaf !== null){
+    cancelAnimationFrame(complexRaf);
+    complexRaf = null;
   }
+
+  complexPlay.textContent = 'Resume animation';
+}
 }
 
 
@@ -1261,12 +1274,12 @@ function toggleComplexAnimation(){
 // ------------------------------------------
 
 [
-  complexMagnitude,
-  complexFrequency,
-  complexPhaseShift
+complexMagnitude,
+complexFrequency,
+complexPhaseShift
 ].forEach(control=>{
 
-  control.addEventListener('input',drawComplex);
+control.addEventListener('input',drawComplex);
 
 });
 
@@ -1275,11 +1288,13 @@ complexPlay.addEventListener('click', () => {
 complexPlaying = !complexPlaying;
 
 if (complexPlaying) {
+
   complexPlay.textContent = 'Pause';
   complexLastTime = null;
   complexRaf = requestAnimationFrame(animateComplex);
 
 } else {
+
   complexPlay.textContent = 'Run';
 
   if (complexRaf !== null) {
@@ -1292,11 +1307,16 @@ if (complexPlaying) {
 }
 });
 
+
 // ------------------------------------------
 // Initialize
 // ------------------------------------------
 
 drawComplex();
+
+
+
+
 
   
   document.querySelectorAll('[data-quiz]').forEach(card=>{
@@ -2185,8 +2205,8 @@ function draw() {
       a
     );
 
-    operationTag('+', laneCenter, componentCenter1 - 25, a);
-    operationTag('÷ 2', laneCenter, componentCenter1 + 25, a);
+    operationTag('+ and ÷ 2', laneCenter, componentCenter1 - 25, a);
+    //operationTag('', laneCenter, componentCenter1 + 25, a);
   }
 
   if (progress > 0.40) {
@@ -2238,8 +2258,8 @@ function draw() {
       a
     );
 
-    operationTag('−', laneCenter, componentCenter2 - 25, a);
-    operationTag('÷ 2', laneCenter, componentCenter2 + 25, a);
+    //operationTag('−', laneCenter, componentCenter2 - 25, a);
+    operationTag('- and ÷ 2', laneCenter, componentCenter2 + 25, a);
   }
 
   if (progress > 0.70) {
