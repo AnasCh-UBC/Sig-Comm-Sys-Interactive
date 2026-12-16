@@ -1180,6 +1180,18 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
             <clipPath id="imgPlotClip">
               <rect x="8" y="16" width="604" height="108" rx="5"/>
             </clipPath>
+      
+            <!-- Vertical stripes for the desired channel -->
+            <pattern id="vStripesDesired" width="4" height="8" patternUnits="userSpaceOnUse">
+              <rect width="4" height="8" fill="#38bdf8" fill-opacity=".14"/>
+              <line x1="2" y1="0" x2="2" y2="8" stroke="#7dd3fc" stroke-width="1.4"/>
+            </pattern>
+      
+            <!-- Horizontal stripes for the image channel -->
+            <pattern id="hStripesImage" width="8" height="4" patternUnits="userSpaceOnUse">
+              <rect width="8" height="4" fill="#f59e0b" fill-opacity=".14"/>
+              <line x1="0" y1="2" x2="8" y2="2" stroke="#fbbf24" stroke-width="1.4"/>
+            </pattern>
           </defs>
       
           <!-- Main dark spectrum card (height = 178) -->
@@ -1189,7 +1201,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
           <!-- Top status header -->
           <text id="imgPlotHeader" x="310" y="15" text-anchor="middle"
                 fill="#cbd5e1" font-size="9.5" font-weight="600">
-            Stage 0: Input Spectrum — Desired f_c &amp; Image f'_c
+            Stage 0: Input Spectrum — Desired f_c (Vertical Stripes) &amp; Image f'_c (Horizontal Stripes)
           </text>
       
           <g clip-path="url(#imgPlotClip)">
@@ -1213,84 +1225,92 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
               <path d="M466 44V114"/>
             </g>
       
-            <!-- RF Amp. bandpass filter passbands (dashed red boxes around -f_c [x=194] and +f_c [x=426]) -->
+            <!-- RF Amp. bandpass filter passbands (dashed boxes around -f_c [x=194] and +f_c [x=426]) -->
             <g id="imgRfFilterGroup" opacity="0">
-              <rect x="174" y="34" width="40" height="72" fill="#ef4444" fill-opacity=".08"
-                    stroke="#f87171" stroke-width="1.2" stroke-dasharray="4 2.5"/>
-              <text x="194" y="30" text-anchor="middle" fill="#f87171" font-size="8" font-weight="600">RF Amp.</text>
+              <rect x="174" y="34" width="40" height="72" fill="#38bdf8" fill-opacity=".06"
+                    stroke="#7dd3fc" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+              <text x="194" y="30" text-anchor="middle" fill="#7dd3fc" font-size="8" font-weight="600">RF Amp.</text>
       
-              <rect x="406" y="34" width="40" height="72" fill="#ef4444" fill-opacity=".08"
-                    stroke="#f87171" stroke-width="1.2" stroke-dasharray="4 2.5"/>
-              <text x="426" y="30" text-anchor="middle" fill="#f87171" font-size="8" font-weight="600">RF Amp.</text>
+              <rect x="406" y="34" width="40" height="72" fill="#38bdf8" fill-opacity=".06"
+                    stroke="#7dd3fc" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+              <text x="426" y="30" text-anchor="middle" fill="#7dd3fc" font-size="8" font-weight="600">RF Amp.</text>
             </g>
       
             <!-- ================= MOVING SPECTRUM GROUP =================
-                 Initial positions (f = 0 at x = 310):
-                   -f'_c     -> x = 84   (red image channel, 77..91)
-                   -f_LO      -> x = 154
-                   -f_c       -> x = 194  (green desired channel, 187..201)
-                   -f_IF      -> x = 224
-                   +f_IF      -> x = 396
-                   +f_c       -> x = 426  (green desired channel, 419..433)
-                   +f_LO      -> x = 466
-                   +f'_c      -> x = 536  (red image channel, 529..543)
-      
-                 Here f_LO > f_c (high-side LO), so f_c - f_LO = -f_IF and f'_c - f_LO = +f_IF:
-                   On f > 0 side (moves left by 426 - 224 = 202px):
-                     +f_c (426)  shifts to -f_IF (224)!
-                     +f'_c (536) shifts to +f_IF (396)!  (536 - 140 = 396; desired moves -202px, image moves -140px)
-                   On f < 0 side (opposite direction: moves right):
-                     -f_c (194)  shifts to +f_IF (396) (+202px)!
-                     -f'_c (84)  shifts to -f_IF (224) (+140px)!
+                 Every channel (blue adjacent channels + desired + image) shifts rigidly by the SAME frequency offset!
+                   f > 0 side shifts left by 202px:
+                     +f_c (426)  -> -f_IF (224)
+                     +f'_c (536) -> +f_IF (396)   (536 - 140 = 396; to keep equal shift across all f>0 channels,
+                     set +f'_c initial x so +f'_c - 202 = +f_IF [396], i.e., +f'_c starts at x = 598 or shift all by -171px:
+                     Wait: if all f > 0 channels shift by the EXACT SAME dxPos, let's place +f_c at x=426 and +f'_c at x=598
+                     so shifting BOTH left by 202px lands +f_c at -f_IF (224) and +f'_c at +f_IF (396)!)
+                     Let's check exact coordinates:
+                       f = 0      -> x = 310
+                       -f_IF      -> x = 224  (dx from 0 = -86)
+                       +f_IF      -> x = 396  (dx from 0 = +86)
+                       +f_c       -> x = 426  (shifts left by 202px -> 224 = -f_IF)
+                       +f'_c      -> x = 598  (shifts left by 202px -> 396 = +f_IF)
+                       -f_c       -> x = 194  (shifts right by 202px -> 396 = +f_IF)
+                       -f'_c      -> x = 22   (shifts right by 202px -> 224 = -f_IF)
+                 Every single blue, desired, and image channel on f > 0 moves by the exact same -202px,
+                 and every single channel on f < 0 moves by the exact same +202px!
             ============================================================ -->
             <g id="imgSpectrumGroup">
-              <!-- Negative-frequency channels (-f'_c at 84, -f_c at 194) -->
+              <!-- Negative-frequency bank: ALL channels move together by +202px -->
               <g id="imgNegBank" transform="translate(0 0)">
-                <g fill="none" stroke="#93c5fd" stroke-width="1.05">
-                  <rect x="63" y="66" width="14" height="38"/>
-                  <rect x="91" y="66" width="14" height="38"/>
+                <!-- Blue channels around -f'_c (x = 22) -->
+                <g fill="#1d4ed8" fill-opacity=".22" stroke="#60a5fa" stroke-width="1.05">
+                  <rect x="1" y="66" width="14" height="38"/>
+                  <rect x="29" y="66" width="14" height="38"/>
                 </g>
+                <!-- Image channel at -f'_c (x = 22, horizontal stripes) -->
                 <g id="imgNegImageCh">
-                  <rect x="77" y="66" width="14" height="38" fill="#f87171" fill-opacity=".42"
-                        stroke="#f87171" stroke-width="1.2"/>
-                  <text x="84" y="45" text-anchor="middle" fill="#fca5a5" font-size="7.8" font-weight="600">image</text>
-                  <path d="M84 48L84 62" stroke="#fca5a5" stroke-width=".9" marker-end="url(#imgSpecArrow)"/>
+                  <rect x="15" y="66" width="14" height="38" fill="url(#hStripesImage)"
+                        stroke="#fbbf24" stroke-width="1.2"/>
+                  <text x="22" y="45" text-anchor="middle" fill="#fde68a" font-size="7.8" font-weight="600">image</text>
+                  <path d="M22 48L22 62" stroke="#fde68a" stroke-width=".9" marker-end="url(#imgSpecArrow)"/>
                 </g>
       
-                <g fill="none" stroke="#93c5fd" stroke-width="1.05">
+                <!-- Blue channels around -f_c (x = 194) -->
+                <g fill="#1d4ed8" fill-opacity=".22" stroke="#60a5fa" stroke-width="1.05">
                   <rect x="173" y="66" width="14" height="38"/>
                   <rect x="201" y="66" width="14" height="38"/>
                 </g>
+                <!-- Desired channel at -f_c (x = 194, vertical stripes) -->
                 <g id="imgNegDesiredCh">
-                  <rect x="187" y="66" width="14" height="38" fill="#4ade80" fill-opacity=".42"
-                        stroke="#4ade80" stroke-width="1.2"/>
-                  <text x="194" y="45" text-anchor="middle" fill="#86efac" font-size="7.8" font-weight="600">desired</text>
-                  <path d="M194 48L194 62" stroke="#86efac" stroke-width=".9" marker-end="url(#imgSpecArrow)"/>
+                  <rect x="187" y="66" width="14" height="38" fill="url(#vStripesDesired)"
+                        stroke="#7dd3fc" stroke-width="1.2"/>
+                  <text x="194" y="45" text-anchor="middle" fill="#bae6fd" font-size="7.8" font-weight="600">desired</text>
+                  <path d="M194 48L194 62" stroke="#bae6fd" stroke-width=".9" marker-end="url(#imgSpecArrow)"/>
                 </g>
               </g>
       
-              <!-- Positive-frequency channels (+f_c at 426, +f'_c at 536) -->
+              <!-- Positive-frequency bank: ALL channels move together by -202px -->
               <g id="imgPosBank" transform="translate(0 0)">
-                <g fill="none" stroke="#93c5fd" stroke-width="1.05">
+                <!-- Blue channels around +f_c (x = 426) -->
+                <g fill="#1d4ed8" fill-opacity=".22" stroke="#60a5fa" stroke-width="1.05">
                   <rect x="405" y="66" width="14" height="38"/>
                   <rect x="433" y="66" width="14" height="38"/>
                 </g>
+                <!-- Desired channel at +f_c (x = 426, vertical stripes) -->
                 <g id="imgPosDesiredCh">
-                  <rect x="419" y="66" width="14" height="38" fill="#4ade80" fill-opacity=".42"
-                        stroke="#4ade80" stroke-width="1.2"/>
-                  <text x="426" y="45" text-anchor="middle" fill="#86efac" font-size="7.8" font-weight="600">desired</text>
-                  <path d="M426 48L426 62" stroke="#86efac" stroke-width=".9" marker-end="url(#imgSpecArrow)"/>
+                  <rect x="419" y="66" width="14" height="38" fill="url(#vStripesDesired)"
+                        stroke="#7dd3fc" stroke-width="1.2"/>
+                  <text x="426" y="45" text-anchor="middle" fill="#bae6fd" font-size="7.8" font-weight="600">desired</text>
+                  <path d="M426 48L426 62" stroke="#bae6fd" stroke-width=".9" marker-end="url(#imgSpecArrow)"/>
                 </g>
       
-                <g fill="none" stroke="#93c5fd" stroke-width="1.05">
-                  <rect x="515" y="66" width="14" height="38"/>
-                  <rect x="543" y="66" width="14" height="38"/>
+                <!-- Blue channels around +f'_c (x = 598) -->
+                <g fill="#1d4ed8" fill-opacity=".22" stroke="#60a5fa" stroke-width="1.05">
+                  <rect x="577" y="66" width="14" height="38"/>
+                  <rect x="605" y="66" width="14" height="38"/>
                 </g>
+                <!-- Image channel at +f'_c (x = 598, horizontal stripes) -->
                 <g id="imgPosImageCh">
-                  <rect x="529" y="66" width="14" height="38" fill="#f87171" fill-opacity=".42"
-                        stroke="#f87171" stroke-width="1.2"/>
-                  <text x="536" y="45" text-anchor="middle" fill="#fca5a5" font-size="7.8" font-weight="600">image</text>
-                  <path d="M536 48L536 62" stroke="#fca5a5" stroke-width=".9" marker-end="url(#imgSpecArrow)"/>
+                  <rect x="591" y="66" width="14" height="38" fill="url(#hStripesImage)"
+                        stroke="#fbbf24" stroke-width="1.2"/>
+                  <text x="598" y="45" text-anchor="middle" fill="#fde68a" font-size="7.8" font-weight="600">image</text>
+                  <path d="M598 48L598 62" stroke="#fde68a" stroke-width=".9" marker-end="url(#imgSpecArrow)"/>
                 </g>
               </g>
             </g>
@@ -1303,21 +1323,21 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       
           <!-- Axis frequency labels along bottom -->
           <g fill="#cbd5e1" font-size="7.8" text-anchor="middle">
-            <text x="84" y="135">-f'_c</text>
+            <text x="22" y="135" fill="#fde68a">-f'_c</text>
             <text x="154" y="135" fill="#ffb454">-f_LO</text>
-            <text x="194" y="135" fill="#86efac">-f_c</text>
+            <text x="194" y="135" fill="#bae6fd">-f_c</text>
             <text x="224" y="135" fill="#38bdf8">-f_IF</text>
             <text x="310" y="135">0</text>
             <text x="396" y="135" fill="#38bdf8">f_IF</text>
-            <text x="426" y="135" fill="#86efac">f_c</text>
+            <text x="426" y="135" fill="#bae6fd">f_c</text>
             <text x="466" y="135" fill="#ffb454">f_LO</text>
-            <text x="536" y="135" fill="#fca5a5">f'_c</text>
+            <text x="598" y="135" fill="#fde68a">f'_c</text>
           </g>
       
           <!-- Footer summary inside card -->
           <text id="imgPlotFoot" x="310" y="172" text-anchor="middle"
                 fill="#94a3b8" font-size="8">
-            With high-side LO (f_LO &gt; f_c), f_c shifts to -f_IF while the image f'_c shifts to +f_IF.
+            All channels shift equally: desired f_c moves to -f_IF and image f'_c moves to +f_IF (opposite on f &lt; 0).
           </text>
         </svg>
       
@@ -1335,7 +1355,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
                style="font-size:11.5px;line-height:1.4;margin-top:6px;
                       padding:7px 9px;border-radius:6px;
                       background:var(--surface-2,#f1f5f9);color:var(--text,#172033)">
-            <strong>Stage 0 (Unfiltered input):</strong> Desired channel is at \(f_c\) (and \(-f_c\)), while the image channel is at \(f_c'\) (and \(-f_c'\)).
+            <strong>Stage 0 (Unfiltered input):</strong> Desired channel (vertical stripes) is at \(f_c\) and image channel (horizontal stripes) is at \(f_c'\), surrounded by blue adjacent channels.
           </div>
         </div>
       </div>
@@ -2303,12 +2323,9 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
 
   const $ = id => root.querySelector('#' + id);
 
-  // For f > 0:
-  //   desired at x = 426 moves left by 202px to x = 224 (-f_IF)
-  //   image   at x = 536 moves left by 140px to x = 396 (+f_IF)
-  // For f < 0 (opposite sign/direction):
-  //   desired at x = 194 moves right by 202px to x = 396 (+f_IF)
-  //   image   at x = 84  moves right by 140px to x = 224 (-f_IF)
+  // Equal shift across ALL channels in each bank:
+  // Positive bank (f > 0): shifts left by 202px so +f_c (426) -> -f_IF (224) and +f'_c (598) -> +f_IF (396)
+  // Negative bank (f < 0): shifts right by 202px so -f_c (194) -> +f_IF (396) and -f'_c (22) -> -f_IF (224)
   let progress = 0;
   let playing = false;
   let rafId = null;
@@ -2335,13 +2352,9 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
 
     const shiftFactor = s01 * (1 - s12) + s23;
 
-    // Positive side (f > 0): desired moves -202px (to -f_IF), image moves -140px (to +f_IF)
-    $('imgPosDesiredCh').setAttribute('transform', 'translate(' + (-202 * shiftFactor).toFixed(1) + ' 0)');
-    $('imgPosImageCh').setAttribute('transform', 'translate(' + (-140 * shiftFactor).toFixed(1) + ' 0)');
-
-    // Negative side (f < 0): desired moves +202px (to +f_IF), image moves +140px (to -f_IF)
-    $('imgNegDesiredCh').setAttribute('transform', 'translate(' + (202 * shiftFactor).toFixed(1) + ' 0)');
-    $('imgNegImageCh').setAttribute('transform', 'translate(' + (140 * shiftFactor).toFixed(1) + ' 0)');
+    // Equal frequency shift applied to every channel in the positive and negative banks
+    $('imgPosBank').setAttribute('transform', 'translate(' + (-202 * shiftFactor).toFixed(1) + ' 0)');
+    $('imgNegBank').setAttribute('transform', 'translate(' + (202 * shiftFactor).toFixed(1) + ' 0)');
 
     const rfOn = clamp01(s12 + s23);
     $('imgRfFilterGroup').setAttribute('opacity', rfOn.toFixed(3));
@@ -2356,28 +2369,28 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     const stopIdx = p < 0.5 ? 0 : (p < 1.5 ? 1 : (p < 2.5 ? 2 : 3));
     const info = [
       {
-        hdr: 'Stage 0: Unfiltered Input — Desired at ±f_c, Image at ±f\'_c',
+        hdr: 'Stage 0: Unfiltered Input — Desired (Vertical Stripes) & Image (Horizontal Stripes)',
         hdrColor: '#cbd5e1',
-        foot: 'Desired channel sits at f_c; image channel sits at f\'_c.',
-        exp: '<strong>Stage 0 (Unfiltered input):</strong> Both the desired channel at \\(\\pm f_c\\) and the image channel at \\(\\pm f_c\'\\) enter the mixer.'
+        foot: 'All channels (blue, vertically striped desired, horizontally striped image) shift together.',
+        exp: '<strong>Stage 0 (Unfiltered input):</strong> All channels—blue adjacent channels, the vertically striped desired channel at \\(\\pm f_c\\), and the horizontally striped image channel at \\(\\pm f_c\'\\)—enter together.'
       },
       {
-        hdr: 'Stage 1: Shifted — Desired at -f_IF, Image at +f_IF (f > 0)',
-        hdrColor: '#f87171',
-        foot: 'f_c shifts to -f_IF while f\'_c shifts to +f_IF (and vice versa for f < 0).',
-        exp: '<strong>Stage 1 (Shifted without RF filter):</strong> For \\(f&gt;0\\), the desired station at \\(f_c\\) shifts to \\(-f_{\\mathrm{IF}}\\) while the image at \\(f_c\'\\) shifts to \\(+f_{\\mathrm{IF}}\\); for \\(f&lt;0\\), \\(-f_c\\) shifts to \\(+f_{\\mathrm{IF}}\\) and \\(-f_c\'\\) shifts to \\(-f_{\\mathrm{IF}}\\).'
+        hdr: 'Stage 1: Equal Shift — Desired at -f_IF, Image at +f_IF (f > 0)',
+        hdrColor: '#fde68a',
+        foot: 'Equal shift places f_c at -f_IF and f\'_c at +f_IF (and vice versa for f < 0).',
+        exp: '<strong>Stage 1 (Shifted without RF filter):</strong> Every channel shifts by the same frequency amount: for \\(f&gt;0\\), the vertically striped desired channel at \\(f_c\\) moves to \\(-f_{\\mathrm{IF}}\\) while the horizontally striped image channel at \\(f_c\'\\) moves to \\(+f_{\\mathrm{IF}}\\) (and oppositely for \\(f&lt;0\\)).'
       },
       {
         hdr: 'Stage 2: Reset with RF Amp. Filter — Image Attenuated',
-        hdrColor: '#fbbf24',
-        foot: 'RF Amp. filter around ±f_c passes the desired station and rejects the image at ±f\'_c.',
-        exp: '<strong>Stage 2 (Reset with RF Amp.):</strong> Starting over with the RF amplifier filter around \\(\\pm f_c\\) passes the desired channel and filters out the image at \\(\\pm f_c\'\\).'
+        hdrColor: '#7dd3fc',
+        foot: 'RF Amp. filter around ±f_c keeps the vertically striped desired channel and attenuates the image.',
+        exp: '<strong>Stage 2 (Reset with RF Amp.):</strong> Starting over with the RF amplifier passband around \\(\\pm f_c\\) passes the vertically striped desired channel while attenuating the horizontally striped image channel at \\(\\pm f_c\'\\).'
       },
       {
-        hdr: 'Stage 3: Shifted with RF Amp. — Desired at -f_IF, Image Suppressed',
+        hdr: 'Stage 3: Equal Shift with RF Amp. — Desired at -f_IF, Image Suppressed',
         hdrColor: '#62d99a',
-        foot: 'The desired station shifts to -f_IF (for f > 0) while the image at +f_IF is suppressed.',
-        exp: '<strong>Stage 3 (Shifted after RF Amp.):</strong> The desired station moves to \\(-f_{\\mathrm{IF}}\\) (for \\(f&gt;0\\)) and \\(+f_{\\mathrm{IF}}\\) (for \\(f&lt;0\\)) with the image component suppressed.'
+        foot: 'After RF filtering, equal shift brings the desired channel to -f_IF (for f > 0) with image suppressed.',
+        exp: '<strong>Stage 3 (Shifted after RF Amp.):</strong> With the RF amplifier active, the equal frequency shift places the vertically striped desired channel at \\(-f_{\\mathrm{IF}}\\) (for \\(f&gt;0\\)) and \\(+f_{\\mathrm{IF}}\\) (for \\(f&lt;0\\)) with the image suppressed.'
       }
     ][stopIdx];
 
