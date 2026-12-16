@@ -237,8 +237,8 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 
 <div class="demo-card">
   <div class="demo-head">
-    <h3>Interactive: explore important signals</h3>
-    <span class="pill">Choose a signal</span>
+    <div class="cap">Interactive 2.1</div>
+      <h3>Explore important signals</h3>
   </div>
 
   <div class="demo-controls">
@@ -313,6 +313,8 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <!--energy demo card-->
 <div class="demo-card">
   <h3>Energy and Average Power</h3>
+  <p class="sub">Change the value of \(T\) appearing in the definition of energy and power, 
+    and see if they converge to a constant.</p>
   
   <div class="demo-controls">
   
@@ -329,7 +331,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
   Observation window T
   <input id="energyT"
          type="range"
-         min="2"
+         min="1"
          max="20"
          step="1"
          value="8">
@@ -807,7 +809,7 @@ x(t)=Ae^{j(2\pi f_0t+\theta)}
    step:{
     title:'Unit step signal',
     formula:String.raw`\[u(t)=\begin{cases}1,&t\geq 0\\0,&t<0\end{cases}\]`,
-    description:String.raw`The unit step is zero for negative time and one for nonnegative time. It represents a signal that is switched on at \(t=0\).`
+    description:String.raw`The unit step is zero for negative time and one for nonnegative time. It represents a signal that is switched on at \(t=0.\)`
    },
    rect:{
     title:'Rectangular pulse',
@@ -817,7 +819,7 @@ x(t)=Ae^{j(2\pi f_0t+\theta)}
    tri:{
     title:'Triangular signal',
     formula:String.raw`\[\Lambda(t)=\begin{cases}1-|t|,&|t|\leq 1\\0,&|t|>1\end{cases}\]`,
-    description:String.raw`A triangular pulse that reaches its maximum value at \(t=0\) and decreases linearly to zero at \(t=-1\) and \(t=1\).`
+    description:String.raw`A triangular pulse that reaches its maximum value at \(t=0\) and decreases linearly to zero at \(t=-1\) and \(t=1.\)`
    },
    sinc:{
     title:'Sinc signal',
@@ -2626,8 +2628,8 @@ function drawEnergyDemo() {
   const P = E / T;
 
   const typeText = energyType.value === 'sine'
-    ? 'Power signal (energy grows without bound)'
-    : 'Energy signal';
+    ? ''
+    : '';
 
   energyReadout.innerHTML = `
     <strong>Window energy:</strong>
