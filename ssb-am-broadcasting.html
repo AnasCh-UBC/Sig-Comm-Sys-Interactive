@@ -1071,7 +1071,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
                 stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
       
           <!-- Carrier frequency label fc above mixer -->
-          <foreignObject x="176" y="4" width="44" height="22">
+          <foreignObject x="156" y="4" width="44" height="22">
             <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
                  style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
               @ \(f_c\)
@@ -1151,19 +1151,19 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       </div>
 
       <div class="card"><h3>Image frequency</h3>
-        <p>To shift the selected station with frequecy \(f_c\) to \(f_{\rm IF}\), 
-          we need an LO frequency \(f_{\rm LO}=f_c-f_{IF}\).</p>
-        <p>But this will shift an undesired station with frequency \(f_c'=f_c-2f_{\rm IF}\) to frequency \(-f_{\rm IF}\).</p>
+        <p>Suppose we what to shift the selected station with frequecy \(f_c\) to \(-f_{\rm IF}\). To do this, 
+          we need an LO frequency \(f_{\rm LO}=f_c+f_{IF}\).</p>
+        <p>But this will shift an undesired station with frequency \(f_c'=f_c+2f_{\rm IF}\) to frequency \(f_{\rm IF}\).</p>
         <div class="eq">
-            The frequency \(f_c'=f_c-2f_{\rm IF}\) is called the <b>image frequency</b>. If not filtered out, 
+            The frequency \(f_c'=f_c+2f_{\rm IF}\) is called the <b>image frequency</b>. If not filtered out, 
             it interfers with the selected station.
         </div>
         <p> To avoid interference from the image frequency, the RF amplifier/BPF passes the desired frequency
             and rejects the image frequency. The mixer shifts the desired station to the fixed IF, 
             where an IF amplifier/BPF provides additional frequency selectivity.</p>
     </div>
-    <p class="sub">Another option is to set \(f_{\rm LO}=f_c+f_{\rm IF}\) which shifts \(f_c\) to \(-f_{\rm IF}\) 
-      and leads to an image frequency \(f'_c=f_{\rm LO}+f_{\rm IF}=f_c+2f_{\rm IF}.\)</p>
+    <p class="sub">Another option is to set \(f_{\rm LO}=f_c-f_{\rm IF}\) which shifts \(f_c\) to \(f_{\rm IF}\) 
+      and leads to an image frequency \(f'_c=f_c-2f_{\rm IF}.\)</p>
     
 
       <div class="diagram superhet-image-interactive" id="superhetImageDemo">
@@ -1189,7 +1189,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
           <!-- Top status header -->
           <text id="imgPlotHeader" x="310" y="15" text-anchor="middle"
                 fill="#cbd5e1" font-size="9.5" font-weight="600">
-            Stage 0: Input Spectrum — Desired f_c &amp; Image f'_c = f_LO + f_IF (No RF Filter)
+            Stage 0: Input Spectrum — Desired f_c &amp; Image f'_c
           </text>
       
           <g clip-path="url(#imgPlotClip)">
@@ -1201,7 +1201,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
             <!-- Center f = 0 axis -->
             <path d="M310 20V118" stroke="#64748b" stroke-width=".8" stroke-dasharray="2.5 2.5"/>
       
-            <!-- IF passband marker around -f_IF (x=224) and +f_IF (x=396) -->
+            <!-- IF markers around -f_IF (x=224) and +f_IF (x=396) -->
             <g id="imgIfMarkers" stroke="#38bdf8" stroke-width=".85" stroke-dasharray="2.5 2" opacity=".75">
               <path d="M224 38V114"/>
               <path d="M396 38V114"/>
@@ -1215,37 +1215,37 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
       
             <!-- RF Amp. bandpass filter passbands (dashed red boxes around -f_c [x=194] and +f_c [x=426]) -->
             <g id="imgRfFilterGroup" opacity="0">
-              <!-- Negative f_c RF filter -->
               <rect x="174" y="34" width="40" height="72" fill="#ef4444" fill-opacity=".08"
                     stroke="#f87171" stroke-width="1.2" stroke-dasharray="4 2.5"/>
               <text x="194" y="30" text-anchor="middle" fill="#f87171" font-size="8" font-weight="600">RF Amp.</text>
       
-              <!-- Positive f_c RF filter -->
               <rect x="406" y="34" width="40" height="72" fill="#ef4444" fill-opacity=".08"
                     stroke="#f87171" stroke-width="1.2" stroke-dasharray="4 2.5"/>
               <text x="426" y="30" text-anchor="middle" fill="#f87171" font-size="8" font-weight="600">RF Amp.</text>
             </g>
       
             <!-- ================= MOVING SPECTRUM GROUP =================
-                 Initial coordinates:
-                   f = 0      -> x = 310
-                   -f'_c     -> x = 84   (red image channel, width 14: 77..91)
+                 Initial positions (f = 0 at x = 310):
+                   -f'_c     -> x = 84   (red image channel, 77..91)
                    -f_LO      -> x = 154
-                   -f_c       -> x = 194  (green desired channel, width 14: 187..201)
+                   -f_c       -> x = 194  (green desired channel, 187..201)
                    -f_IF      -> x = 224
                    +f_IF      -> x = 396
-                   +f_c       -> x = 426  (green desired channel, width 14: 419..433)
+                   +f_c       -> x = 426  (green desired channel, 419..433)
                    +f_LO      -> x = 466
-                   +f'_c      -> x = 536  (red image channel, width 14: 529..543)
+                   +f'_c      -> x = 536  (red image channel, 529..543)
       
-                 Shift down by +f_LO (for f > 0, moves left by 466 - 396 = 70px so +f'_c [536] -> +f_IF [396]
-                 and +f_c [426] -> +f_IF [396] in magnitude; on f < 0 side, moves right by 70px so -f'_c [84] -> -f_IF [224]
-                 and -f_c [194] -> -f_IF [224] in magnitude).
+                 Here f_LO > f_c (high-side LO), so f_c - f_LO = -f_IF and f'_c - f_LO = +f_IF:
+                   On f > 0 side (moves left by 426 - 224 = 202px):
+                     +f_c (426)  shifts to -f_IF (224)!
+                     +f'_c (536) shifts to +f_IF (396)!  (536 - 140 = 396; desired moves -202px, image moves -140px)
+                   On f < 0 side (opposite direction: moves right):
+                     -f_c (194)  shifts to +f_IF (396) (+202px)!
+                     -f'_c (84)  shifts to -f_IF (224) (+140px)!
             ============================================================ -->
             <g id="imgSpectrumGroup">
-              <!-- Left (negative frequency) multi-channel bank around -f'_c (84) and -f_c (194) -->
+              <!-- Negative-frequency channels (-f'_c at 84, -f_c at 194) -->
               <g id="imgNegBank" transform="translate(0 0)">
-                <!-- Channel bank around -f'_c (x = 63..105, red desired/image slot at 77..91) -->
                 <g fill="none" stroke="#93c5fd" stroke-width="1.05">
                   <rect x="63" y="66" width="14" height="38"/>
                   <rect x="91" y="66" width="14" height="38"/>
@@ -1257,30 +1257,31 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
                   <path d="M84 48L84 62" stroke="#fca5a5" stroke-width=".9" marker-end="url(#imgSpecArrow)"/>
                 </g>
       
-                <!-- Channel bank around -f_c (x = 173..215, green desired slot at 187..201) -->
                 <g fill="none" stroke="#93c5fd" stroke-width="1.05">
                   <rect x="173" y="66" width="14" height="38"/>
                   <rect x="201" y="66" width="14" height="38"/>
                 </g>
-                <rect x="187" y="66" width="14" height="38" fill="#4ade80" fill-opacity=".42"
-                      stroke="#4ade80" stroke-width="1.2"/>
-                <text x="194" y="45" text-anchor="middle" fill="#86efac" font-size="7.8" font-weight="600">desired</text>
-                <path d="M194 48L194 62" stroke="#86efac" stroke-width=".9" marker-end="url(#imgSpecArrow)"/>
+                <g id="imgNegDesiredCh">
+                  <rect x="187" y="66" width="14" height="38" fill="#4ade80" fill-opacity=".42"
+                        stroke="#4ade80" stroke-width="1.2"/>
+                  <text x="194" y="45" text-anchor="middle" fill="#86efac" font-size="7.8" font-weight="600">desired</text>
+                  <path d="M194 48L194 62" stroke="#86efac" stroke-width=".9" marker-end="url(#imgSpecArrow)"/>
+                </g>
               </g>
       
-              <!-- Right (positive frequency) multi-channel bank around +f_c (426) and +f'_c (536) -->
+              <!-- Positive-frequency channels (+f_c at 426, +f'_c at 536) -->
               <g id="imgPosBank" transform="translate(0 0)">
-                <!-- Channel bank around +f_c (x = 405..447, green desired slot at 419..433) -->
                 <g fill="none" stroke="#93c5fd" stroke-width="1.05">
                   <rect x="405" y="66" width="14" height="38"/>
                   <rect x="433" y="66" width="14" height="38"/>
                 </g>
-                <rect x="419" y="66" width="14" height="38" fill="#4ade80" fill-opacity=".42"
-                      stroke="#4ade80" stroke-width="1.2"/>
-                <text x="426" y="45" text-anchor="middle" fill="#86efac" font-size="7.8" font-weight="600">desired</text>
-                <path d="M426 48L426 62" stroke="#86efac" stroke-width=".9" marker-end="url(#imgSpecArrow)"/>
+                <g id="imgPosDesiredCh">
+                  <rect x="419" y="66" width="14" height="38" fill="#4ade80" fill-opacity=".42"
+                        stroke="#4ade80" stroke-width="1.2"/>
+                  <text x="426" y="45" text-anchor="middle" fill="#86efac" font-size="7.8" font-weight="600">desired</text>
+                  <path d="M426 48L426 62" stroke="#86efac" stroke-width=".9" marker-end="url(#imgSpecArrow)"/>
+                </g>
       
-                <!-- Channel bank around +f'_c (x = 515..557, red image slot at 529..543) -->
                 <g fill="none" stroke="#93c5fd" stroke-width="1.05">
                   <rect x="515" y="66" width="14" height="38"/>
                   <rect x="543" y="66" width="14" height="38"/>
@@ -1307,16 +1308,16 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
             <text x="194" y="135" fill="#86efac">-f_c</text>
             <text x="224" y="135" fill="#38bdf8">-f_IF</text>
             <text x="310" y="135">0</text>
-            <text x="396" y="135" fill="#38bdf8">f_IF=455</text>
+            <text x="396" y="135" fill="#38bdf8">f_IF</text>
             <text x="426" y="135" fill="#86efac">f_c</text>
-            <text x="466" y="135" fill="#ffb454">f_LO=f_IF+f_c</text>
-            <text x="536" y="135" fill="#fca5a5">f'_c=f_LO+f_IF</text>
+            <text x="466" y="135" fill="#ffb454">f_LO</text>
+            <text x="536" y="135" fill="#fca5a5">f'_c</text>
           </g>
       
           <!-- Footer summary inside card -->
           <text id="imgPlotFoot" x="310" y="172" text-anchor="middle"
                 fill="#94a3b8" font-size="8">
-            Without RF filtering, f'_c = f_LO + f_IF shifts down by f_LO right onto f_IF, overlapping the desired channel.
+            With high-side LO (f_LO &gt; f_c), f_c shifts to -f_IF while the image f'_c shifts to +f_IF.
           </text>
         </svg>
       
@@ -1334,7 +1335,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
                style="font-size:11.5px;line-height:1.4;margin-top:6px;
                       padding:7px 9px;border-radius:6px;
                       background:var(--surface-2,#f1f5f9);color:var(--text,#172033)">
-            <strong>Stage 0 (Unfiltered input):</strong> Desired channel sits at \(f_c\) (and \(-f_c\)), while the image channel at \(f_c' = f_{\mathrm{LO}} + f_{\mathrm{IF}}\) sits at distance \(f_{\mathrm{IF}}\) on the other side of \(f_{\mathrm{LO}}\).
+            <strong>Stage 0 (Unfiltered input):</strong> Desired channel is at \(f_c\) (and \(-f_c\)), while the image channel is at \(f_c'\) (and \(-f_c'\)).
           </div>
         </div>
       </div>
@@ -1485,9 +1486,10 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     </svg>
   </div>
 
+<p>The RF and IF amplifiers select and amplify the desired FM channel, the limiter removes amplitude variations caused 
+  by noise and interference, and the discriminator converts instantaneous frequency variations into a baseband signal.</p>
 
-<ul><li>The RF and IF stages select and amplify the desired FM channel.</li><li>The limiter removes amplitude variations caused by noise and interference.</li><li>The discriminator converts instantaneous frequency variations into a baseband signal.</li><li>The recovered audio is amplified and sent to the speaker.</li></ul>
-<h3>Stereo FM</h3>
+  <h3>Stereo FM</h3>
 <p>Stereo FM transmits information for both left and right audio channels. The sum and difference signals are formed:</p><div class="eq">\[L+R,\qquad L-R.\]</div>
 <p>The sum and difference are modulated onto different subcarriers using DSB-AM, a pilot tone is added, and the composite multiplex signal frequency-modulates the RF carrier. At the receiver, FM demodulation is followed by AM demodulation to recover the sum and difference, which are then combined:</p><div class="eq">\[L=\frac{(L+R)+(L-R)}{2},\qquad R=\frac{(L+R)-(L-R)}{2}.\]</div>
 <div class="diagram"><svg class="flow-svg" viewBox="0 0 800 175" role="img" aria-label="Stereo FM encoding and decoding concept"><defs><marker id="starr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker></defs><g class="wire" marker-end="url(#starr)"><path d="M70 45H160M70 125H160M220 45H310M220 125H310M390 85H485M555 85H650"/></g><rect class="blk" x="160" y="22" width="60" height="46" rx="5"/><rect class="blk" x="160" y="102" width="60" height="46" rx="5"/><rect class="blk" x="310" y="62" width="80" height="46" rx="5"/><rect class="blk" x="485" y="62" width="70" height="46" rx="5"/><g text-anchor="middle"><text x="35" y="50">L, R</text><text x="190" y="50">Sum</text><text x="190" y="130">Diff.</text><text x="350" y="89">DSB-AM</text><text x="520" y="89">FM</text><text x="710" y="89">Stereo FM</text><text x="350" y="145">Pilot tone added to multiplex signal</text></g></svg></div>
@@ -2282,11 +2284,12 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
 
   const $ = id => root.querySelector('#' + id);
 
-  // 4 stops across p in [0, 3]:
-  // Stop 0 (p = 0): Unfiltered input spectrum (desired at +-fc, image at +-f'c)
-  // Stop 1 (p = 1): Shifted down by f_LO (without RF filter) -> image lands on +-f_IF alongside desired channel!
-  // Stop 2 (p = 2): Spectrum resets with RF Amp. filter active -> image at +-f'c is filtered out, desired at +-fc kept
-  // Stop 3 (p = 3): RF-filtered spectrum shifted down by f_LO -> clean desired channel at +-f_IF with image removed
+  // For f > 0:
+  //   desired at x = 426 moves left by 202px to x = 224 (-f_IF)
+  //   image   at x = 536 moves left by 140px to x = 396 (+f_IF)
+  // For f < 0 (opposite sign/direction):
+  //   desired at x = 194 moves right by 202px to x = 396 (+f_IF)
+  //   image   at x = 84  moves right by 140px to x = 224 (-f_IF)
   let progress = 0;
   let playing = false;
   let rafId = null;
@@ -2307,27 +2310,24 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
   function render(){
     const p = Math.max(0, Math.min(3, progress));
 
-    // Segment 0->1: shift down by f_LO without RF filter (dx_pos = -70, dx_neg = +70)
     const s01 = smoothstep(p <= 1 ? p : 1);
-    // Segment 1->2: reset spectrum back to input & turn on RF Amp. filter (attenuating image)
     const s12 = smoothstep(p <= 1 ? 0 : (p <= 2 ? p - 1 : 1));
-    // Segment 2->3: shift RF-filtered spectrum down by f_LO so only desired channel reaches +-f_IF
     const s23 = smoothstep(p <= 2 ? 0 : p - 2);
 
-    // Shift amount: +1 during s01, back to 0 during s12, +1 during s23
     const shiftFactor = s01 * (1 - s12) + s23;
-    const dxPos = -70 * shiftFactor;
-    const dxNeg =  70 * shiftFactor;
 
-    $('imgPosBank').setAttribute('transform', 'translate(' + dxPos.toFixed(1) + ' 0)');
-    $('imgNegBank').setAttribute('transform', 'translate(' + dxNeg.toFixed(1) + ' 0)');
+    // Positive side (f > 0): desired moves -202px (to -f_IF), image moves -140px (to +f_IF)
+    $('imgPosDesiredCh').setAttribute('transform', 'translate(' + (-202 * shiftFactor).toFixed(1) + ' 0)');
+    $('imgPosImageCh').setAttribute('transform', 'translate(' + (-140 * shiftFactor).toFixed(1) + ' 0)');
 
-    // RF Amp. filter visibility (appears during s12 and stays on during s23)
+    // Negative side (f < 0): desired moves +202px (to +f_IF), image moves +140px (to -f_IF)
+    $('imgNegDesiredCh').setAttribute('transform', 'translate(' + (202 * shiftFactor).toFixed(1) + ' 0)');
+    $('imgNegImageCh').setAttribute('transform', 'translate(' + (140 * shiftFactor).toFixed(1) + ' 0)');
+
     const rfOn = clamp01(s12 + s23);
     $('imgRfFilterGroup').setAttribute('opacity', rfOn.toFixed(3));
     $('imgRfFilterGroup').style.display = rfOn <= 0.01 ? 'none' : '';
 
-    // Image channel attenuation when RF filter is active
     const imgOp = clamp01(1 - 0.88 * rfOn);
     $('imgPosImageCh').setAttribute('opacity', imgOp.toFixed(3));
     $('imgNegImageCh').setAttribute('opacity', imgOp.toFixed(3));
@@ -2339,26 +2339,26 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
       {
         hdr: 'Stage 0: Unfiltered Input — Desired at ±f_c, Image at ±f\'_c',
         hdrColor: '#cbd5e1',
-        foot: 'Image channel at f\'_c = f_LO + f_IF is separated from f_LO by f_IF, just like f_c.',
-        exp: '<strong>Stage 0 (Unfiltered input):</strong> Without RF filtering, both the desired channel at \\(\\pm f_c\\) and the image channel at \\(\\pm f_c\'\\) (where \\(f_c\' = f_{\\mathrm{LO}} + f_{\\mathrm{IF}}\\) for high-side LO) enter the mixer.'
+        foot: 'Desired channel sits at f_c; image channel sits at f\'_c.',
+        exp: '<strong>Stage 0 (Unfiltered input):</strong> Both the desired channel at \\(\\pm f_c\\) and the image channel at \\(\\pm f_c\'\\) enter the mixer.'
       },
       {
-        hdr: 'Stage 1: Shifted Down by f_LO — Image Lands on f_IF!',
+        hdr: 'Stage 1: Shifted — Desired at -f_IF, Image at +f_IF (f > 0)',
         hdrColor: '#f87171',
-        foot: 'Shifting by f_LO maps both f_c and f\'_c onto f_IF, causing image interference.',
-        exp: '<strong>Stage 1 (Shifted by \\(f_{\\mathrm{LO}}\\), no RF filter):</strong> Mixing with \\(f_{\\mathrm{LO}}\\) shifts the spectrum down so the image at \\(f_c\'\\) also lands at \\(f_{\\mathrm{IF}}\\) (and \\(-f_{\\mathrm{IF}}\\) on the negative axis), overlapping the desired channel.'
+        foot: 'f_c shifts to -f_IF while f\'_c shifts to +f_IF (and vice versa for f < 0).',
+        exp: '<strong>Stage 1 (Shifted without RF filter):</strong> For \\(f&gt;0\\), the desired station at \\(f_c\\) shifts to \\(-f_{\\mathrm{IF}}\\) while the image at \\(f_c\'\\) shifts to \\(+f_{\\mathrm{IF}}\\); for \\(f&lt;0\\), \\(-f_c\\) shifts to \\(+f_{\\mathrm{IF}}\\) and \\(-f_c\'\\) shifts to \\(-f_{\\mathrm{IF}}\\).'
       },
       {
         hdr: 'Stage 2: Reset with RF Amp. Filter — Image Attenuated',
         hdrColor: '#fbbf24',
-        foot: 'RF Amp. passband around ±f_c passes the desired channel and filters out the image at ±f\'_c.',
-        exp: '<strong>Stage 2 (Reset with RF Amp.):</strong> Starting over with the RF amplifier bandpass filter centered at \\(\\pm f_c\\) passes the desired channel while strongly attenuating the image channel at \\(\\pm f_c\'\\).'
+        foot: 'RF Amp. filter around ±f_c passes the desired station and rejects the image at ±f\'_c.',
+        exp: '<strong>Stage 2 (Reset with RF Amp.):</strong> Starting over with the RF amplifier filter around \\(\\pm f_c\\) passes the desired channel and filters out the image at \\(\\pm f_c\'\\).'
       },
       {
-        hdr: 'Stage 3: Shifted Down by f_LO with RF Amp. — Clean f_IF',
+        hdr: 'Stage 3: Shifted with RF Amp. — Desired at -f_IF, Image Suppressed',
         hdrColor: '#62d99a',
-        foot: 'After RF filtering, shifting by f_LO brings only the desired channel to f_IF.',
-        exp: '<strong>Stage 3 (Shifted by \\(f_{\\mathrm{LO}}\\) after RF Amp.):</strong> Now shifting down by \\(f_{\\mathrm{LO}}\\) places the desired channel cleanly at \\(f_{\\mathrm{IF}}\\) with the image interference removed.'
+        foot: 'The desired station shifts to -f_IF (for f > 0) while the image at +f_IF is suppressed.',
+        exp: '<strong>Stage 3 (Shifted after RF Amp.):</strong> The desired station moves to \\(-f_{\\mathrm{IF}}\\) (for \\(f&gt;0\\)) and \\(+f_{\\mathrm{IF}}\\) (for \\(f&lt;0\\)) with the image component suppressed.'
       }
     ][stopIdx];
 
