@@ -193,7 +193,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <li><b>3</b><a href="#operations">Basic operations on signals</a></li>
 <li><b>4</b><a href="#classification">Classification of signals</a></li>
 <li><b>5</b><a href="#complex">Complex-valued signals</a></li>
-<li><b>6</b><a href="#self-assessment">Self-assessment quizzes</a></li>
+<li><b>6</b><a href="#self-assessment">Self-assessment</a></li>
 </ol>
 </div>
 
@@ -666,7 +666,7 @@ x(t)=Ae^{j(2\pi f_0t+\theta)}
   <p class="demo-note">You are also expected to be comfortable with standard differentiation and integration methods from APSC 172 and APSC 173.</p>
 </div>
 
-<h2 id="self-assessment"><small>6</small>Self-assessment quizzes</h2>
+<h2 id="self-assessment"><small>6</small>Self-assessment</h2>
 <p class="sub">Check your understanding of signal definitions, operations, classifications, and complex-valued signals.</p>
 <p class="quiz-intro">Select one answer for each question and check your results. You can retry each quiz as many times as you like.</p>
 
@@ -979,6 +979,9 @@ const cy = h / 2;
 
 // Original axis scale
 const scalePx = Math.min((w-110)/7,(h-90)/7);
+
+// Use exactly the same scale for all coordinates
+const circleScale = scalePx;
 
 const X = x => cx + x * scalePx;
 const Y = y => cy - y * scalePx;
