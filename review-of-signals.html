@@ -978,9 +978,8 @@ const cx = w / 2;
 const cy = h / 2;
 
 // Original axis scale
-const scalePx = Math.min((w-110)/8,(h-90)/8);
-
-// Use exactly the same scale for all coordinates
+const axisLimit = 3.5;
+const scalePx = Math.min((w-110)/(2*axisLimit),(h-90)/(2*axisLimit));
 const circleScale = scalePx;
 
 const X = x => cx + x * scalePx;
@@ -1003,7 +1002,7 @@ ctx.fillRect(0,0,w,h);
 ctx.strokeStyle = C.grid;
 ctx.lineWidth = 1;
 
-for(let k=-4;k<=4;k++){
+for(let k=-3;k<=3;k++){
 
 ctx.beginPath();
 ctx.moveTo(X(k),15);
@@ -1052,7 +1051,7 @@ ctx.font = '11px system-ui';
 
 ctx.textAlign = 'center';
 
-for(let k=-4;k<=4;k++){
+for(let k=-3;k<=3;k++){
 
 ctx.fillText(k.toString(),X(k),cy+16);
 ctx.fillText(k.toString(),cx-10,Y(k)+4);
