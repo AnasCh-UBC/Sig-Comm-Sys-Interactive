@@ -1,9 +1,10 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 2 – Review of Signals | APSC 270</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Review of Signals · APSC 270</title>
 <style>
 
 :root{--bg:#fff;--fg:#1b1f2a;--mut:#5b6475;--card:#f3f5fa;--acc:#0b3d91;--ln:#d5d9e3;--blue:#2f6fe0;--red:#e0562f;--hd:#0b3d91}
@@ -150,41 +151,78 @@ header{align-items:center}
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Lecture 2 visual alignment with Lectures 5–7 */
+header{align-items:center;justify-content:space-between}
+.site-title{flex:1;min-width:0}
+.header-right{display:flex;align-items:center;gap:9px;min-width:0}
+.lecture-nav-label{font-size:.72rem;font-weight:600;color:#c8e5f2;white-space:nowrap}
+.lecture-nav{max-width:240px;min-width:145px;padding:6px 28px 6px 9px;border:1px solid rgba(255,255,255,.35);border-radius:7px;background:#102b46;color:#f4fbff;font:600 .78rem system-ui,sans-serif;cursor:pointer}
+.lecture-nav option{background:#102b46;color:#f4fbff}
+main.wrap>section{display:block;min-width:0}
+main.wrap>section>h2{font-size:1.6rem;margin:2.2em 0 .1em;padding-top:.4em;border-top:1px solid var(--ln);line-height:1.3}
+main.wrap>section>h2 small{color:var(--acc);margin-right:.4em;font:700 .8em system-ui}
+
+/* Shared interactive-card treatment */
+.demo-card{border:1px solid var(--ln);border-radius:12px;background:var(--card);padding:14px 16px;margin:16px 0;box-shadow:0 8px 22px rgba(0,0,0,.12);min-width:0}
+.demo-card h3{margin:.2em 0 .5em;font-size:1.02rem;color:var(--fg)}
+.demo-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-head .pill{color:var(--acc);border-color:var(--ln);background:transparent;font-size:.75rem;font-weight:650}
+.demo-controls{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.demo-controls label{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:.85rem;min-width:0}
+.demo-controls input[type=range]{width:90px;accent-color:var(--blue)}
+.demo-controls select,.demo-controls button,.demo-controls input[type=number]{background:var(--bg);color:var(--fg);border:1px solid var(--ln);border-radius:7px;padding:6px 9px;font:inherit;font-size:.85rem;max-width:100%}
+.demo-controls button{cursor:pointer}
+.demo-controls button:hover{border-color:var(--acc);background:var(--card)}
+.demo-canvas{display:block;width:100%;height:auto;min-height:190px;border:1px solid rgba(85,200,242,.38);border-radius:9px;background:#05090f}
+.demo-note{color:var(--mut);font-size:.88rem;margin:10px 0 0}
+.signal-card{border:1px solid var(--ln);border-radius:10px;padding:13px;background:var(--card);min-width:0}
+.signal-card h3{font-size:1rem;margin:0 0 7px;color:var(--acc)}
+.signal-card p{margin:6px 0}
+.eq-box{border:1px solid var(--ln);border-left:3px solid var(--acc);border-radius:8px;background:var(--card);padding:8px;margin:8px 0;overflow-x:auto}
+.quiz-card{border:1px solid var(--ln);border-radius:12px;padding:15px;background:var(--card)}
+.quiz-card h3{margin-top:0;color:var(--acc)}
+.quiz-option:hover{background:color-mix(in srgb,var(--blue) 8%,var(--card))}
+.quiz-option input{accent-color:var(--blue)}
+.quiz-actions button{background:var(--acc);color:white;border:1px solid var(--acc);border-radius:7px;padding:7px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+.quiz-actions button.secondary{background:transparent;color:var(--acc)}
+.quiz-score{font-size:.88rem;color:var(--acc);font-weight:650}
+.section-kicker{color:var(--acc)}
+@media(max-width:700px){header{align-items:flex-start;flex-wrap:wrap}.site-title{flex-basis:100%}.header-right{width:100%;justify-content:flex-start;flex-wrap:wrap}.demo-card{padding:12px}.demo-controls label{width:100%;justify-content:space-between}.demo-controls input[type=range]{width:48%}.signal-grid,.eq-grid,.quiz-grid,.two-col{grid-template-columns:1fr}}
 </style>
 <script>
 window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
-<header><span>APSC 270 – Signals and Communication Systems</span>
-  <div class="header-right">
-    <label class="lecture-nav-label" for="lectureNav">Go to</label>
-    <select id="lectureNav" class="lecture-nav" aria-label="Navigate to another course page" onchange="if(this.value) window.location.href=this.value">
-      <option value="index.html">Course home</option>
-      <option value="introduction.html">Lec 1 · Introduction</option>
-      <option value="review-of-signals.html" selected>Lec 2 · Review of Signals</option>
-      <option value="review-of-systems.html">Lec 3 · Review of Systems</option>
-      <option value="fourier-series.html">Lec 4 · Fourier Series</option>
-      <option value="fourier-transform.html">Lec 5 · Fourier Transform</option>
-      <option value="double-sideband-am.html">Lec 6 · Double Side Band AM</option>
-      <option value="frequency-modulation.html">Lec 7 · FM</option>
-      <option value="sampling.html">Lec 8 · Sampling</option>
-      <option value="ssb-am-broadcasting.html">Lec 9 · SSB AM and Broadcasting</option>
-    </select>
-  </div>
+<header><div class="site-title">APSC 270 · Signals and Communication Systems</div>
+<div class="header-right">
+<label class="lecture-nav-label" for="lectureNav">Go to</label>
+<select aria-label="Navigate to another course page" class="lecture-nav" id="lectureNav" onchange="if(this.value) window.location.href=this.value">
+<option value="index.html">Course home</option>
+<option value="introduction.html">Lec 1 · Introduction</option>
+<option selected="" value="review-of-signals.html">Lec 2 · Review of Signals</option>
+<option value="review-of-systems.html">Lec 3 · Review of Systems</option>
+<option value="fourier-series.html">Lec 4 · Fourier Series</option>
+<option value="fourier-transform.html">Lec 5 · Fourier Transform</option>
+<option value="double-sideband-am.html">Lec 6 · Double Side Band AM</option>
+<option value="frequency-modulation.html">Lec 7 · FM</option>
+<option value="sampling.html">Lec 8 · Sampling</option>
+<option value="ssb-am-broadcasting.html">Lec 9 · SSB AM and Broadcasting</option>
+</select>
+</div>
 </header>
 <main class="wrap">
 <p class="over">APSC 270 · Lecture 2</p>
 <h1>Review of Signals</h1>
 <p class="lede">Signals are the mathematical objects used to represent information. This lecture reviews important signals, operations that transform them, their basic classifications, and the complex-valued representation used throughout communications and signal processing.</p>
-
 <div class="meta">
-  <div><b>Instructor</b>Dr. Anas Chaaban<br>UBC School of Engineering</div>
-  <div><b>Course</b>APSC 270 · Signals and Communication Systems</div>
-  <div><b>Focus</b>Signals, operations, properties, and complex representation</div>
+<div><b>Instructor</b>Dr. Anas Chaaban<br/>UBC School of Engineering</div>
+<div><b>Course</b>APSC 270 · Signals and Communication Systems</div>
+<div><b>Focus</b>Signals, operations, properties, and complex representation</div>
 </div>
-
 <div class="card">
 <h3>Contents</h3>
 <ol class="toc">
@@ -196,28 +234,27 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <li><b>6</b><a href="#self-assessment">Self-assessment</a></li>
 </ol>
 </div>
-
-<h2 id="what-is-a-signal"><small>1</small>What is a signal?</h2>
+<section id="what-is-a-signal"><h2 id="what-is-a-signal"><small>1</small>What is a signal?</h2>
 <p class="sub">A signal is a quantity that varies as a function of an independent variable.</p>
 <div class="grid">
-  <div class="tile tile-dark">
-    <b class="tag">Definition</b>
-    <h3>Signal</h3>
-    <p>A signal is a quantity (e.g., voltage, current, electric field, etc.) that varies as a function of an independent variable (e.g., time).</p>
-    <div class="eq-box">\[x(t)\quad \text{with } t\in\mathbb{R}\]</div>
-    <p class="demo-note">For a time-dependent signal, the independent variable is time and the signal is commonly written as \(x(t)\).</p>
-  </div>
-  <div class="tile tile-dark">
-    <b class="tag">Examples</b>
-    <h3>Signals in everyday life</h3>
-    <ul>
-      <li>Audio signal</li>
-      <li>Electrocardiogram (ECG) signal</li>
-      <li>Brightness of an image</li>
-      <li>Language (spoken, sign, or written)</li>
-      <li>Count of customers in a coffee shop</li>
-    </ul>
-  </div>
+<div class="tile tile-dark">
+<b class="tag">Definition</b>
+<h3>Signal</h3>
+<p>A signal is a quantity (e.g., voltage, current, electric field, etc.) that varies as a function of an independent variable (e.g., time).</p>
+<div class="eq-box">\[x(t)\quad \text{with } t\in\mathbb{R}\]</div>
+<p class="demo-note">For a time-dependent signal, the independent variable is time and the signal is commonly written as \(x(t)\).</p>
+</div>
+<div class="tile tile-dark">
+<b class="tag">Examples</b>
+<h3>Signals in everyday life</h3>
+<ul>
+<li>Audio signal</li>
+<li>Electrocardiogram (ECG) signal</li>
+<li>Brightness of an image</li>
+<li>Language (spoken, sign, or written)</li>
+<li>Count of customers in a coffee shop</li>
+</ul>
+</div>
 </div>
 <div class="card">
 <h3>Why are we studying signals?</h3>
@@ -229,393 +266,304 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 </ul>
 <p>The lecture covers signals, signal operations, their properties, and special signals frequently encountered in communications.</p>
 </div>
-
-<h2 id="important-signals"><small>2</small>Some important signals</h2>
+</section><section id="important-signals"><h2 id="important-signals"><small>2</small>Some important signals</h2>
 <p class="sub">
   These elementary signals are useful building blocks for describing and analyzing communication systems.
 </p>
-
 <div class="demo-card">
-  <div class="demo-head">
-    <h3>Interactive: explore important signals</h3>
-    <span class="pill">Choose a signal</span>
-  </div>
-
-  <div class="demo-controls">
-    <label>
+<div class="demo-head">
+<h3>Interactive: explore important signals</h3>
+<span class="pill">Choose a signal</span>
+</div>
+<div class="demo-controls">
+<label>
       Choose a signal
       <select id="sigType">
-        <option value="sine">Sinusoidal signal</option>
-        <option value="step">Unit step signal</option>
-        <option value="rect">Rectangular pulse</option>
-        <option value="tri">Triangular signal</option>
-        <option value="sinc">Sinc signal</option>
-        <option value="impulse">Impulse (delta) signal</option>
-        <option value="sign">Signum signal</option>
-      </select>
-    </label>
-  </div>
-
-  <div class="signal-card" id="signalDefinition" aria-live="polite">
-    <h3 id="signalTitle">Sinusoidal signal</h3>
-
-    <div class="eq-box" id="signalFormula">
+<option value="sine">Sinusoidal signal</option>
+<option value="step">Unit step signal</option>
+<option value="rect">Rectangular pulse</option>
+<option value="tri">Triangular signal</option>
+<option value="sinc">Sinc signal</option>
+<option value="impulse">Impulse (delta) signal</option>
+<option value="sign">Signum signal</option>
+</select>
+</label>
+</div>
+<div aria-live="polite" class="signal-card" id="signalDefinition">
+<h3 id="signalTitle">Sinusoidal signal</h3>
+<div class="eq-box" id="signalFormula">
       \[x(t)=A\cos(2\pi f_0t+\theta)\]
     </div>
-
-    <p id="signalDescription">
+<p id="signalDescription">
       A periodic signal that oscillates between \(-A\) and \(A\).
       Here, \(A\) is the amplitude, \(f_0\) is the frequency,
       and \(\theta\) is the phase.
     </p>
-  </div>
-
-  <canvas id="signalExplorer"
-          class="demo-canvas"
-          width="900"
-          height="300"
-          aria-label="Selected signal plot">
-  </canvas>
-
-  <p id="signalExplorerNote" class="demo-note">
+</div>
+<canvas aria-label="Selected signal plot" class="demo-canvas" height="300" id="signalExplorer" width="900">
+</canvas>
+<p class="demo-note" id="signalExplorerNote">
     Select any of the six signals to display its mathematical definition and corresponding waveform.
   </p>
 </div>
-
 <div class="card">
 <h3>Important properties of the impulse signal</h3>
 <div class="eq-grid">
-  <div class="eq-box"><b>Unit integral</b>\[\int_{-\infty}^{\infty}\delta(t)\,dt=1\]</div>
-  <div class="eq-box"><b>Sifting property</b>\[x(t)\delta(t-t_0)=x(t_0)\delta(t-t_0)\]</div>
-  <div class="eq-box"><b>Sampling property</b>\[\int_{-\infty}^{\infty}x(t)\delta(t-t_0)\,dt=x(t_0)\]</div>
-  <div class="eq-box"><b>Relation to the unit step</b>\[\delta(t)=\frac{d}{dt}u(t),\qquad u(t)=\int_{-\infty}^{t}\delta(\tau)\,d\tau\]</div>
+<div class="eq-box"><b>Unit integral</b>\[\int_{-\infty}^{\infty}\delta(t)\,dt=1\]</div>
+<div class="eq-box"><b>Sifting property</b>\[x(t)\delta(t-t_0)=x(t_0)\delta(t-t_0)\]</div>
+<div class="eq-box"><b>Sampling property</b>\[\int_{-\infty}^{\infty}x(t)\delta(t-t_0)\,dt=x(t_0)\]</div>
+<div class="eq-box"><b>Relation to the unit step</b>\[\delta(t)=\frac{d}{dt}u(t),\qquad u(t)=\int_{-\infty}^{t}\delta(\tau)\,d\tau\]</div>
 </div>
 <p class="demo-note">The impulse is an ideal mathematical model. Its unit-area property is more important than assigning it an ordinary finite amplitude.</p>
 </div>
-
-
 <!-- energy and power definitions-->
 <div class="card">
-  <h3>Important property of signals: Energy and Power</h3>
-  <p>For a signal \(x(t)\), it energy and power are defined as follows:</p>
-  <div class="eq-grid">
-  <div class="eq-box"><b>Signal energy</b>\[E_x=\int_{-\infty}^{\infty}|x(t)|^2dt=\lim_{T\to\infty}\int_{-T/2}^{T/2}|x(t)|^2dt\]</div>
-  <div class="eq-box"><b>Average power</b>\[P_x=\lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2}|x(t)|^2dt\]</div>
-  </div>
-  <p>For a periodic signal \(x(t)\) with period \(T_0\), its average power can be calculated over one period:</p>
-  <div class="eq-box">\[P_x=\frac{1}{T_0}\int_{-T_0/2}^{T_0/2}|x(t)|^2dt\]</div>
-  <ul>
-  <li>Nonzero average power implies infinite energy.</li>
-  <li>Zero average power implies finite energy for the signal classes considered in this course.</li>
-  </ul>
-  </div>
-
+<h3>Important property of signals: Energy and Power</h3>
+<p>For a signal \(x(t)\), it energy and power are defined as follows:</p>
+<div class="eq-grid">
+<div class="eq-box"><b>Signal energy</b>\[E_x=\int_{-\infty}^{\infty}|x(t)|^2dt=\lim_{T\to\infty}\int_{-T/2}^{T/2}|x(t)|^2dt\]</div>
+<div class="eq-box"><b>Average power</b>\[P_x=\lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2}|x(t)|^2dt\]</div>
+</div>
+<p>For a periodic signal \(x(t)\) with period \(T_0\), its average power can be calculated over one period:</p>
+<div class="eq-box">\[P_x=\frac{1}{T_0}\int_{-T_0/2}^{T_0/2}|x(t)|^2dt\]</div>
+<ul>
+<li>Nonzero average power implies infinite energy.</li>
+<li>Zero average power implies finite energy for the signal classes considered in this course.</li>
+</ul>
+</div>
 <!--energy demo card-->
 <div class="demo-card">
-  <h3>Energy and Average Power</h3>
-  <p class="sub">Change the value of \(T\) appearing in the definition of energy and power, 
+<h3>Energy and Average Power</h3>
+<p class="sub">Change the value of \(T\) appearing in the definition of energy and power, 
     and see if they converge to a constant.</p>
-  
-  <div class="demo-controls">
-  
-  <label>
+<div class="demo-controls">
+<label>
   Signal
   <select id="energyType">
-      <option value="pulse">Finite rectangular pulse</option>
-      <option value="decay">Decaying exponential</option>
-      <option value="sine">Periodic sinusoid</option>
-  </select>
-  </label>
-  
-  <label>
+<option value="pulse">Finite rectangular pulse</option>
+<option value="decay">Decaying exponential</option>
+<option value="sine">Periodic sinusoid</option>
+</select>
+</label>
+<label>
   Observation window T
-  <input id="energyT"
-         type="range"
-         min="1"
-         max="20"
-         step="1"
-         value="8">
-  <output id="energyTOut">8</output>
-  </label>
-  
-  </div>
-  
-  <canvas id="energyPlot"
-          class="demo-canvas"
-          width="900"
-          height="320"
-          aria-label="Energy and power demonstration">
-  </canvas>
-  
-  <div class="readout">
-  <span id="energyReadout">
+  <input id="energyT" max="20" min="1" step="1" type="range" value="8"/>
+<output id="energyTOut">8</output>
+</label>
+</div>
+<canvas aria-label="Energy and power demonstration" class="demo-canvas" height="320" id="energyPlot" width="900">
+</canvas>
+<div class="readout">
+<span id="energyReadout">
   Move the slider to estimate energy and average power.
   </span>
-  </div>
-  
-  <p class="demo-note">
+</div>
+<p class="demo-note">
   Blue shading: observation interval
   \( -T/2 \le t \le T/2 \). Green region: quantity being integrated, i.e., \(|x(t)|^2\).
   </p>
-  
-  </div>
-  
-
-<h2 id="operations"><small>3</small>Basic operations on signals</h2>
-<p class="sub">Shifting, reversing, and scaling modify the signal along the time axis.</p>
-
-<p>Compared to a given signal \(x(t)\):</p>
-
-<div class="two-col">
-  <div class="eq-box">
-    <h3>Time shifting</h3>
-    <p>the signal \(x(t-t_0)\) is shifted by \(t_0\):</p>
-    <ul>
-      <li>to the right (delayed) if \(t_0>0\).</li>
-      <li>to the left (advanced) if \(t_0<0\).</li>
-      <li>\(x(t+t_0)\) shifts in the opposite directions.</li>
-    </ul>
-  </div>
-  <div class="eq-box">
-    <h3>Time scaling</h3>
-    <p>the signal \(x(at)\) is:</p>
-    <ul>
-      <li>contracted along the time axis if \(a>1\).</li>
-      <li>expanded along the time axis if \(0 \lt a \lt 1\).</li>
-    </ul>
-  </div>
-  <div class="eq-box">
-    <h3>Time reversal</h3>
-    <p>the signal \(x(-t)\) is time-reversed, i.e., flipped around the vertical axis.</p>
-  </div>
-  <div class="eq-box">
-    <h3>Combined operation</h3>
-    <p>the signal \( A\,x\!\left(a(t-t_0)\right)\) is 
-      amplitude-scaled by \(A\), time-scaled by \(a\), and time-shifted by \(t_0\).</p>
-  </div>
 </div>
-
+</section><section id="operations"><h2 id="operations"><small>3</small>Basic operations on signals</h2>
+<p class="sub">Shifting, reversing, and scaling modify the signal along the time axis.</p>
+<p>Compared to a given signal \(x(t)\):</p>
+<div class="two-col">
+<div class="eq-box">
+<h3>Time shifting</h3>
+<p>the signal \(x(t-t_0)\) is shifted by \(t_0\):</p>
+<ul>
+<li>to the right (delayed) if \(t_0&gt;0\).</li>
+<li>to the left (advanced) if \(t_0&lt;0\).</li>
+<li>\(x(t+t_0)\) shifts in the opposite directions.</li>
+</ul>
+</div>
+<div class="eq-box">
+<h3>Time scaling</h3>
+<p>the signal \(x(at)\) is:</p>
+<ul>
+<li>contracted along the time axis if \(a&gt;1\).</li>
+<li>expanded along the time axis if \(0 \lt a \lt 1\).</li>
+</ul>
+</div>
+<div class="eq-box">
+<h3>Time reversal</h3>
+<p>the signal \(x(-t)\) is time-reversed, i.e., flipped around the vertical axis.</p>
+</div>
+<div class="eq-box">
+<h3>Combined operation</h3>
+<p>the signal \( A\,x\!\left(a(t-t_0)\right)\) is 
+      amplitude-scaled by \(A\), time-scaled by \(a\), and time-shifted by \(t_0\).</p>
+</div>
+</div>
 <div class="demo-card">
 <div class="demo-head"><h3>Interactive: transform a signal</h3><span class="pill">Shift · reverse · scale</span></div>
 <div class="demo-controls">
-<label>Time shift \(t_0\) <input id="shift" type="range" min="-2" max="2" step="0.1" value="0.8"><output id="shiftOut">0.8</output></label>
-<label>Time scale \(a\) <input id="scale" type="range" min="-2" max="2" step="0.1" value="1" ><output id="scaleOut">1.0</output></label>
-<label>Amplitude \(A\) <input id="amp" type="range" min="-2" max="2" step="0.1" value="1"><output id="ampOut">1.0</output></label>
+<label>Time shift \(t_0\) <input id="shift" max="2" min="-2" step="0.1" type="range" value="0.8"/><output id="shiftOut">0.8</output></label>
+<label>Time scale \(a\) <input id="scale" max="2" min="-2" step="0.1" type="range" value="1"/><output id="scaleOut">1.0</output></label>
+<label>Amplitude \(A\) <input id="amp" max="2" min="-2" step="0.1" type="range" value="1"/><output id="ampOut">1.0</output></label>
 <button id="resetTransform" type="button">Reset</button>
 </div>
-<canvas id="transformPlot" class="demo-canvas" width="900" height="320" aria-label="Original and transformed signal plot"></canvas>
+<canvas aria-label="Original and transformed signal plot" class="demo-canvas" height="320" id="transformPlot" width="900"></canvas>
 <div class="readout"><span id="transformFormula">\(y(t)=A x(a(t-t_0))\)</span><span id="transformDescription">Positive shift: delayed to the right.</span></div>
 <p class="demo-note">The reference signal is \(x(t)=t\) for \(0 \lt t \lt 1\), and zero otherwise. The transformed signal is \(y(t)=A\,x(a(t-t_0))\). Negative \(a\) produces time reversal as well as scaling.</p>
 </div>
-
-
-
-
 <div class="card">
-  <h3>Worked example: combining signal operations</h3>
-  <p>Consider \(x(t)=2\Pi\!\left(\frac{t-1}{2}\right)\). Starting from the unit rectangular pulse \(\Pi(t)\), the signal is shifted right by 1, expanded in time by a factor of 2, and scaled in amplitude by 2.</p>
-  <div class="eq-box">\[x(t)=\begin{cases}2,&0\leq t\leq 2\\0,&\text{otherwise}\end{cases}\]</div>
-  <p>The pulse therefore has height 2, width 2, and is centered at \(t=1\).</p>
+<h3>Worked example: combining signal operations</h3>
+<p>Consider \(x(t)=2\Pi\!\left(\frac{t-1}{2}\right)\). Starting from the unit rectangular pulse \(\Pi(t)\), the signal is shifted right by 1, expanded in time by a factor of 2, and scaled in amplitude by 2.</p>
+<div class="eq-box">\[x(t)=\begin{cases}2,&amp;0\leq t\leq 2\\0,&amp;\text{otherwise}\end{cases}\]</div>
+<p>The pulse therefore has height 2, width 2, and is centered at \(t=1\).</p>
 </div>
-
-<h2 id="classification"><small>4</small>Classification of signals</h2>
+</section><section id="classification"><h2 id="classification"><small>4</small>Classification of signals</h2>
 <p class="sub">Signals can be classified according to their independent variable, predictability, periodicity, time support, symmetry, and energy or power.</p>
-
 <div class="demo-card" id="classificationExplorer">
-  <div class="demo-head">
-    <h3>Interactive: classification of signals</h3>
-    <span class="pill">Choose a property</span>
-  </div>
-
-  <div class="demo-controls">
-    <label>
+<div class="demo-head">
+<h3>Interactive: classification of signals</h3>
+<span class="pill">Choose a property</span>
+</div>
+<div class="demo-controls">
+<label>
       Signal property
       <select id="classificationType">
-        <option value="ctdt">Continuous-time vs. discrete-time</option>
-        <option value="det">Deterministic vs. random</option>
-        <option value="periodic">Periodic vs. nonperiodic</option>
-        <option value="causal">Causal vs. noncausal</option>
-        <option value="evenodd">Even vs. odd</option>
-        <option value="energy">Energy-type vs. power-type</option>
-      </select>
-    </label>
-  </div>
-
-  <div id="classificationContent"></div>
+<option value="ctdt">Continuous-time vs. discrete-time</option>
+<option value="det">Deterministic vs. random</option>
+<option value="periodic">Periodic vs. nonperiodic</option>
+<option value="causal">Causal vs. noncausal</option>
+<option value="evenodd">Even vs. odd</option>
+<option value="energy">Energy-type vs. power-type</option>
+</select>
+</label>
 </div>
-
+<div id="classificationContent"></div>
+</div>
 <!--even/odd demo-->
 <div class="demo-card" id="symDecompDemo">
-  <h3>Interactive: even and odd decomposition</h3>
-
-  <div class="demo-controls">
-    <label>Example signal
+<h3>Interactive: even and odd decomposition</h3>
+<div class="demo-controls">
+<label>Example signal
       <select id="symDecompType">
-        <option value="mix">\(x(t)=e^{-t}u(t)\)</option>
-        <option value="ramp">\(x(t)=t\,u(t)\)</option>
-        <option value="sine">\(x(t)=\sin(t)+0.35\)</option>
-      </select>
-    </label>
-
-    <button type="button" id="symDecompPlay">Replay animation</button>
-  </div>
-
-  <canvas id="symDecompCanvas"
-          class="demo-canvas"
-          width="1100" height="420"
-          aria-label="Animated even and odd signal decomposition">
-  </canvas>
-
-  <div class="readout">
-    <span id="symDecompStatus">The original signal is ready.</span>
-  </div>
+<option value="mix">\(x(t)=e^{-t}u(t)\)</option>
+<option value="ramp">\(x(t)=t\,u(t)\)</option>
+<option value="sine">\(x(t)=\sin(t)+0.35\)</option>
+</select>
+</label>
+<button id="symDecompPlay" type="button">Replay animation</button>
 </div>
-
-<h2 id="complex"><small>5</small>Complex-valued signals</h2>
+<canvas aria-label="Animated even and odd signal decomposition" class="demo-canvas" height="420" id="symDecompCanvas" width="1100">
+</canvas>
+<div class="readout">
+<span id="symDecompStatus">The original signal is ready.</span>
+</div>
+</div>
+</section><section id="complex"><h2 id="complex"><small>5</small>Complex-valued signals</h2>
 <p class="sub">Complex numbers provide a compact representation of rotating sinusoids and are central to many signal-processing tools.</p>
 <div class="two-col">
-  <div class="card">
-  <h3>Complex numbers</h3>
-    <div class="eq-box">
-    <b>Rectangular form:</b> A complex number \(z\in\mathbb{C}\) can be written as
+<div class="card">
+<h3>Complex numbers</h3>
+<div class="eq-box">
+<b>Rectangular form:</b> A complex number \(z\in\mathbb{C}\) can be written as
     \(z=a+jb,\ a,b\in\mathbb R,\ j=\sqrt{-1}\), where \(a\) and \(b\) are its real and imaginary parts.
     </div>
-    <div class="eq-box">
-    <b>Polar form:</b> A complex number \(z\in\mathbb{C}\) can be written as \(z=re^{j\theta}\), where \(r=|z|=\sqrt{a^2+b^2}\)
+<div class="eq-box">
+<b>Polar form:</b> A complex number \(z\in\mathbb{C}\) can be written as \(z=re^{j\theta}\), where \(r=|z|=\sqrt{a^2+b^2}\)
     is its magnitude and \(\theta=\angle z\) is its phase.
     </div>
-    <p class="sub">Thus: \(a=r\cos(\theta), b=r\sin(\theta)\).</p>
-  </div>
-
-  <div class="card">
-    <h3>Euler's formula </h3>
-    <div class="eq-box">
+<p class="sub">Thus: \(a=r\cos(\theta), b=r\sin(\theta)\).</p>
+</div>
+<div class="card">
+<h3>Euler's formula </h3>
+<div class="eq-box">
     \[e^{j\phi}=\cos(\phi)+j\sin(\phi)\]
     </div>
-    <div class="two-col">
-      <div class="eq-box">
+<div class="two-col">
+<div class="eq-box">
         \[\cos(\phi)=\frac{e^{j\phi}+e^{-j\phi}}{2}\]
           \[\sin(\phi)=\frac{e^{j\phi}-e^{-j\phi}}{2j}\]
       </div>
-      <div class="euler-portrait">
-        <img src="images/euler_portrait.png"
-             alt="Portrait of Leonhard Euler">
-          <small>Leonhard Euler<br>(1707–1783)</small>
-      </div>
-    </div>        
-  </div>
+<div class="euler-portrait">
+<img alt="Portrait of Leonhard Euler" src="images/euler_portrait.png"/>
+<small>Leonhard Euler<br/>(1707–1783)</small>
 </div>
-
-
+</div>
+</div>
+</div>
 <div class="card">
 <h3>Real-valued and complex-valued signals</h3>
 A <b>real-valued signal</b> takes values in \(\mathbb R\): \(x(t)\in\mathbb R\) for all \(t\). 
 A <b>complex-valued signal</b> takes values in \(\mathbb C\): \(x(t)\in\mathbb C\).
 </div>
 <div class="card">
-  <h3>Important signal: The complex sinusoid</h3>  
+<h3>Important signal: The complex sinusoid</h3>
 <div class="eq-box">\[
 x(t)=Ae^{j(2\pi f_0t+\theta)}
 =A\cos(2\pi f_0t+\theta)+jA\sin(2\pi f_0t+\theta)
 \]</div>
 <div class="two-col">
-  <div><p>Its real and imaginary parts are:</p>
-    <div class="eq-box">\[x_r(t)=A\cos(2\pi f_0t+\theta)\] \[x_i(t)=A\sin(2\pi f_0t+\theta)\]</div>
-    </div>
-    <div>
-      <p>Its magnitude and phase are:</p>
-      <div class="eq-box">\[|x(t)|=\sqrt{x_r^2(t)+x_i^2(t)}=A\] \[\angle x(t)=2\pi f_0t+\theta\]</div>      
-    </div>
+<div><p>Its real and imaginary parts are:</p>
+<div class="eq-box">\[x_r(t)=A\cos(2\pi f_0t+\theta)\] \[x_i(t)=A\sin(2\pi f_0t+\theta)\]</div>
+</div>
+<div>
+<p>Its magnitude and phase are:</p>
+<div class="eq-box">\[|x(t)|=\sqrt{x_r^2(t)+x_i^2(t)}=A\] \[\angle x(t)=2\pi f_0t+\theta\]</div>
 </div>
 </div>
-
+</div>
 <div class="demo-card">
-
-  <div class="demo-head">
-    <h3>Interactive: complex number and rotating phasor</h3>
-    <span class="pill">Complex sinusoid</span>
-  </div>
-
-  <div class="demo-controls">
-    <label>
-      Magnitude \(A\):
-      <input type="range" id="complexMagnitude"
-             min="0" max="3" step="0.1" value="2">
-      <span id="complexMagnitudeOut">2.0</span>
-    </label>
-
-    <label>
-      Freq. \(f\) (Hz):
-      <input type="range" id="complexFrequency"
-             min="0.1" max="2" step="0.1" value="0.5">
-      <span id="complexFrequencyOut">0.5</span>
-    </label>
-
-    <label>
-      Phase shift \(\phi\) (rad.):
-      <input type="range" id="complexPhaseShift"
-             min="-3.14" max="3.14" step="0.1" value="0">
-      <span id="complexPhaseShiftOut">0.00</span>
-    </label>
-
-    <button id="complexPlay">Run</button>
-  </div>
-
-  <div id="complexPolar" class="demo-note"></div>
-
-  <!-- Two synchronized plots -->
-  <div class="complex-two-plots">
-
-    <!-- Left: complex plane -->
-    <div class="complex-plot-panel">
-      <h4>Complex plane</h4>
-      <canvas id="complexPlot"
-              class="demo-canvas"
-              width="700"
-              height="340"
-              aria-label="Complex plane rotating phasor">
-      </canvas>
-    </div>
-
-    <!-- Right: real and imaginary parts versus time -->
-    <div class="complex-plot-panel">
-      <h4>Real and imaginary parts versus time</h4>
-      <canvas id="complexTimePlot"
-              class="demo-canvas"
-              width="700"
-              height="340"
-              aria-label="Real and imaginary sinusoidal signals">
-      </canvas>
-    </div>
-
-  </div>
-
-  <div class="readout-grid">
-
-    <div class="readout small">
-      <strong>Magnitude:</strong>
-      <div id="complexMag">2.0</div>
-    </div>
-
-    <div class="readout small">
-      <strong>Inst. phase (rad):</strong>
-      <div id="complexPhase">0.0</div>
-    </div>
-
-    <div class="readout small">
-      <strong>Real:</strong>
-      <div id="realOut"> A cos(&phi) = 1.0</div>
-    </div>
-
-    <div class="readout small">
-      <strong>Imaginary:</strong>
-      <div id="imagOut">A sin(&phi) = 0.0</div>
-    </div>
-
-  </div>
-
+<div class="demo-head">
+<h3>Interactive: complex number and rotating phasor</h3>
+<span class="pill">Complex sinusoid</span>
 </div>
-
+<div class="demo-controls">
+<label>
+      Magnitude \(A\):
+      <input id="complexMagnitude" max="3" min="0" step="0.1" type="range" value="2"/>
+<span id="complexMagnitudeOut">2.0</span>
+</label>
+<label>
+      Freq. \(f\) (Hz):
+      <input id="complexFrequency" max="2" min="0.1" step="0.1" type="range" value="0.5"/>
+<span id="complexFrequencyOut">0.5</span>
+</label>
+<label>
+      Phase shift \(\phi\) (rad.):
+      <input id="complexPhaseShift" max="3.14" min="-3.14" step="0.1" type="range" value="0"/>
+<span id="complexPhaseShiftOut">0.00</span>
+</label>
+<button id="complexPlay">Run</button>
+</div>
+<div class="demo-note" id="complexPolar"></div>
+<!-- Two synchronized plots -->
+<div class="complex-two-plots">
+<!-- Left: complex plane -->
+<div class="complex-plot-panel">
+<h4>Complex plane</h4>
+<canvas aria-label="Complex plane rotating phasor" class="demo-canvas" height="340" id="complexPlot" width="700">
+</canvas>
+</div>
+<!-- Right: real and imaginary parts versus time -->
+<div class="complex-plot-panel">
+<h4>Real and imaginary parts versus time</h4>
+<canvas aria-label="Real and imaginary sinusoidal signals" class="demo-canvas" height="340" id="complexTimePlot" width="700">
+</canvas>
+</div>
+</div>
+<div class="readout-grid">
+<div class="readout small">
+<strong>Magnitude:</strong>
+<div id="complexMag">2.0</div>
+</div>
+<div class="readout small">
+<strong>Inst. phase (rad):</strong>
+<div id="complexPhase">0.0</div>
+</div>
+<div class="readout small">
+<strong>Real:</strong>
+<div id="realOut"> A cos(φ) = 1.0</div>
+</div>
+<div class="readout small">
+<strong>Imaginary:</strong>
+<div id="imagOut">A sin(φ) = 0.0</div>
+</div>
+</div>
+</div>
 <div style="
     border: 1.5px solid #dc3545;
     border-left: 5px solid #dc3545;
@@ -625,105 +573,96 @@ x(t)=Ae^{j(2\pi f_0t+\theta)}
     background: rgba(220, 53, 69, 0.08);
     color: #b02a37;
 ">
-    <strong>Important:</strong>
+<strong>Important:</strong>
     In practice, physical signals are real-valued. 
     Complex-valued representations are widely used in signal processing to model physical signals.
     It makes mathematical analysis of signals and systems easier.
 </div>
-
-
 <div class="card">
-  <h3>Useful trigonometric identities and approximations</h3>
-  <p>These identities are frequently useful when manipulating sinusoidal signals and products of sinusoids.</p>
-  <div class="eq-grid">
-    <div class="eq-box">
-      <b>Product-to-sum identities</b>
+<h3>Useful trigonometric identities and approximations</h3>
+<p>These identities are frequently useful when manipulating sinusoidal signals and products of sinusoids.</p>
+<div class="eq-grid">
+<div class="eq-box">
+<b>Product-to-sum identities</b>
       \[
       \begin{aligned}
-      2\cos a\cos b&=\cos(a-b)+\cos(a+b)\\[4pt]
-      2\sin a\sin b&=\cos(a-b)-\cos(a+b)\\[4pt]
-      2\sin a\cos b&=\sin(a+b)+\sin(a-b)
+      2\cos a\cos b&amp;=\cos(a-b)+\cos(a+b)\\[4pt]
+      2\sin a\sin b&amp;=\cos(a-b)-\cos(a+b)\\[4pt]
+      2\sin a\cos b&amp;=\sin(a+b)+\sin(a-b)
       \end{aligned}
       \]
     </div>
-    <div class="eq-box">
-      <b>Angle addition and double-angle identities</b>
+<div class="eq-box">
+<b>Angle addition and double-angle identities</b>
       \[
       \begin{aligned}
-      \sin(a\pm b)&=\sin a\cos b\pm\cos a\sin b\\[4pt]
-      \cos(a\pm b)&=\cos a\cos b\mp\sin a\sin b\\[4pt]
-      \cos^2 a&=\frac{1+\cos 2a}{2}\\[4pt]
-      \sin^2 a&=\frac{1-\cos 2a}{2}
+      \sin(a\pm b)&amp;=\sin a\cos b\pm\cos a\sin b\\[4pt]
+      \cos(a\pm b)&amp;=\cos a\cos b\mp\sin a\sin b\\[4pt]
+      \cos^2 a&amp;=\frac{1+\cos 2a}{2}\\[4pt]
+      \sin^2 a&amp;=\frac{1-\cos 2a}{2}
       \end{aligned}
       \]
     </div>
-  </div>
-  <div class="eq-box">
-    <b>Small-angle approximations</b>
+</div>
+<div class="eq-box">
+<b>Small-angle approximations</b>
     \[\sin\theta\approx\theta,\qquad \cos\theta\approx 1
       \qquad (|\theta|\ll 1)\]
   </div>
-  <p class="demo-note">You are also expected to be comfortable with standard differentiation and integration methods from APSC 172 and APSC 173.</p>
+<p class="demo-note">You are also expected to be comfortable with standard differentiation and integration methods from APSC 172 and APSC 173.</p>
 </div>
-
-<h2 id="self-assessment"><small>6</small>Self-assessment</h2>
+</section><section id="self-assessment"><h2 id="self-assessment"><small>6</small>Self-assessment</h2>
 <p class="sub">Check your understanding of signal definitions, operations, classifications, and complex-valued signals.</p>
 <p class="quiz-intro">Select one answer for each question and check your results. You can retry each quiz as many times as you like.</p>
-
 <div class="quiz-grid">
-<section class="quiz-card" data-quiz>
+<section class="quiz-card" data-quiz="">
 <h3>1. Signal fundamentals</h3><div class="quiz-meta">Definitions and elementary signals · 3 questions</div>
 <fieldset class="quiz-question" data-answer="b" data-feedback="A signal is a quantity that varies as a function of an independent variable.">
 <legend>1. Which statement best describes a signal?</legend>
-<label class="quiz-option"><input type="radio" name="q1" value="a"> A constant number that never changes</label>
-<label class="quiz-option"><input type="radio" name="q1" value="b"> A quantity that varies as a function of an independent variable</label>
-<label class="quiz-option"><input type="radio" name="q1" value="c"> A device that transmits information</label>
-<label class="quiz-option"><input type="radio" name="q1" value="d"> A communication channel</label><div class="quiz-feedback"></div></fieldset>
+<label class="quiz-option"><input name="q1" type="radio" value="a"/> A constant number that never changes</label>
+<label class="quiz-option"><input name="q1" type="radio" value="b"/> A quantity that varies as a function of an independent variable</label>
+<label class="quiz-option"><input name="q1" type="radio" value="c"/> A device that transmits information</label>
+<label class="quiz-option"><input name="q1" type="radio" value="d"/> A communication channel</label><div class="quiz-feedback"></div></fieldset>
 <fieldset class="quiz-question" data-answer="c" data-feedback="The unit step is zero for negative time and one for nonnegative time.">
-<legend>2. What is the value of \(u(t)\) for \(t<0\)?</legend>
-<label class="quiz-option"><input type="radio" name="q2" value="a"> 1</label><label class="quiz-option"><input type="radio" name="q2" value="b"> Undefined</label><label class="quiz-option"><input type="radio" name="q2" value="c"> 0</label><label class="quiz-option"><input type="radio" name="q2" value="d"> \(t\)</label><div class="quiz-feedback"></div></fieldset>
+<legend>2. What is the value of \(u(t)\) for \(t&lt;0\)?</legend>
+<label class="quiz-option"><input name="q2" type="radio" value="a"/> 1</label><label class="quiz-option"><input name="q2" type="radio" value="b"/> Undefined</label><label class="quiz-option"><input name="q2" type="radio" value="c"/> 0</label><label class="quiz-option"><input name="q2" type="radio" value="d"/> \(t\)</label><div class="quiz-feedback"></div></fieldset>
 <fieldset class="quiz-question" data-answer="a" data-feedback="The impulse has unit area: its integral over all time equals one.">
 <legend>3. Which property defines the unit-area impulse?</legend>
-<label class="quiz-option"><input type="radio" name="q3" value="a"> \(\int_{-\infty}^{\infty}\delta(t)\,dt=1\)</label><label class="quiz-option"><input type="radio" name="q3" value="b"> \(\delta(t)=1\) for all \(t\)</label><label class="quiz-option"><input type="radio" name="q3" value="c"> \(\delta(t)\) is periodic</label><label class="quiz-option"><input type="radio" name="q3" value="d"> \(\delta(t)\) has finite width</label><div class="quiz-feedback"></div></fieldset>
-<div class="quiz-actions"><button type="button" class="check-quiz">Check answers</button><button type="button" class="reset-quiz">Reset</button><span class="quiz-score"></span></div>
+<label class="quiz-option"><input name="q3" type="radio" value="a"/> \(\int_{-\infty}^{\infty}\delta(t)\,dt=1\)</label><label class="quiz-option"><input name="q3" type="radio" value="b"/> \(\delta(t)=1\) for all \(t\)</label><label class="quiz-option"><input name="q3" type="radio" value="c"/> \(\delta(t)\) is periodic</label><label class="quiz-option"><input name="q3" type="radio" value="d"/> \(\delta(t)\) has finite width</label><div class="quiz-feedback"></div></fieldset>
+<div class="quiz-actions"><button class="check-quiz" type="button">Check answers</button><button class="reset-quiz" type="button">Reset</button><span class="quiz-score"></span></div>
 </section>
-
-<section class="quiz-card" data-quiz>
+<section class="quiz-card" data-quiz="">
 <h3>2. Operations and classification</h3><div class="quiz-meta">Time transformations and signal properties · 4 questions</div>
 <fieldset class="quiz-question" data-answer="b" data-feedback="For positive t₀, x(t−t₀) is delayed, which shifts the waveform to the right.">
-<legend>1. If \(t_0>0\), what does \(x(t-t_0)\) represent?</legend>
-<label class="quiz-option"><input type="radio" name="q4" value="a"> An advance to the left</label><label class="quiz-option"><input type="radio" name="q4" value="b"> A delay to the right</label><label class="quiz-option"><input type="radio" name="q4" value="c"> Amplitude scaling</label><label class="quiz-option"><input type="radio" name="q4" value="d"> Time reversal</label><div class="quiz-feedback"></div></fieldset>
+<legend>1. If \(t_0&gt;0\), what does \(x(t-t_0)\) represent?</legend>
+<label class="quiz-option"><input name="q4" type="radio" value="a"/> An advance to the left</label><label class="quiz-option"><input name="q4" type="radio" value="b"/> A delay to the right</label><label class="quiz-option"><input name="q4" type="radio" value="c"/> Amplitude scaling</label><label class="quiz-option"><input name="q4" type="radio" value="d"/> Time reversal</label><div class="quiz-feedback"></div></fieldset>
 <fieldset class="quiz-question" data-answer="d" data-feedback="When a is greater than one, x(at) is compressed along the time axis.">
-<legend>2. What happens to \(x(at)\) when \(a>1\)?</legend>
-<label class="quiz-option"><input type="radio" name="q5" value="a"> It is expanded</label><label class="quiz-option"><input type="radio" name="q5" value="b"> It is shifted to the right</label><label class="quiz-option"><input type="radio" name="q5" value="c"> Its amplitude increases</label><label class="quiz-option"><input type="radio" name="q5" value="d"> It is contracted</label><div class="quiz-feedback"></div></fieldset>
+<legend>2. What happens to \(x(at)\) when \(a&gt;1\)?</legend>
+<label class="quiz-option"><input name="q5" type="radio" value="a"/> It is expanded</label><label class="quiz-option"><input name="q5" type="radio" value="b"/> It is shifted to the right</label><label class="quiz-option"><input name="q5" type="radio" value="c"/> Its amplitude increases</label><label class="quiz-option"><input name="q5" type="radio" value="d"/> It is contracted</label><div class="quiz-feedback"></div></fieldset>
 <fieldset class="quiz-question" data-answer="a" data-feedback="An even signal is symmetric about the vertical axis and satisfies x(t)=x(−t).">
 <legend>3. Which condition defines an even signal?</legend>
-<label class="quiz-option"><input type="radio" name="q6" value="a"> \(x(t)=x(-t)\)</label><label class="quiz-option"><input type="radio" name="q6" value="b"> \(x(t)=-x(-t)\)</label><label class="quiz-option"><input type="radio" name="q6" value="c"> \(x(t)=x(t+T_0)\)</label><label class="quiz-option"><input type="radio" name="q6" value="d"> \(x(t)=0\) for \(t<0\)</label><div class="quiz-feedback"></div></fieldset>
+<label class="quiz-option"><input name="q6" type="radio" value="a"/> \(x(t)=x(-t)\)</label><label class="quiz-option"><input name="q6" type="radio" value="b"/> \(x(t)=-x(-t)\)</label><label class="quiz-option"><input name="q6" type="radio" value="c"/> \(x(t)=x(t+T_0)\)</label><label class="quiz-option"><input name="q6" type="radio" value="d"/> \(x(t)=0\) for \(t&lt;0\)</label><div class="quiz-feedback"></div></fieldset>
 <fieldset class="quiz-question" data-answer="c" data-feedback="A causal signal is zero for all negative time.">
 <legend>4. A signal is causal if:</legend>
-<label class="quiz-option"><input type="radio" name="q7" value="a"> It is periodic</label><label class="quiz-option"><input type="radio" name="q7" value="b"> It is even</label><label class="quiz-option"><input type="radio" name="q7" value="c"> \(x(t)=0\) for all \(t<0\)</label><label class="quiz-option"><input type="radio" name="q7" value="d"> Its average power is one</label><div class="quiz-feedback"></div></fieldset>
-<div class="quiz-actions"><button type="button" class="check-quiz">Check answers</button><button type="button" class="reset-quiz">Reset</button><span class="quiz-score"></span></div>
+<label class="quiz-option"><input name="q7" type="radio" value="a"/> It is periodic</label><label class="quiz-option"><input name="q7" type="radio" value="b"/> It is even</label><label class="quiz-option"><input name="q7" type="radio" value="c"/> \(x(t)=0\) for all \(t&lt;0\)</label><label class="quiz-option"><input name="q7" type="radio" value="d"/> Its average power is one</label><div class="quiz-feedback"></div></fieldset>
+<div class="quiz-actions"><button class="check-quiz" type="button">Check answers</button><button class="reset-quiz" type="button">Reset</button><span class="quiz-score"></span></div>
 </section>
-
-<section class="quiz-card" data-quiz>
+<section class="quiz-card" data-quiz="">
 <h3>3. Energy, power, and complex signals</h3><div class="quiz-meta">Signal measures and complex representation · 3 questions</div>
 <fieldset class="quiz-question" data-answer="b" data-feedback="An energy-type signal has finite total energy.">
 <legend>1. What characterizes an energy-type signal?</legend>
-<label class="quiz-option"><input type="radio" name="q8" value="a"> Infinite energy and positive finite power</label><label class="quiz-option"><input type="radio" name="q8" value="b"> Finite energy</label><label class="quiz-option"><input type="radio" name="q8" value="c"> It must be periodic</label><label class="quiz-option"><input type="radio" name="q8" value="d"> It must be complex-valued</label><div class="quiz-feedback"></div></fieldset>
+<label class="quiz-option"><input name="q8" type="radio" value="a"/> Infinite energy and positive finite power</label><label class="quiz-option"><input name="q8" type="radio" value="b"/> Finite energy</label><label class="quiz-option"><input name="q8" type="radio" value="c"/> It must be periodic</label><label class="quiz-option"><input name="q8" type="radio" value="d"/> It must be complex-valued</label><div class="quiz-feedback"></div></fieldset>
 <fieldset class="quiz-question" data-answer="a" data-feedback="Euler's formula relates the complex exponential to cosine and sine.">
 <legend>2. Which expression is Euler's formula?</legend>
-<label class="quiz-option"><input type="radio" name="q9" value="a"> \(e^{j\phi}=\cos\phi+j\sin\phi\)</label><label class="quiz-option"><input type="radio" name="q9" value="b"> \(e^{j\phi}=\sin\phi+j\cos\phi\)</label><label class="quiz-option"><input type="radio" name="q9" value="c"> \(e^{j\phi}=\cos\phi-j\cos\phi\)</label><label class="quiz-option"><input type="radio" name="q9" value="d"> \(e^{j\phi}=1+j\phi\)</label><div class="quiz-feedback"></div></fieldset>
+<label class="quiz-option"><input name="q9" type="radio" value="a"/> \(e^{j\phi}=\cos\phi+j\sin\phi\)</label><label class="quiz-option"><input name="q9" type="radio" value="b"/> \(e^{j\phi}=\sin\phi+j\cos\phi\)</label><label class="quiz-option"><input name="q9" type="radio" value="c"/> \(e^{j\phi}=\cos\phi-j\cos\phi\)</label><label class="quiz-option"><input name="q9" type="radio" value="d"/> \(e^{j\phi}=1+j\phi\)</label><div class="quiz-feedback"></div></fieldset>
 <fieldset class="quiz-question" data-answer="d" data-feedback="For z=a+jb, the magnitude is the Euclidean distance from the origin: sqrt(a²+b²).">
 <legend>3. If \(z=a+jb\), what is its magnitude?</legend>
-<label class="quiz-option"><input type="radio" name="q10" value="a"> \(a+b\)</label><label class="quiz-option"><input type="radio" name="q10" value="b"> \(a^2+b^2\)</label><label class="quiz-option"><input type="radio" name="q10" value="c"> \(a-b\)</label><label class="quiz-option"><input type="radio" name="q10" value="d"> \(\sqrt{a^2+b^2}\)</label><div class="quiz-feedback"></div></fieldset>
-<div class="quiz-actions"><button type="button" class="check-quiz">Check answers</button><button type="button" class="reset-quiz">Reset</button><span class="quiz-score"></span></div>
+<label class="quiz-option"><input name="q10" type="radio" value="a"/> \(a+b\)</label><label class="quiz-option"><input name="q10" type="radio" value="b"/> \(a^2+b^2\)</label><label class="quiz-option"><input name="q10" type="radio" value="c"/> \(a-b\)</label><label class="quiz-option"><input name="q10" type="radio" value="d"/> \(\sqrt{a^2+b^2}\)</label><div class="quiz-feedback"></div></fieldset>
+<div class="quiz-actions"><button class="check-quiz" type="button">Check answers</button><button class="reset-quiz" type="button">Reset</button><span class="quiz-score"></span></div>
 </section>
 </div>
-
-<footer><b>Dr. Anas Chaaban, P.Eng.</b> · School of Engineering · University of British Columbia (UBC) · <a href="mailto:anas.chaaban@ubc.ca">anas.chaaban@ubc.ca</a><br>© Anas Chaaban. Not to be copied, used, revised, or distributed without explicit written permission from the copyright owner.</footer>
-</main>
-
-
+<footer><b>Dr. Anas Chaaban, P.Eng.</b> · School of Engineering · University of British Columbia (UBC) · <a href="mailto:anas.chaaban@ubc.ca">anas.chaaban@ubc.ca</a><br/>© Anas Chaaban. Not to be copied, used, revised, or distributed without explicit written permission from the copyright owner.</footer>
+</section></main>
 <script>
   (function(){
   'use strict';
@@ -3034,7 +2973,5 @@ drawTimePlot();
 })();
 
 </script>
-
-
 </body>
 </html>
