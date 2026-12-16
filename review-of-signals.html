@@ -162,7 +162,6 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
     <label class="lecture-nav-label" for="lectureNav">Go to</label>
     <select id="lectureNav" class="lecture-nav" aria-label="Navigate to another course page" onchange="if(this.value) window.location.href=this.value">
       <option value="index.html">Course home</option>
-      <option value="preliminaries.html">Preliminaries</option>
       <option value="introduction.html">Lec 1 · Introduction</option>
       <option value="review-of-signals.html" selected>Lec 2 · Review of Signals</option>
       <option value="review-of-systems.html">Lec 3 · Review of Systems</option>
@@ -252,6 +251,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
         <option value="tri">Triangular signal</option>
         <option value="sinc">Sinc signal</option>
         <option value="impulse">Impulse (delta) signal</option>
+        <option value="sign">Signum signal</option>
       </select>
     </label>
   </div>
@@ -408,6 +408,13 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 
 
 
+
+<div class="card">
+  <h3>Worked example: combining signal operations</h3>
+  <p>Consider \(x(t)=2\Pi\!\left(\frac{t-1}{2}\right)\). Starting from the unit rectangular pulse \(\Pi(t)\), the signal is shifted right by 1, expanded in time by a factor of 2, and scaled in amplitude by 2.</p>
+  <div class="eq-box">\[x(t)=\begin{cases}2,&0\leq t\leq 2\\0,&\text{otherwise}\end{cases}\]</div>
+  <p>The pulse therefore has height 2, width 2, and is centered at \(t=1\).</p>
+</div>
 
 <h2 id="classification"><small>4</small>Classification of signals</h2>
 <p class="sub">Signals can be classified according to their independent variable, predictability, periodicity, time support, symmetry, and energy or power.</p>
@@ -631,6 +638,40 @@ x(t)=Ae^{j(2\pi f_0t+\theta)}
 </div>
 
 
+<div class="card">
+  <h3>Useful trigonometric identities and approximations</h3>
+  <p>These identities are frequently useful when manipulating sinusoidal signals and products of sinusoids.</p>
+  <div class="eq-grid">
+    <div class="eq-box">
+      <b>Product-to-sum identities</b>
+      \[
+      \begin{aligned}
+      2\cos a\cos b&=\cos(a-b)+\cos(a+b)\\[4pt]
+      2\sin a\sin b&=\cos(a-b)-\cos(a+b)\\[4pt]
+      2\sin a\cos b&=\sin(a+b)+\sin(a-b)
+      \end{aligned}
+      \]
+    </div>
+    <div class="eq-box">
+      <b>Angle addition and double-angle identities</b>
+      \[
+      \begin{aligned}
+      \sin(a\pm b)&=\sin a\cos b\pm\cos a\sin b\\[4pt]
+      \cos(a\pm b)&=\cos a\cos b\mp\sin a\sin b\\[4pt]
+      \cos^2 a&=\frac{1+\cos 2a}{2}\\[4pt]
+      \sin^2 a&=\frac{1-\cos 2a}{2}
+      \end{aligned}
+      \]
+    </div>
+  </div>
+  <div class="eq-box">
+    <b>Small-angle approximations</b>
+    \[\sin\theta\approx\theta,\qquad \cos\theta\approx 1
+      \qquad (|\theta|\ll 1)\]
+  </div>
+  <p class="demo-note">You are also expected to be comfortable with standard differentiation and integration methods from APSC 172 and APSC 173.</p>
+</div>
+
 <h2 id="self-assessment"><small>6</small>Self-assessment quizzes</h2>
 <p class="sub">Check your understanding of signal definitions, operations, classifications, and complex-valued signals.</p>
 <p class="quiz-intro">Select one answer for each question and check your results. You can retry each quiz as many times as you like.</p>
@@ -787,6 +828,11 @@ x(t)=Ae^{j(2\pi f_0t+\theta)}
     title:'Impulse (delta) signal',
     formula:String.raw`\[\delta(t),\qquad \int_{-\infty}^{\infty}\delta(t)\,dt=1\]`,
     description:String.raw`The ideal impulse is zero everywhere except at \(t=0\), and has unit area. Its arrow in the plot represents the ideal impulse, not an ordinary finite-height pulse.`
+   },
+   sign:{
+    title:'Signum signal',
+    formula:String.raw`\[\operatorname{sign}(t)=\begin{cases}1,&t>0\\0,&t=0\\-1,&t<0\end{cases}\]`,
+    description:String.raw`The signum signal indicates the sign of its argument: it is −1 for negative time, zero at the origin, and +1 for positive time.`
    }
   };
   
@@ -830,6 +876,22 @@ x(t)=Ae^{j(2\pi f_0t+\theta)}
     ctx.fillStyle=C.text;
     ctx.textAlign='left';
     ctx.fillText('area = 1',x+12,yt+4);
+   }else if(kind==='sign'){
+    ctx.strokeStyle=C.blue;
+    ctx.fillStyle=C.background;
+    ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.moveTo(r.X(-4),r.Y(-1));
+    ctx.lineTo(r.X(0),r.Y(-1));
+    ctx.moveTo(r.X(0),r.Y(1));
+    ctx.lineTo(r.X(4),r.Y(1));
+    ctx.stroke();
+    [[0,-1],[0,1]].forEach(([t,v])=>{
+     ctx.beginPath();ctx.arc(r.X(t),r.Y(v),4,0,2*Math.PI);
+     ctx.fill();ctx.stroke();
+    });
+    ctx.fillStyle=C.orange;
+    ctx.beginPath();ctx.arc(r.X(0),r.Y(0),4,0,2*Math.PI);ctx.fill();
    }else if(kind==='step'||kind==='rect'){
     ctx.strokeStyle=C.blue;
     ctx.lineWidth=3;
