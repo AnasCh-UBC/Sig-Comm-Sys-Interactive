@@ -41,8 +41,15 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 <div class="over">Lecture 09 · Analog Modulation and Broadcasting</div><h1>SSB AM and Broadcasting</h1>
 <p class="lede">Single-sideband and vestigial-sideband modulation reduce transmission bandwidth, while radio receivers translate broadcast channels to convenient intermediate frequencies for demodulation.</p>
 <div class="meta"><div><b>Instructor</b>Dr. Anas Chaaban, P.Eng.<br>UBC School of Engineering</div><div><b>Course</b>APSC 270 · Signals and Communication Systems</div><div><b>Focus</b>SSB AM, Hilbert transforms, VSB AM, coherent demodulation, AM/FM broadcasting.</div></div>
-<div class="card"><h3>Contents</h3><ol class="toc">
-<li><a href="#ssb"><b>1</b> Single-sideband AM</a></li><li><a href="#vsb"><b>2</b> Vestigial-sideband AM</a></li><li><a href="#demod"><b>3</b> SSB/VSB demodulation</a></li><li><a href="#amradio"><b>4</b> AM radio broadcasting</a></li><li><a href="#fmradio"><b>5</b> FM radio broadcasting</a></li><li><a href="#quiz"><b>6</b> Self-assessment</a></li></ol></div>
+<div class="card"><h3>Contents</h3>
+    <ol class="toc">
+    <li><a href="#ssb"><b>1</b> Single-sideband AM</a></li>
+    <li><a href="#vsb"><b>2</b> Vestigial-sideband AM</a></li>
+    <li><a href="#amradio"><b>3</b> AM radio broadcasting</a></li>
+    <li><a href="#fmradio"><b>4</b> FM radio broadcasting</a></li>
+    <li><a href="#quiz"><b>5</b> Self-assessment</a></li>
+    </ol>
+</div>
 
 
 
@@ -990,27 +997,164 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
   </div>
 
 
-<div class="wd" id="vsbDemo"><div class="cap">Interactive 9.2</div><h3>Explore the VSB complementary-filter condition</h3><p class="sub">The two curves represent the overlapping portions of the shifted bandpass-filter responses. Their sum should be approximately constant across the baseband.</p><div class="ctl"><label>Vestige width (relative): <output id="vsbVVal">0.35</output><input id="vsbV" type="range" min="0.1" max="0.9" step="0.05" value="0.35"></label><label>Message bandwidth \(W\): <output id="vsbWVal">5 kHz</output><input id="vsbW" type="range" min="2" max="10" step="1" value="5"></label></div><canvas id="vsbCanvas" width="900" height="330"></canvas><div class="readout" id="vsbRead"></div></div>
-<div class="callout"><b>Key idea:</b> Unlike SSB, VSB does not eliminate the unwanted sideband completely. The vestige makes practical filtering easier, while the complementary-response condition preserves the message after demodulation.</div>
+<div class="callout"><b>Key idea:</b> Unlike SSB, VSB does not eliminate the unwanted sideband completely. 
+    The vestige makes practical filtering easier, while the complementary BPF response
+     preserves the message after demodulation.</div>
+
 </section>
 
-<section id="demod"><h2><small>3</small> Implementation of SSB/VSB demodulation</h2>
-<p>The general receiver architecture is the same coherent structure used for DSB-SC: recover a carrier, multiply the received signal by the synchronized carrier, and apply a lowpass filter.</p>
-<p>In SSB and VSB systems, a small carrier (pilot) is often transmitted with the signal. A narrowband BPF centered at the carrier frequency extracts this pilot for carrier recovery.</p>
-<div class="grid"><div class="tile"><h3>Why coherent detection?</h3><p>SSB and VSB generally do not have the strong carrier component needed for a simple envelope detector. The receiver must use a phase-coherent local oscillator.</p></div><div class="tile"><h3>Role of the pilot</h3><p>A weak carrier component gives the receiver a frequency and phase reference, reducing carrier-recovery error.</p></div></div>
+
+
+
+
+
+<section id="amradio"><h2><small>3</small> AM radio broadcasting</h2>
+
+    <div class="card"><h3>Transmission</h3>
+        Commercial AM broadcasting uses a message bandwidth \(W=5\) kHz, and modulation using 
+        conventional AM in the frequency band \(535\le f_c\le 1605\) kHz.
+        <div class="eq">The resulting AM bandwidth is \(2W=10\) kHz.</div>
+    </div>
+
+    <div class="card"><h3>Reception</h3>
+        In commercial AM broadcasting, after the user selects an AM channel to listen to, 
+        a <b>superheterodyne receiver</b> is used:
+        <ul>
+            <li>It first translates that channel to a fixed intermediate frequency (IF),</li>
+            <li>and then demodulates the message from the IF to baseband.</li>
+        </ul>        
+    </div>
+    <p class="sub">Why is reception done in two steps?</p>
+    <p>This allows the receiver to use a single demodulator for all AM channels. 
+        The demodulator always demodulators from IF to baseband, regardless of the frequency of the selected AM channel. 
+    The first step takes care of shifting the selected AM channel to the IF.
+    </p>
+
+    <div class="diagram">
+        <svg class="mod" viewBox="0 2 680 140"
+             style="display:block;width:100%;max-width:680px;height:auto;margin:auto"
+             role="img" aria-label="AM superheterodyne receiver block diagram">
+          <defs>
+            <marker id="superhetArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
+                    markerWidth="7" markerHeight="6" orient="auto">
+              <path d="M0 0.8L9 4L0 7.2L2.2 4Z"
+                    fill="#000000" stroke="none"/>
+            </marker>
+          </defs>
+      
+          <!-- Input: Antenna -->
+          <foreignObject x="4" y="34" width="66" height="32">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
+              Antenna
+            </div>
+          </foreignObject>
+      
+          <!-- Antenna -> RF amp. -->
+          <path d="M72 50H116" fill="none" stroke="#000000" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
+      
+          <!-- RF amp. block -->
+          <rect x="120" y="31" width="76" height="38" rx="4.5"
+                fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
+          <foreignObject x="120" y="31" width="76" height="38">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
+              RF amp.
+            </div>
+          </foreignObject>
+      
+          <!-- RF amp. -> Mixer (otimes) -->
+          <path d="M196 50H234" fill="none" stroke="#000000" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
+      
+          <!-- Carrier frequency label fc above mixer -->
+          <foreignObject x="228" y="4" width="44" height="22">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
+              \(f_c\)
+            </div>
+          </foreignObject>
+      
+          <!-- Mixer symbol (otimes) centered at (250, 50) -->
+          <foreignObject x="234" y="32" width="32" height="36">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
+              \(\otimes\)
+            </div>
+          </foreignObject>
+      
+          <!-- LO @ f_LO -> up to mixer -->
+          <path d="M250 104V70" fill="none" stroke="#000000" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
+          <rect x="206" y="104" width="88" height="30" rx="4.5"
+                fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
+          <foreignObject x="206" y="104" width="88" height="30">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
+              LO @ \(f_{\mathrm{LO}}\)
+            </div>
+          </foreignObject>
+      
+          <!-- Mixer -> IF amp. -->
+          <path d="M268 50H324" fill="none" stroke="#000000" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
+      
+          <!-- IF frequency label f_IF above IF amp. -->
+          <foreignObject x="342" y="4" width="44" height="22">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
+              \(f_{\mathrm{IF}}\)
+            </div>
+          </foreignObject>
+      
+          <!-- IF amp. block -->
+          <rect x="328" y="31" width="76" height="38" rx="4.5"
+                fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
+          <foreignObject x="328" y="31" width="76" height="38">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
+              IF amp.
+            </div>
+          </foreignObject>
+      
+          <!-- IF amp. -> Demod. -->
+          <path d="M404 50H446" fill="none" stroke="#000000" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
+      
+          <!-- Demod. block -->
+          <rect x="450" y="31" width="78" height="38" rx="4.5"
+                fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
+          <foreignObject x="450" y="31" width="78" height="38">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
+              Demod.
+            </div>
+          </foreignObject>
+      
+          <!-- Demod. -> Audio amp. -->
+          <path d="M528 50H570" fill="none" stroke="#000000" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
+      
+          <!-- Audio amp. block -->
+          <rect x="574" y="31" width="96" height="38" rx="4.5"
+                fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
+          <foreignObject x="574" y="31" width="96" height="38">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
+              Audio amp.
+            </div>
+          </foreignObject>
+        </svg>
+      </div>
+
+    <p>The RF amplifier selects the desired station and rejects the image channel. The mixer shifts the desired station to the fixed IF, where a fixed IF amplifier provides most of the channel selectivity. An envelope detector then recovers the audio message.</p>
+    <div class="card"><h3>Superheterodyne frequency relationships</h3><div class="eq">\[f_{IF}=455\text{ kHz},\qquad f_{LO}=f_c+f_{IF},\qquad f'_c=f_{LO}+f_{IF}=f_c+2f_{IF}.\]</div><p>The image frequency is separated from the desired carrier by \(2f_{IF}\). The RF filter must reject this image before mixing, because it would otherwise also translate to the same IF.</p></div>
+    <div class="wd" id="amDemo"><div class="cap">Interactive 9.3</div><h3>Calculate the local oscillator and image frequencies</h3><p class="sub">Tune the receiver to a station in the AM broadcast band. The IF is fixed at 455 kHz.</p><div class="ctl"><label>Desired station carrier fc (kHz): <output id="amFcVal">740 kHz</output><input id="amFc" type="range" min="535" max="1605" step="5" value="740"></label></div><canvas id="amCanvas" width="900" height="290"></canvas><div class="readout" id="amRead"></div></div>
+    <div class="card"><h3>Worked example: tuning to 740 kHz</h3><p>For \(f_c=740\text{ kHz}\):</p><div class="eq">\[f_{LO}=740+455=1195\text{ kHz}\]</div><div class="eq">\[f'_c=1195+455=1650\text{ kHz}.\]</div><p>The unwanted image at 1650 kHz would also mix down to 455 kHz. The RF amplifier rejects it before the mixer.</p></div>
 </section>
 
-<section id="amradio"><h2><small>4</small> AM radio broadcasting</h2>
-<p>Commercial AM broadcasting uses conventional AM in the medium-frequency band. The broadcast channel is selected and translated to a fixed intermediate frequency (IF) using a <b>superheterodyne receiver</b>.</p>
-<div class="grid"><div class="tile"><h3>Broadcast band</h3><div class="eq">\[535\text{ kHz}\le f_c\le1605\text{ kHz}\]</div><p>Adjacent carrier frequencies are spaced by 10 kHz.</p></div><div class="tile"><h3>Message and channel bandwidth</h3><div class="eq">\[W=5\text{ kHz},\qquad B=2W=10\text{ kHz}.\]</div><p>The message is limited to approximately 5 kHz.</p></div></div>
-<div class="diagram"><svg class="flow-svg" viewBox="0 0 820 155" role="img" aria-label="AM superheterodyne receiver block diagram"><defs><marker id="amarr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker></defs><g class="wire" marker-end="url(#amarr)"><path d="M85 65H145M225 65H275M325 65H385M465 65H525M605 65H675"/><path d="M300 125V92"/></g><rect class="blk" x="145" y="42" width="80" height="46" rx="5"/><rect class="blk" x="275" y="42" width="50" height="46" rx="5"/><rect class="blk" x="385" y="42" width="80" height="46" rx="5"/><rect class="blk" x="525" y="42" width="80" height="46" rx="5"/><rect class="blk" x="675" y="42" width="100" height="46" rx="5"/><rect class="blk" x="255" y="125" width="90" height="28" rx="5"/><g text-anchor="middle"><text x="45" y="70">Antenna</text><text x="185" y="70">RF amp.</text><text x="300" y="70">×</text><text x="425" y="70">IF amp.</text><text x="565" y="70">Demod.</text><text x="725" y="70">Audio amp.</text><text x="300" y="144">LO @ fLO</text><text x="300" y="22">fc</text><text x="425" y="22">fIF</text></g></svg></div>
-<p>The RF amplifier selects the desired station and rejects the image channel. The mixer shifts the desired station to the fixed IF, where a fixed IF amplifier provides most of the channel selectivity. An envelope detector then recovers the audio message.</p>
-<div class="card"><h3>Superheterodyne frequency relationships</h3><div class="eq">\[f_{IF}=455\text{ kHz},\qquad f_{LO}=f_c+f_{IF},\qquad f'_c=f_{LO}+f_{IF}=f_c+2f_{IF}.\]</div><p>The image frequency is separated from the desired carrier by \(2f_{IF}\). The RF filter must reject this image before mixing, because it would otherwise also translate to the same IF.</p></div>
-<div class="wd" id="amDemo"><div class="cap">Interactive 9.3</div><h3>Calculate the local oscillator and image frequencies</h3><p class="sub">Tune the receiver to a station in the AM broadcast band. The IF is fixed at 455 kHz.</p><div class="ctl"><label>Desired station carrier fc (kHz): <output id="amFcVal">740 kHz</output><input id="amFc" type="range" min="535" max="1605" step="5" value="740"></label></div><canvas id="amCanvas" width="900" height="290"></canvas><div class="readout" id="amRead"></div></div>
-<div class="card"><h3>Worked example: tuning to 740 kHz</h3><p>For \(f_c=740\text{ kHz}\):</p><div class="eq">\[f_{LO}=740+455=1195\text{ kHz}\]</div><div class="eq">\[f'_c=1195+455=1650\text{ kHz}.\]</div><p>The unwanted image at 1650 kHz would also mix down to 455 kHz. The RF amplifier rejects it before the mixer.</p></div>
-</section>
-
-<section id="fmradio"><h2><small>5</small> FM radio broadcasting</h2>
+<section id="fmradio"><h2><small>4</small> FM radio broadcasting</h2>
 <p>FM broadcasting uses a higher carrier-frequency band and a much larger peak frequency deviation than narrowband communication systems.</p>
 <div class="grid"><div class="tile"><h3>Broadcast band</h3><div class="eq">\[88\text{ MHz}\le f_c\le108\text{ MHz}\]</div><p>Typical channel spacing is 200 kHz (e.g., 88.1, 88.3, 88.5 MHz).</p></div><div class="tile"><h3>Peak deviation</h3><div class="eq">\[\Delta f_{\max}=75\text{ kHz}\]</div><p>Receivers commonly use a fixed IF of 10.7 MHz.</p></div></div>
 <div class="diagram"><svg class="flow-svg" viewBox="0 0 820 165" role="img" aria-label="FM superheterodyne receiver with limiter and discriminator"><defs><marker id="fmarr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker></defs><g class="wire" marker-end="url(#fmarr)"><path d="M75 60H135M215 60H270M320 60H375M455 60H510M590 60H645M710 60H770M295 125V90"/></g><rect class="blk" x="135" y="37" width="80" height="46" rx="5"/><rect class="blk" x="270" y="37" width="50" height="46" rx="5"/><rect class="blk" x="375" y="37" width="80" height="46" rx="5"/><rect class="blk" x="510" y="37" width="80" height="46" rx="5"/><rect class="blk" x="645" y="37" width="65" height="46" rx="5"/><rect class="blk" x="260" y="125" width="70" height="28" rx="5"/><g text-anchor="middle"><text x="40" y="65">Antenna</text><text x="175" y="65">RF amp.</text><text x="295" y="65">×</text><text x="415" y="65">IF amp.</text><text x="550" y="65">Limiter</text><text x="677" y="65">Discrim.</text><text x="785" y="65">Audio</text><text x="295" y="144">LO</text><text x="415" y="20">fIF = 10.7 MHz</text></g></svg></div>
@@ -1021,7 +1165,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 <div class="diagram"><svg class="flow-svg" viewBox="0 0 800 175" role="img" aria-label="Stereo FM encoding and decoding concept"><defs><marker id="starr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker></defs><g class="wire" marker-end="url(#starr)"><path d="M70 45H160M70 125H160M220 45H310M220 125H310M390 85H485M555 85H650"/></g><rect class="blk" x="160" y="22" width="60" height="46" rx="5"/><rect class="blk" x="160" y="102" width="60" height="46" rx="5"/><rect class="blk" x="310" y="62" width="80" height="46" rx="5"/><rect class="blk" x="485" y="62" width="70" height="46" rx="5"/><g text-anchor="middle"><text x="35" y="50">L, R</text><text x="190" y="50">Sum</text><text x="190" y="130">Diff.</text><text x="350" y="89">DSB-AM</text><text x="520" y="89">FM</text><text x="710" y="89">Stereo FM</text><text x="350" y="145">Pilot tone added to multiplex signal</text></g></svg></div>
 </section>
 
-<section id="quiz"><h2><small>6</small> Self-assessment</h2><p>Check your understanding of SSB, VSB, coherent demodulation, and radio receivers.</p>
+<section id="quiz"><h2><small>5</small> Self-assessment</h2><p>Check your understanding of SSB, VSB, coherent demodulation, and radio receivers.</p>
 <div class="quiz-grid" id="lectureQuiz">
 <div class="quiz-card"><h3>Question 1</h3><fieldset class="quiz-question"><legend>If the message bandwidth is \(W\), what bandwidth does ideal SSB require?</legend><label class="quiz-option"><input type="radio" name="q1" value="a"> \(2W\)</label><label class="quiz-option"><input type="radio" name="q1" value="b"> \(W\)</label><label class="quiz-option"><input type="radio" name="q1" value="c"> \(4W\)</label></fieldset><p class="quiz-feedback" id="f1"></p></div>
 <div class="quiz-card"><h3>Question 2</h3><fieldset class="quiz-question"><legend>What condition allows VSB demodulation to recover the message without frequency-dependent distortion?</legend><label class="quiz-option"><input type="radio" name="q2" value="a"> \(H(f-f_c)+H(f+f_c)\) is constant over the message band</label><label class="quiz-option"><input type="radio" name="q2" value="b"> The carrier amplitude is zero</label><label class="quiz-option"><input type="radio" name="q2" value="c"> The two sidebands do not overlap at all</label></fieldset><p class="quiz-feedback" id="f2"></p></div>
@@ -1709,22 +1853,22 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     const stageIdx = p < 0.5 ? 0 : (p < 1.5 ? 1 : 2);
     const meta = [
       {
-        hdr: 'Before multiplier: X_VSB(f)',
+        hdr: 'X_VSB(f)',
         hdrColor: '#62d99a',
         foot: 'VSB spectrum around ±fc',
-        exp: 'Before the multiplier, the VSB input \\(x_{\\mathrm{VSB}}(t)\\) has its vestigial sideband spectrum centered around \\(-f_c\\) and \\(+f_c\\).'
+        exp: 'Before the multiplier, the VSB signal \\(x_{\\mathrm{VSB}}(t)\\) has its spectrum around \\(-f_c\\) and \\(+f_c\\).'
       },
       {
-        hdr: 'After multiplier: V(f) at 0 & ±2fc',
+        hdr: 'V(f)',
         hdrColor: '#55c8f2',
         foot: 'Baseband around f = 0 plus images at ±2fc',
-        exp: 'Multiplying \\(x_{\\mathrm{VSB}}(t)\\) by \\(\\cos(2\\pi f_c t)\\) shifts components to baseband (\\(f=0\\)) and \\(\\pm 2f_c\\); complementary VSB roll-off restores a flat baseband passband.'
+        exp: 'Multiplying by \\(\\cos(2\\pi f_c t)\\) shifts components to (\\(f=0\\)) and \\(\\pm 2f_c\\).'
       },
       {
-        hdr: 'After LPF [-W, W]: Baseband M̂(f)',
+        hdr: 'M̂(f)',
         hdrColor: '#62d99a',
-        foot: 'Images at ±2fc removed; baseband [-W, W] kept',
-        exp: 'Passing through the low-pass filter over \\([-W, W]\\) rejects the high-frequency images around \\(\\pm 2f_c\\) and recovers the baseband message spectrum.'
+        foot: 'Images at ±2fc removed',
+        exp: 'Passing through the LPF rejects the high-frequency images and recovers the message.'
       }
     ][stageIdx];
 
