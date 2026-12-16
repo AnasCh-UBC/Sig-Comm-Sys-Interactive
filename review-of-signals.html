@@ -523,6 +523,7 @@ x(t)=Ae^{j(2\pi f_0t+\theta)}
 <span id="complexPhaseShiftOut">0.00</span>
 </label>
 <button id="complexPlay">Run</button>
+<button type="button" id="complexReset">Reset</button>
 </div>
 <div class="demo-note" id="complexPolar"></div>
 <!-- Two synchronized plots -->
@@ -1236,6 +1237,35 @@ if (complexPlaying) {
 }
 });
 
+
+// ------------------------------------------
+// Reset demo
+// ------------------------------------------
+
+complexReset.addEventListener('click', () => {
+
+// Stop animation
+complexPlaying = false;
+
+if (complexRaf !== null) {
+  cancelAnimationFrame(complexRaf);
+  complexRaf = null;
+}
+
+complexLastTime = null;
+complexTime = 0;
+
+// Restore initial control values
+complexMagnitude.value = 1;
+complexFrequency.value = 0.5;
+complexPhaseShift.value = 0;
+
+// Restore button label
+complexPlay.textContent = 'Run';
+
+// Redraw and update all readouts
+drawComplex();
+});
 
 // ------------------------------------------
 // Initialize
