@@ -1013,7 +1013,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     <div class="card"><h3>Transmission: Conventional AM</h3>
         Commercial AM broadcasting uses a message bandwidth \(W=5\) kHz, and modulation using 
         conventional AM in the frequency band \(535\le f_c\le 1605\) kHz.
-        <div class="eq">The resulting AM bandwidth is \(2W=10\) kHz.</div>
+        <p>The resulting AM bandwidth is \(2W=10\) kHz.</p>
     </div>
 
     <div class="card"><h3>Reception: Superheterodyne receiver</h3>
@@ -1026,130 +1026,133 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     </div>
     <p class="sub">In commercial AM, the intermediate frequency is \(f_{IF}=455\) kHz.</p>
 
+
+    <div class="diagram">
+      <svg class="mod" viewBox="0 2 680 140"
+           style="display:block;width:100%;max-width:680px;height:auto;margin:auto"
+           role="img" aria-label="AM superheterodyne receiver block diagram">
+        <defs>
+          <marker id="superhetArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
+                  markerWidth="7" markerHeight="6" orient="auto">
+            <path d="M0 0.8L9 4L0 7.2L2.2 4Z"
+                  fill="#000000" stroke="none"/>
+          </marker>
+        </defs>
+    
+        <!-- Input: Antenna -->
+        <foreignObject x="4" y="34" width="66" height="32">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+               style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
+            Antenna
+          </div>
+        </foreignObject>
+    
+        <!-- Antenna -> RF amp. -->
+        <path d="M72 50H116" fill="none" stroke="#000000" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
+    
+        <!-- RF amp. block -->
+        <rect x="120" y="31" width="76" height="38" rx="4.5"
+              fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
+        <foreignObject x="120" y="31" width="76" height="38">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+               style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
+            RF amp.
+          </div>
+        </foreignObject>
+    
+        <!-- RF amp. -> Mixer (otimes) -->
+        <path d="M196 50H234" fill="none" stroke="#000000" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
+    
+        <!-- Carrier frequency label fc above mixer -->
+        <foreignObject x="142" y="4" width="44" height="22">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+               style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
+            @ \(f_c\)
+          </div>
+        </foreignObject>
+    
+        <!-- Mixer symbol (otimes) centered at (250, 50) -->
+        <foreignObject x="234" y="32" width="32" height="36">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+               style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
+            \(\otimes\)
+          </div>
+        </foreignObject>
+    
+        <!-- LO @ f_LO -> up to mixer -->
+        <path d="M250 104V70" fill="none" stroke="#000000" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
+        <rect x="206" y="104" width="88" height="30" rx="4.5"
+              fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
+        <foreignObject x="206" y="104" width="88" height="30">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+               style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
+            LO @ \(f_{\mathrm{LO}}\)
+          </div>
+        </foreignObject>
+    
+        <!-- Mixer -> IF amp. -->
+        <path d="M268 50H324" fill="none" stroke="#000000" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
+    
+        <!-- IF frequency label f_IF above IF amp. -->
+        <foreignObject x="342" y="4" width="44" height="22">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+               style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
+            @ \(f_{\mathrm{IF}}\)
+          </div>
+        </foreignObject>
+    
+        <!-- IF amp. block -->
+        <rect x="328" y="31" width="76" height="38" rx="4.5"
+              fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
+        <foreignObject x="328" y="31" width="76" height="38">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+               style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
+            IF amp.
+          </div>
+        </foreignObject>
+    
+        <!-- IF amp. -> Demod. -->
+        <path d="M404 50H446" fill="none" stroke="#000000" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
+    
+        <!-- Demod. block -->
+        <rect x="450" y="31" width="78" height="38" rx="4.5"
+              fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
+        <foreignObject x="450" y="31" width="78" height="38">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+               style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
+            Demod.
+          </div>
+        </foreignObject>
+    
+        <!-- Demod. -> Audio amp. -->
+        <path d="M528 50H570" fill="none" stroke="#000000" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
+    
+        <!-- Audio amp. block -->
+        <rect x="574" y="31" width="96" height="38" rx="4.5"
+              fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
+        <foreignObject x="574" y="31" width="96" height="38">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+               style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
+            Audio amp.
+          </div>
+        </foreignObject>
+      </svg>
+    </div>
+
+
     <div class="callout"><h3>Why is reception done in two steps?</h3>
         This allows the receiver to use a single demodulator for all AM stations. 
         The demodulator always demodulators from IF to baseband, regardless of the frequency of the selected AM station. 
         The first step takes care of shifting the selected AM station to the IF.
     </div>
 
-    <div class="diagram">
-        <svg class="mod" viewBox="0 2 680 140"
-             style="display:block;width:100%;max-width:680px;height:auto;margin:auto"
-             role="img" aria-label="AM superheterodyne receiver block diagram">
-          <defs>
-            <marker id="superhetArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
-                    markerWidth="7" markerHeight="6" orient="auto">
-              <path d="M0 0.8L9 4L0 7.2L2.2 4Z"
-                    fill="#000000" stroke="none"/>
-            </marker>
-          </defs>
-      
-          <!-- Input: Antenna -->
-          <foreignObject x="4" y="34" width="66" height="32">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
-                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
-              Antenna
-            </div>
-          </foreignObject>
-      
-          <!-- Antenna -> RF amp. -->
-          <path d="M72 50H116" fill="none" stroke="#000000" stroke-width="1.6"
-                stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
-      
-          <!-- RF amp. block -->
-          <rect x="120" y="31" width="76" height="38" rx="4.5"
-                fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-          <foreignObject x="120" y="31" width="76" height="38">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
-                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
-              RF amp.
-            </div>
-          </foreignObject>
-      
-          <!-- RF amp. -> Mixer (otimes) -->
-          <path d="M196 50H234" fill="none" stroke="#000000" stroke-width="1.6"
-                stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
-      
-          <!-- Carrier frequency label fc above mixer -->
-          <foreignObject x="156" y="4" width="44" height="22">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
-                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
-              @ \(f_c\)
-            </div>
-          </foreignObject>
-      
-          <!-- Mixer symbol (otimes) centered at (250, 50) -->
-          <foreignObject x="234" y="32" width="32" height="36">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
-                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%">
-              \(\otimes\)
-            </div>
-          </foreignObject>
-      
-          <!-- LO @ f_LO -> up to mixer -->
-          <path d="M250 104V70" fill="none" stroke="#000000" stroke-width="1.6"
-                stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
-          <rect x="206" y="104" width="88" height="30" rx="4.5"
-                fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-          <foreignObject x="206" y="104" width="88" height="30">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
-                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
-              LO @ \(f_{\mathrm{LO}}\)
-            </div>
-          </foreignObject>
-      
-          <!-- Mixer -> IF amp. -->
-          <path d="M268 50H324" fill="none" stroke="#000000" stroke-width="1.6"
-                stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
-      
-          <!-- IF frequency label f_IF above IF amp. -->
-          <foreignObject x="342" y="4" width="44" height="22">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
-                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
-              @ \(f_{\mathrm{IF}}\)
-            </div>
-          </foreignObject>
-      
-          <!-- IF amp. block -->
-          <rect x="328" y="31" width="76" height="38" rx="4.5"
-                fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-          <foreignObject x="328" y="31" width="76" height="38">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
-                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
-              IF amp.
-            </div>
-          </foreignObject>
-      
-          <!-- IF amp. -> Demod. -->
-          <path d="M404 50H446" fill="none" stroke="#000000" stroke-width="1.6"
-                stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
-      
-          <!-- Demod. block -->
-          <rect x="450" y="31" width="78" height="38" rx="4.5"
-                fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-          <foreignObject x="450" y="31" width="78" height="38">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
-                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
-              Demod.
-            </div>
-          </foreignObject>
-      
-          <!-- Demod. -> Audio amp. -->
-          <path d="M528 50H570" fill="none" stroke="#000000" stroke-width="1.6"
-                stroke-linecap="round" stroke-linejoin="round" marker-end="url(#superhetArrow)"/>
-      
-          <!-- Audio amp. block -->
-          <rect x="574" y="31" width="96" height="38" rx="4.5"
-                fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-          <foreignObject x="574" y="31" width="96" height="38">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
-                 style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
-              Audio amp.
-            </div>
-          </foreignObject>
-        </svg>
-      </div>
-
+    
       <div class="card"><h3>Image frequency</h3>
         <p>Suppose we what to shift the selected station with frequecy \(f_c\) to \(-f_{\rm IF}\). To do this, 
           we need an LO frequency \(f_{\rm LO}=f_c+f_{IF}\).</p>
@@ -1195,7 +1198,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
           <!-- Top status header -->
           <text id="imgPlotHeader" x="310" y="15" text-anchor="middle"
                 fill="#cbd5e1" font-size="9.5" font-weight="600">
-            Stage 0: Input Spectrum — Desired f_c (Vertical Stripes) &amp; Image f'_c (Horizontal Stripes)
+            Input Spectrum — Desired f_c (Vertical Stripes) &amp; Image f'_c (Horizontal Stripes)
           </text>
       
           <g clip-path="url(#imgPlotClip)">
@@ -1479,13 +1482,12 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
   </div>
 
 <div class="card"><h3>Stereo FM</h3>
-  <p>Stereo FM transmits information for both left and right audio channels.</p>  
+  <p>Stereo FM transmits information for both the left audio channel signal \(m_l(t)\) and right audio channel signal \(m_r(t)\).</p>  
 </div>
 
-Let the left and right audio channel signals be denoted \(l(t)\) and \(r(t)\).
 <div class="card"><h3>Transmission</h3>
     <ul>
-      <li>The sum and difference signals are formed: \(s(t)=l(t)+r(t)\) and \(d(t)=l(t)-r(t).\)</li>
+      <li>The sum and difference signals are formed: \(s(t)=m_l(t)+m_r(t)\) and \(d(t)=m_l(t)-m_ r(t).\)</li>
       <li>\(s(t)\) and \(d(t)\) are modulated onto different subcarriers using DSB-AM.</li>
       <li>A pilot tone is added.</li> 
       <li>The resulting signal frequency-modulates the carrier.</li>
@@ -1494,8 +1496,8 @@ Let the left and right audio channel signals be denoted \(l(t)\) and \(r(t)\).
 
 <div class="diagram stereo-fm-interactive" id="stereoFmDemo">
 
-  <!-- Compact combined canvas: stereo FM transmitter block diagram above, baseband spectrum below -->
-  <svg id="stereoFmSvg" class="mod" viewBox="0 2 680 288"
+  <!-- Combined canvas: stereo FM transmitter block diagram above with generous vertical spacing, baseband spectrum below -->
+  <svg id="stereoFmSvg" class="mod" viewBox="0 2 680 356"
        style="display:block;width:100%;max-width:680px;height:auto;margin:auto"
        role="img" aria-label="Stereo FM transmitter block diagram and multiplexed baseband spectrum">
     <defs>
@@ -1504,7 +1506,7 @@ Let the left and right audio channel signals be denoted \(l(t)\) and \(r(t)\).
         <path d="M0 0.8L9 4L0 7.2L2.2 4Z"
               fill="#000000" stroke="none"/>
       </marker>
-      <marker id="sfmSpecArrow" viewBox="0 0_10 8" refX="8.5" refY="4"
+      <marker id="sfmSpecArrow" viewBox="0 0 10 8" refX="8.5" refY="4"
               markerWidth="5.5" markerHeight="4.5" orient="auto">
         <path d="M0 0L9 4L0 8Z" fill="#d2dbe7" stroke="none"/>
       </marker>
@@ -1513,40 +1515,40 @@ Let the left and right audio channel signals be denoted \(l(t)\) and \(r(t)\).
       </clipPath>
     </defs>
 
-    <!-- ================= STEREO FM TRANSMITTER BLOCK DIAGRAM (y = 2..152) ================= -->
-    <!-- Left audio channel m_l(t) (L) -->
-    <foreignObject x="2" y="16" width="64" height="28">
+    <!-- ================= STEREO FM TRANSMITTER BLOCK DIAGRAM (y = 2..196) ================= -->
+    <!-- Left audio channel m_l(t) (L) at y = 32 -->
+    <foreignObject x="2" y="18" width="64" height="28">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
-        \(m_l(t)\) <span style="font-size:10.5px;color:#b91c1c">(L)</span>
+        \(m_l(t)\)
       </div>
     </foreignObject>
 
-    <!-- Right audio channel m_r(t) (R) -->
-    <foreignObject x="2" y="88" width="64" height="28">
+    <!-- Right audio channel m_r(t) (R) at y = 148 -->
+    <foreignObject x="2" y="134" width="64" height="28">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
-        \(m_r(t)\) <span style="font-size:10.5px;color:#b91c1c">(R)</span>
+        \(m_r(t)\)
       </div>
     </foreignObject>
 
     <!-- Horizontal lines from L and R -->
-    <path d="M68 30H102" fill="none" stroke="#000000" stroke-width="1.6"
+    <path d="M68 32H102" fill="none" stroke="#000000" stroke-width="1.6"
           stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sfmArrow)"/>
-    <path d="M68 102H102" fill="none" stroke="#000000" stroke-width="1.6"
+    <path d="M68 148H102" fill="none" stroke="#000000" stroke-width="1.6"
           stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sfmArrow)"/>
 
     <!-- Cross-routing taps for L+R and L-R -->
-    <circle cx="84" cy="30" r="2.4" fill="#000000"/>
-    <circle cx="92" cy="102" r="2.4" fill="#000000"/>
-    <path d="M84 30V86L104 98" fill="none" stroke="#000000" stroke-width="1.5"
+    <circle cx="84" cy="32" r="2.4" fill="#000000"/>
+    <circle cx="92" cy="148" r="2.4" fill="#000000"/>
+    <path d="M84 32V132L104 144" fill="none" stroke="#000000" stroke-width="1.5"
           stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sfmArrow)"/>
-    <path d="M92 102V46L104 34" fill="none" stroke="#000000" stroke-width="1.5"
+    <path d="M92 148V48L104 36" fill="none" stroke="#000000" stroke-width="1.5"
           stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sfmArrow)"/>
 
-    <!-- Sum node (+) for L + R -->
-    <circle cx="116" cy="30" r="11" fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-    <foreignObject x="105" y="19" width="22" height="22">
+    <!-- Sum node (+) for L + R at (116, 32) -->
+    <circle cx="116" cy="32" r="11" fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
+    <foreignObject x="105" y="21" width="22" height="22">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
         +
@@ -1555,91 +1557,91 @@ Let the left and right audio channel signals be denoted \(l(t)\) and \(r(t)\).
     <foreignObject x="128" y="4" width="84" height="18">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:11px;color:#b91c1c">
-        \(L+R\) (mono)
+        \(s(t)\) (mono)
       </div>
     </foreignObject>
 
-    <!-- Difference node (+) with (-) input for L - R -->
-    <circle cx="116" cy="102" r="11" fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-    <foreignObject x="105" y="91" width="22" height="22">
+    <!-- Difference node (+) with (-) input for L - R at (116, 148) -->
+    <circle cx="116" cy="148" r="11" fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
+    <foreignObject x="105" y="137" width="22" height="22">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
         +
       </div>
     </foreignObject>
-    <foreignObject x="96" y="114" width="16" height="15">
+    <foreignObject x="96" y="160" width="16" height="15">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:11px">
         −
       </div>
     </foreignObject>
-    <foreignObject x="128" y="115" width="64" height="18">
+    <foreignObject x="128" y="162" width="64" height="18">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:11px;color:#b91c1c">
-        \(L-R\)
+        \(d(t)\)
       </div>
     </foreignObject>
 
     <!-- Arrows to Preemphasis blocks -->
-    <path d="M127 30H186" fill="none" stroke="#000000" stroke-width="1.6"
+    <path d="M127 32H186" fill="none" stroke="#000000" stroke-width="1.6"
           stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sfmArrow)"/>
-    <path d="M127 102H186" fill="none" stroke="#000000" stroke-width="1.6"
+    <path d="M127 148H186" fill="none" stroke="#000000" stroke-width="1.6"
           stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sfmArrow)"/>
 
-    <!-- Upper Preemphasis -->
-    <rect x="190" y="12" width="84" height="36" rx="4.5"
+    <!-- Upper Preemphasis at y = 14..50 -->
+    <rect x="190" y="14" width="84" height="36" rx="4.5"
           fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-    <foreignObject x="190" y="12" width="84" height="36">
+    <foreignObject x="190" y="14" width="84" height="36">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:11.5px">
         Preemphasis
       </div>
     </foreignObject>
 
-    <!-- Lower Preemphasis -->
-    <rect x="190" y="84" width="84" height="36" rx="4.5"
+    <!-- Lower Preemphasis at y = 130..166 -->
+    <rect x="190" y="130" width="84" height="36" rx="4.5"
           fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-    <foreignObject x="190" y="84" width="84" height="36">
+    <foreignObject x="190" y="130" width="84" height="36">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:11.5px">
         Preemphasis
       </div>
     </foreignObject>
 
-    <!-- Lower Preemphasis -> DSB-SC AM modulator -->
-    <path d="M274 102H316" fill="none" stroke="#000000" stroke-width="1.6"
+    <!-- Lower Preemphasis -> DSB-SC AM modulator at y = 126..170 -->
+    <path d="M274 148H316" fill="none" stroke="#000000" stroke-width="1.6"
           stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sfmArrow)"/>
 
-    <rect x="320" y="80" width="94" height="44" rx="4.5"
+    <rect x="320" y="126" width="94" height="44" rx="4.5"
           fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-    <foreignObject x="320" y="80" width="94" height="44">
+    <foreignObject x="320" y="126" width="94" height="44">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:11px;line-height:1.15">
         DSB–SC AM<br/>modulator
       </div>
     </foreignObject>
 
-    <!-- 19 kHz Pilot oscillator & Frequency doubler (38 kHz) -->
-    <circle cx="468" cy="54" r="11" fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-    <foreignObject x="457" y="43" width="22" height="22">
+    <!-- 19 kHz Pilot oscillator & Frequency doubler (38 kHz) centered vertically between upper and lower branches (y = 84) -->
+    <circle cx="468" cy="84" r="11" fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
+    <foreignObject x="457" y="73" width="22" height="22">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px">
         ~
       </div>
     </foreignObject>
-    <foreignObject x="444" y="24" width="76" height="17">
+    <foreignObject x="444" y="54" width="76" height="17">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:10.5px;color:#b91c1c">
         Pilot 19 kHz
       </div>
     </foreignObject>
 
-    <!-- Pilot -> Frequency doubler -->
-    <path d="M457 54H418" fill="none" stroke="#000000" stroke-width="1.5"
+    <!-- Pilot -> Frequency doubler at y = 66..102 -->
+    <path d="M457 84H418" fill="none" stroke="#000000" stroke-width="1.5"
           stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sfmArrow)"/>
-    <rect x="320" y="36" width="94" height="36" rx="4.5"
+    <rect x="320" y="66" width="94" height="36" rx="4.5"
           fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-    <foreignObject x="320" y="36" width="94" height="36">
+    <foreignObject x="320" y="66" width="94" height="36">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:11px;line-height:1.15">
         Frequency<br/>doubler
@@ -1647,18 +1649,18 @@ Let the left and right audio channel signals be denoted \(l(t)\) and \(r(t)\).
     </foreignObject>
 
     <!-- Frequency doubler -> 38 kHz to DSB-SC modulator -->
-    <path d="M367 72V76" fill="none" stroke="#000000" stroke-width="1.5"
+    <path d="M367 102V122" fill="none" stroke="#000000" stroke-width="1.5"
           stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sfmArrow)"/>
-    <foreignObject x="272" y="54" width="54" height="16">
+    <foreignObject x="312" y="103" width="52" height="18">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:10.5px;color:#b91c1c">
         38 kHz
       </div>
     </foreignObject>
 
-    <!-- Multiplex adder (+) before FM modulator -->
-    <circle cx="526" cy="54" r="11" fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-    <foreignObject x="515" y="43" width="22" height="22">
+    <!-- Multiplex adder (+) at (526, 84) -->
+    <circle cx="526" cy="84" r="11" fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
+    <foreignObject x="515" y="73" width="22" height="22">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:12.5px">
         +
@@ -1666,32 +1668,32 @@ Let the left and right audio channel signals be denoted \(l(t)\) and \(r(t)\).
     </foreignObject>
 
     <!-- Upper L+R -> multiplex adder -->
-    <path d="M274 30H526V40" fill="none" stroke="#000000" stroke-width="1.6"
+    <path d="M274 32H526V70" fill="none" stroke="#000000" stroke-width="1.6"
           stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sfmArrow)"/>
 
     <!-- Pilot -> multiplex adder -->
-    <path d="M479 54H512" fill="none" stroke="#000000" stroke-width="1.6"
+    <path d="M479 84H512" fill="none" stroke="#000000" stroke-width="1.6"
           stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sfmArrow)"/>
 
     <!-- Lower DSB-SC (L-R at 38 kHz) -> multiplex adder -->
-    <path d="M414 102H526V68" fill="none" stroke="#000000" stroke-width="1.6"
+    <path d="M414 148H526V98" fill="none" stroke="#000000" stroke-width="1.6"
           stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sfmArrow)"/>
 
-    <!-- Multiplex adder -> FM modulator -->
-    <path d="M537 54H580" fill="none" stroke="#000000" stroke-width="1.6"
+    <!-- Multiplex adder -> FM modulator at y = 64..104 -->
+    <path d="M537 84H580" fill="none" stroke="#000000" stroke-width="1.6"
           stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sfmArrow)"/>
 
-    <rect x="584" y="34" width="90" height="40" rx="4.5"
+    <rect x="584" y="64" width="90" height="40" rx="4.5"
           fill="var(--surface,#fff)" stroke="#000000" stroke-width="1.6"/>
-    <foreignObject x="584" y="34" width="90" height="40">
+    <foreignObject x="584" y="64" width="90" height="40">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:11.5px;line-height:1.15">
         FM<br/>modulator
       </div>
     </foreignObject>
 
-    <!-- ================= COMPACT BASEBAND SPECTRUM PLOT (y = 138..286) ================= -->
-    <g id="sfmSpectrumPlot" transform="translate(8 138)">
+    <!-- ================= BASEBAND SPECTRUM PLOT (shifted down to y = 204..352) ================= -->
+    <g id="sfmSpectrumPlot" transform="translate(8 204)">
       <rect x="0" y="0" width="664" height="148" rx="7"
             fill="#05090f" stroke="#263444" stroke-width="1.2"/>
 
@@ -2626,15 +2628,15 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
 
     const isShifted = p >= 0.5;
     const hdr = isShifted
-      ? 'Stage 1: Shifted — Desired at -f_IF, Image at +f_IF (f > 0)'
-      : 'Stage 0: Input Spectrum — Desired f_c (Vertical Stripes) & Image f\'_c (Horizontal Stripes)';
+      ? 'Shifted — Desired at -f_IF, Image at +f_IF'
+      : 'Input Spectrum — Desired f_c (Vertical Stripes) & Image f\'_c (Horizontal Stripes)';
     const hdrColor = isShifted ? '#fde68a' : '#cbd5e1';
     const foot = isShifted
-      ? 'Desired station f_c lands at -f_IF while image f\'_c lands at +f_IF (and vice versa for f < 0).'
-      : 'All channels (blue, vertically striped desired, horizontally striped image) shift equally.';
+      ? 'Desired station f_c lands at -f_IF while image f\'_c lands at +f_IF.'
+      : 'All channels shift equally when mixed with LO.';
     const exp = isShifted
-      ? '<strong>Stage 1 (Shifted spectrum):</strong> Shifting all channels equally moves the desired station at \\(f_c\\) to \\(-f_{\\mathrm{IF}}\\) and the image channel at \\(f_c\'\\) to \\(+f_{\\mathrm{IF}}\\) for \\(f&gt;0\\) (and oppositely for \\(f&lt;0\\)), creating image interference.'
-      : '<strong>Stage 0 (Input spectrum):</strong> Desired channel (vertical stripes) is at \\(\\pm f_c\\) and image channel (horizontal stripes) is at \\(\\pm f_c\'\\), surrounded by blue adjacent channels.';
+      ? 'Shifting all channels equally moves the desired station at \\(f_c\\) to \\(-f_{\\mathrm{IF}}\\) and the image channel at \\(f_c\'\\) to \\(+f_{\\mathrm{IF}}\\) for \\(f&gt;0\\) (and oppositely for \\(f&lt;0\\)), creating image interference.'
+      : 'Desired channel (vertical stripes) is at \\(\\pm f_c\\) and image channel (horizontal stripes) is at \\(\\pm f_c\'\\), surrounded by blue adjacent channels.';
 
     $('imgPlotHeader').textContent = hdr;
     $('imgPlotHeader').setAttribute('fill', hdrColor);
@@ -2769,13 +2771,13 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
         hdr: 'Stage 1: Pilot Tone Added at 19 kHz',
         hdrColor: '#fde68a',
         foot: '19 kHz pilot tone provides phase/frequency reference for stereo decoding',
-        exp: '<strong>Stage 1 (19 kHz Pilot):</strong> A \\(19\\text{ kHz}\\) pilot tone is inserted above the \\(15\\text{ kHz}\\) mono band and fed to a frequency doubler to generate a coherent \\(38\\text{ kHz}\\) subcarrier[cite: 2].'
+        exp: '<strong>Stage 1 (19 kHz Pilot):</strong> A \\(19\\text{ kHz}\\) pilot tone is inserted above the \\(15\\text{ kHz}\\) mono band and fed to a frequency doubler to generate a coherent \\(38\\text{ kHz}\\) subcarrier.'
       },
       {
         hdr: 'Stage 2: Full Stereo Multiplex (0–53 kHz) -> FM Modulator',
         hdrColor: '#6ee7b7',
         foot: 'L−R is DSB–SC modulated onto 38 kHz (23–53 kHz) and summed with L+R and 19 kHz pilot',
-        exp: '<strong>Stage 2 (Stereo \\(L-R\\) around \\(38\\text{ kHz}\\)):</strong> Preemphasized \\(L-R\\) DSB–SC modulates the \\(38\\text{ kHz}\\) carrier (spanning \\(23\\text{–}53\\text{ kHz}\\)) and combines with \\(L+R\\) and the \\(19\\text{ kHz}\\) pilot into the FM modulator[cite: 2].'
+        exp: '<strong>Stage 2 (Stereo \\(L-R\\) around \\(38\\text{ kHz}\\)):</strong> Preemphasized \\(L-R\\) DSB–SC modulates the \\(38\\text{ kHz}\\) carrier (spanning \\(23\\text{–}53\\text{ kHz}\\)) and combines with \\(L+R\\) and the \\(19\\text{ kHz}\\) pilot into the FM modulator.'
       }
     ][stageIdx];
 
@@ -2852,7 +2854,6 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
 
   render();
 })();
-
 
 
 </script>
