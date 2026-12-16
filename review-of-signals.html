@@ -190,6 +190,10 @@ main.wrap>section>h2 small{color:var(--acc);margin-right:.4em;font:700 .8em syst
 .quiz-score{font-size:.88rem;color:var(--acc);font-weight:650}
 .section-kicker{color:var(--acc)}
 @media(max-width:700px){header{align-items:flex-start;flex-wrap:wrap}.site-title{flex-basis:100%}.header-right{width:100%;justify-content:flex-start;flex-wrap:wrap}.demo-card{padding:12px}.demo-controls label{width:100%;justify-content:space-between}.demo-controls input[type=range]{width:48%}.signal-grid,.eq-grid,.quiz-grid,.two-col{grid-template-columns:1fr}}
+
+/* Interactive demo labels: match the Lecture 7 treatment. */
+.demo-card .cap{color:var(--acc);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.demo-card h3{margin:.2em 0 .5em;font-size:1.02rem;color:var(--fg)}
 </style>
 <script>
 window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};
@@ -271,10 +275,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
   These elementary signals are useful building blocks for describing and analyzing communication systems.
 </p>
 <div class="demo-card">
-<div class="demo-head">
-<h3>Interactive: explore important signals</h3>
-<span class="pill">Choose a signal</span>
-</div>
+<div class="cap">Interactive 2.1</div><h3>explore important signals</h3>
 <div class="demo-controls">
 <label>
       Choose a signal
@@ -333,7 +334,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 </div>
 <!--energy demo card-->
 <div class="demo-card">
-<h3>Energy and Average Power</h3>
+<div class="cap">Interactive 2.2</div><h3>Energy and Average Power</h3>
 <p class="sub">Change the value of \(T\) appearing in the definition of energy and power, 
     and see if they converge to a constant.</p>
 <div class="demo-controls">
@@ -395,7 +396,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 </div>
 </div>
 <div class="demo-card">
-<div class="demo-head"><h3>Interactive: transform a signal</h3><span class="pill">Shift · reverse · scale</span></div>
+<div class="cap">Interactive 2.3</div><h3>transform a signal</h3>
 <div class="demo-controls">
 <label>Time shift \(t_0\) <input id="shift" max="2" min="-2" step="0.1" type="range" value="0.8"/><output id="shiftOut">0.8</output></label>
 <label>Time scale \(a\) <input id="scale" max="2" min="-2" step="0.1" type="range" value="1"/><output id="scaleOut">1.0</output></label>
@@ -415,10 +416,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 </section><section id="classification"><h2 id="classification"><small>4</small>Classification of signals</h2>
 <p class="sub">Signals can be classified according to their independent variable, predictability, periodicity, time support, symmetry, and energy or power.</p>
 <div class="demo-card" id="classificationExplorer">
-<div class="demo-head">
-<h3>Interactive: classification of signals</h3>
-<span class="pill">Choose a property</span>
-</div>
+<div class="cap">Interactive 2.4</div><h3>classification of signals</h3>
 <div class="demo-controls">
 <label>
       Signal property
@@ -436,7 +434,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 </div>
 <!--even/odd demo-->
 <div class="demo-card" id="symDecompDemo">
-<h3>Interactive: even and odd decomposition</h3>
+<div class="cap">Interactive 2.5</div><h3>even and odd decomposition</h3>
 <div class="demo-controls">
 <label>Example signal
       <select id="symDecompType">
@@ -507,10 +505,7 @@ x(t)=Ae^{j(2\pi f_0t+\theta)}
 </div>
 </div>
 <div class="demo-card">
-<div class="demo-head">
-<h3>Interactive: complex number and rotating phasor</h3>
-<span class="pill">Complex sinusoid</span>
-</div>
+<div class="cap">Interactive 2.6</div><h3>complex number and rotating phasor</h3>
 <div class="demo-controls">
 <label>
       Magnitude \(A\):
