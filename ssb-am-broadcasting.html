@@ -1557,7 +1557,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     <foreignObject x="128" y="4" width="84" height="18">
       <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
            style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:11px;color:#b91c1c">
-        \(s(t)\) (mono)
+        \(s(t)\)
       </div>
     </foreignObject>
 
@@ -1711,7 +1711,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
         <g id="sfmMonoGroup">
           <path d="M60 92 C85 92, 95 28, 120 28 C145 28, 155 92, 180 92 Z"
                 fill="#38bdf8" fill-opacity=".28" stroke="#7dd3fc" stroke-width="1.5"/>
-          <text x="120" y="24" text-anchor="middle" fill="#bae6fd" font-size="8.2" font-weight="600">L + R (Mono)</text>
+          <text x="120" y="24" text-anchor="middle" fill="#bae6fd" font-size="8.2" font-weight="600">\(s(t)\) (Mono)</text>
         </g>
 
         <!-- 19 kHz Pilot tone (x = 212) -->
@@ -1728,7 +1728,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
           <path d="M364 92 C388 92, 398 42, 424 42 C450 42, 460 92, 484 92 Z"
                 fill="#62d99a" fill-opacity=".25" stroke="#6ee7b7" stroke-width="1.45"/>
           <line x1="364" y1="24" x2="364" y2="94" stroke="#94a3b8" stroke-width=".85" stroke-dasharray="2.5 2"/>
-          <text x="364" y="22" text-anchor="middle" fill="#cbd5e1" font-size="8" font-weight="600">L − R around 38 kHz carrier</text>
+          <text x="364" y="22" text-anchor="middle" fill="#cbd5e1" font-size="8" font-weight="600">\(d(t)\) around 38 kHz carrier</text>
         </g>
       </g>
 
@@ -1787,14 +1787,14 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
          style="font-size:11.5px;line-height:1.4;margin-top:6px;
                 padding:7px 9px;border-radius:6px;
                 background:var(--surface-2,#f1f5f9);color:var(--text,#172033)">
-      <strong>Stage 0 (Mono channel \(L+R\)):</strong> Left and right signals \(m_l(t)\) and \(m_r(t)\) form the \(0\text{–}15\text{ kHz}\) mono baseband spectrum \(L+R\) (compatible with mono FM receivers).
+      Left and right signals \(m_l(t)\) and \(m_r(t)\) form the \(0\text{–}15\text{ kHz}\) mono baseband spectrum (compatible with mono FM receivers).
     </div>
   </div>
 </div>
 
 
 
-  <div class="card"><b>Reception</b>
+  <div class="card"><h3>Reception</h3>
     At the receiver, 
     <ul>
       <li>FM demodulation is used to get the AM-modulated sum and difference signals.</li>
@@ -1804,7 +1804,6 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
     </ul>  
   </div>
 
-<div class="diagram"><svg class="flow-svg" viewBox="0 0 800 175" role="img" aria-label="Stereo FM encoding and decoding concept"><defs><marker id="starr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker></defs><g class="wire" marker-end="url(#starr)"><path d="M70 45H160M70 125H160M220 45H310M220 125H310M390 85H485M555 85H650"/></g><rect class="blk" x="160" y="22" width="60" height="46" rx="5"/><rect class="blk" x="160" y="102" width="60" height="46" rx="5"/><rect class="blk" x="310" y="62" width="80" height="46" rx="5"/><rect class="blk" x="485" y="62" width="70" height="46" rx="5"/><g text-anchor="middle"><text x="35" y="50">L, R</text><text x="190" y="50">Sum</text><text x="190" y="130">Diff.</text><text x="350" y="89">DSB-AM</text><text x="520" y="89">FM</text><text x="710" y="89">Stereo FM</text><text x="350" y="145">Pilot tone added to multiplex signal</text></g></svg></div>
 </section>
 
 <section id="quiz"><h2><small>5</small> Self-assessment</h2><p>Check your understanding of SSB, VSB, coherent demodulation, and radio receivers.</p>
@@ -2762,22 +2761,22 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
     const stageIdx = p < 0.5 ? 0 : (p < 1.5 ? 1 : 2);
     const meta = [
       {
-        hdr: 'Stage 0: Mono Baseband — L+R (0–15 kHz)',
+        hdr: 'Mono Baseband — \\(s(t)\\) (0–15 kHz)',
         hdrColor: '#bae6fd',
-        foot: 'L+R occupies 0–15 kHz for backward-compatible mono reception',
-        exp: '<strong>Stage 0 (Mono channel \\(L+R\\)):</strong> Left and right signals \\(m_l(t)\\) and \\(m_r(t)\\) form the \\(0\\text{–}15\\text{ kHz}\\) mono baseband spectrum \\(L+R\\) (compatible with mono FM receivers).'
+        foot: 'Occupies 0–15 kHz for backward-compatible mono reception',
+        exp: 'Left and right signals \\(m_l(t)\\) and \\(m_r(t)\\) form the \\(0\\text{–}15\\text{ kHz}\\) mono baseband spectrum (compatible with mono FM receivers).'
       },
       {
-        hdr: 'Stage 1: Pilot Tone Added at 19 kHz',
+        hdr: 'Pilot Tone Added at 19 kHz',
         hdrColor: '#fde68a',
         foot: '19 kHz pilot tone provides phase/frequency reference for stereo decoding',
-        exp: '<strong>Stage 1 (19 kHz Pilot):</strong> A \\(19\\text{ kHz}\\) pilot tone is inserted above the \\(15\\text{ kHz}\\) mono band and fed to a frequency doubler to generate a coherent \\(38\\text{ kHz}\\) subcarrier.'
+        exp: 'A \\(19\\text{ kHz}\\) pilot tone is inserted above the \\(15\\text{ kHz}\\) mono band and fed to a frequency doubler to generate a coherent \\(38\\text{ kHz}\\) subcarrier.'
       },
       {
-        hdr: 'Stage 2: Full Stereo Multiplex (0–53 kHz) -> FM Modulator',
+        hdr: 'The difference \\(d(t)\\) AM modulated to 38 kHz is added',
         hdrColor: '#6ee7b7',
-        foot: 'L−R is DSB–SC modulated onto 38 kHz (23–53 kHz) and summed with L+R and 19 kHz pilot',
-        exp: '<strong>Stage 2 (Stereo \\(L-R\\) around \\(38\\text{ kHz}\\)):</strong> Preemphasized \\(L-R\\) DSB–SC modulates the \\(38\\text{ kHz}\\) carrier (spanning \\(23\\text{–}53\\text{ kHz}\\)) and combines with \\(L+R\\) and the \\(19\\text{ kHz}\\) pilot into the FM modulator.'
+        foot: 'Difference signal is DSB–SC AM modulated onto a 38 kHz carrier and added to the rest',
+        exp: 'The resulting signal spans 0–53 kHz and combines \\(s(t)\\), the \\(19\\text{ kHz}\\) pilot, and \\(d(t)\\) shifted to 38 kHz. It is sent to the FM modulator.'
       }
     ][stageIdx];
 
@@ -2853,7 +2852,7 @@ const answers={q1:'b',q2:'a',q3:'b',q4:'c',q5:'b',q6:'a'},quiz=$('lectureQuiz');
   });
 
   render();
-})();
+})();  
 
 
 </script>
