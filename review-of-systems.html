@@ -1166,17 +1166,16 @@ In the study of LTI systems, the unit impulse (also known as Dirac impulse) is a
         Consider the following rectangular pulse:
       </p>
       <div class="eq-box">
-        \[
-        \delta_\varepsilon(t)=\frac{1}{\varepsilon}\Pi\left(\frac{t}{\varepsilon}\right)
+        \[\frac{1}{\Delta}\Pi\left(\frac{t}{\Delta}\right)
         \]
       </div>
       <p class="sub">
-        Note: It has width \(\varepsilon\), height \(1/\varepsilon\), and area 1.
+        Note: It has width \(\Delta\), height \(1/\Delta\), and area 1.
       </p>
 
       <p>
-        As \(\varepsilon\to 0^+\), \(\delta_{\varepsilon}(t)\) becomes infinitely narrow and tall,
-        approaching the Dirac impulse (in distributional).
+        As \(\Delta\to 0^+\), this signal becomes infinitely narrow and tall,
+        approaching the Dirac impulse \(\delta(t)\) (in distributional sense).
       </p>
   </div>
 
@@ -1231,60 +1230,33 @@ In the study of LTI systems, the unit impulse (also known as Dirac impulse) is a
   </div>
 </div>
 
-  <div class="insight-box">
-
-    <h3>Engineering Connection: Why Is the Impulse Important?</h3>
-
-    <p>
-      The response of an LTI system to an impulse
-      is called its <b>impulse response</b>,
-      denoted \(h(t)\).
-    </p>
-
-    <p>
-      Knowing \(h(t)\) allows us to determine
-      the response to a general input \(x(t)\)
-      using convolution:
-    </p>
-
+<div class="card"><h3>Engineering Connection: Why is the impulse important?</h3>
+    An LTI system is fully characterized by its impulse response: 
     <div class="eq-box">
-      \[
-      y(t)=x(t)*h(t)
-      \]
+      The <b>impulse response</b> of a system, denoted $h(t)$, is the output of the LTI system when its input is an impulse $\delta(t)$.
     </div>
-
-  </div>
-
-
-
-
-
-
-<div class="card"><b>Impulse response</b>
-  <div class="grid">
-    <div class="tile">
-      An LTI system is fully characterized by
-      its <b>impulse response</b> $h(t)$, i.e., its output when the input is an impulse $\delta(t)$.
-    </div>
-    <div class="tile">
-      An LTI system is causal if and only if its impulse response $h(t)$ is a causal signal, i.e., $h(t)=0$ for $t\lt 0$.
-    </div>
-  </div>
+</div>
+<p class="sub">
+  An LTI system is causal if and only if its impulse response $h(t)$ is a causal signal, i.e., $h(t)=0$ for $t\lt 0$.
 </div>
 
-<div class="callout"><b>Question:</b> if the output for $\delta(t)$ is $h(t)$, what is the output for a general input $x(t)$?</div>
+<div class="question-callout">
+  <div class="question-icon">?</div>
+   If the output for $\delta(t)$ is $h(t)$, what is the output for a general input $x(t)$?
+</div>
 
 <div class="card">
   <h3>Why the answer is a convolution</h3>
   <div class="grid">
     <div class="tile">
-      <p class="sub"><b>Approximation:</b> Any signal can be approximated as a sum of weighted rectangular pulses with width \(\Delta_{\tau}\). 
-        The approximation becomes tight when \(\Delta_{\tau}\) is small. </p>
+      <p class="sub"><b>Approximation:</b> 
+        Any signal can be approximated as a sum of weighted rectangular pulses with width \(\Delta\). 
+        The approximation becomes tight when \(\Delta\) is small. </p>
       <div class="eq-box">
         \[
         x(t)\approx\sum_{k=-\infty}^{\infty}
-        x(k\Delta_{\tau})\,
-        \Pi\left(\frac{t-k\Delta_{\tau}}{\Delta_{\tau}}\right)
+        x(k\Delta)\,
+        \Pi\left(\frac{t-k\Delta}{\Delta}\right)
         \]
       </div>
     </div>
@@ -1294,13 +1266,13 @@ In the study of LTI systems, the unit impulse (also known as Dirac impulse) is a
       <div class="eq-box">
         \[
         y(t)\approx\sum_{k=-\infty}^{\infty}
-        x(k\Delta_{\tau})\,
-        \mathcal{T}\left[\Pi\left(\frac{t-k\Delta_{\tau}}{\Delta_{\tau}}\right)\right]
+        x(k\Delta)\,
+        \mathcal{T}\left[\Pi\left(\frac{t-k\Delta}{\Delta}\right)\right]
         \]
       </div>
     </div>
   </div>
-  <p class="sub"> We can prove that, as \(\Delta_{\tau}\to0\), the approximation becomes the convolution integral.</p>
+  <p class="sub"> We can prove that, as \(\Delta\to0\), the approximation becomes the convolution integral.</p>
   <div class="eq-box">
     \[
     y(t)=x(t)\circledast h(t)=\int_{-\infty}^{\infty}
@@ -1309,7 +1281,7 @@ In the study of LTI systems, the unit impulse (also known as Dirac impulse) is a
   </div>
 </div>
 
-<p>Slide the pulse width $\Delta_{\tau}$ below to build the output from impulses</p>
+<p>Slide the pulse width $\Delta$ below to build the output from impulses</p>
 <p class="sub">The sum of scaled, delayed copies of the response to each impulse converges to the convolution as the impulses get thinner.</p>
 <div data-w="imp"></div>
 
@@ -1324,7 +1296,7 @@ In the study of LTI systems, the unit impulse (also known as Dirac impulse) is a
 </div>
 <div data-w="conv"></div>
 
-<div class="ex">
+<div class="callout">
   <b class="tag">Example · step input, decaying-exponential system</b>
   <p>Let $x(t)=u(t)$ and $h(t)=e^{-at}u(t)$ with $a>0$. Find $y(t)=x(t)\circledast h(t)$. (Pick $x=$ Step and $h=$ Decaying in the widget to see it.)</p>
   <details><summary>Show solution</summary>
@@ -1992,12 +1964,12 @@ for(let n=Math.ceil(-maxY/yStep-1e-9);n<=Math.floor(maxY/yStep+1e-9);n++){
 
 // ---- 3. output built from impulses
 W('imp',{
-  cap:'Interactive 3.3',
+  cap:'Interactive 3.4',
   title:'Building the output from rectangular pulses. Input (left) and output (right)',
   h:210,
 
   ctl:[
-    {k:'D',l:'Pulse width Δ<sub>τ</sub>(s)',min:.01,max:1,step:.01,v:.5}
+    {k:'D',l:'Pulse width Δ(s)',min:.01,max:1,step:.01,v:.5}
   ],
 
   draw(c,v){
@@ -2113,14 +2085,14 @@ plot(right,[
     return `
       <div>
         Input approximated by <b>${ks.length} rectangular pulses</b>
-        of width Δ<sub>τ</sub> = ${D.toFixed(2)} s.
+        of width Δ = ${D.toFixed(2)} s.
       </div>
       <div>
         Each pulse produces a shifted response. By linearity,
         the individual responses add to form the total output.
       </div>
       <div>
-        Decreasing Δ<sub>τ</sub> improves the input and output approximations.
+        Decreasing Δ improves the input and output approximations.
       </div>
     `;
   }
@@ -2137,7 +2109,7 @@ const SG=[
 SN=SG.map(s=>s[0]);
 
 W('conv',{
-  cap:'Interactive 3.4',
+  cap:'Interactive 3.5',
   title:'Convolution y(t) = x(t) ⊛ h(t): Flip, shift, multiply, integrate',
   h:220,
 
@@ -2302,7 +2274,7 @@ addAxisDetails(right, 't', -0.2, 1.4);
 
 // ---- 5. eigenfunction
 W('eig',{
-  cap:'Interactive 5.1',
+  cap:'Interactive 3.6',
   title:'A cosine through the LTI system h(t) = exp(−at)u(t)',
   h:200,
 
