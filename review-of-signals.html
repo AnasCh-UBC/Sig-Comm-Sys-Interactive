@@ -260,6 +260,92 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 </ul>
 </div>
 </div>
+
+
+<div class="card">
+  <b class="tag">Historical Perspective · 1876</b>
+
+  <h3>Alexander Graham Bell and the Telephone: Turning Speech into an Electrical Signal</h3>
+
+  <p> 1876: Bell demonstrated that speech could be transmitted electrically.</p>
+  <p class="sub"> This was a major milestone in communication engineering: Information carried by sound waves could be represented
+    by a continuously varying electrical signal.
+  </p>
+
+  <div class="grid">
+    <div class="tile">
+      <b class="tag">The Physical World: Speech signal</b>
+      <p>
+        When we speak, our vocal cords and vocal tract
+        produce variations in air pressure, which propagate through the air
+        as sound waves.
+      </p>
+
+      <p>A microphone converts pressure variations into a corresponding electrical signal \(x(t)\).</p>
+    </div>
+
+    <div class="tile">
+      <b class="tag">The Engineering View: From Speech to Math</b>
+
+      <p>
+        A speech waveform is generally complicated.
+        It changes continuously and does not repeat
+        exactly over time.
+      </p>
+
+      <p>
+        Engineers can analyze such signals
+        using simpler mathematical building blocks: Sinusoids, rectangular pulses, step signals, impulses, etc.</p>
+    </div>
+  </div>
+  <div class="insight-box"><b>Engineering Insight: Why Study Simple Signals?</b>
+    <p class="sub"></p> Real-world signals, can be extremely complicated.</p> 
+    
+    <div class="tile"><h3>&#128161</h3>
+      Rather than analyzing every possible waveform independently, engineers study a small
+      collection of fundamental mathematical signals which are building blocks of more general signals.
+    </div>
+
+    <p>
+      These signals help us understand how communication
+      systems transmit, transform, filter, and recover
+      information.
+    </p>
+
+    <p class="sub">
+      In particular, sinusoids are fundamental to frequency-domain analysis, while impulses are fundamental to the 
+      analysis of linear time-invariant systems.
+    </p>
+  </div>
+  <div class="quiz-card"><h3>Think About It</h3>
+    <p> A speech waveform looks nothing like a simple sinusoid. Why, then, are sinusoids so important
+      in communication engineering?
+    </p>
+
+    <details><summary>Reveal Explanation</summary>
+      <p>
+        Many signals can be represented or approximated as combinations of sinusoidal components.
+      </p>
+
+      <p>
+        This is the central idea behind Fourier analysis, which allows engineers to study complicated
+        signals in terms of their frequency components (Lecture 4).
+      </p>
+    </details>
+  </div>
+  <div class="real-world-box"><h3>From Bell's Telephone to Modern Communications</h3>
+    <p>
+      Bell's telephone established an important principle:
+      Physical information can be converted into an electrical signal, transmitted, and reconstructed.
+    </p>
+
+    <p>
+      The same fundamental principle remains central to modern communication systems, although
+      today's technologies often digitize and process the signals before transmission.
+    </p>
+  </div>
+</div>
+
 <div class="card">
 <h3>Why are we studying signals?</h3>
 <p>In a communication system, signals are used to transmit information over a communication channel.</p>
@@ -273,177 +359,6 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 
 
 
-<div class="card">
-
-  <b class="tag">Historical Perspective · 1876</b>
-
-  <h3>Alexander Graham Bell and the Telephone:
-      Turning Speech into an Electrical Signal</h3>
-
-  <p>
-    In 1876, Alexander Graham Bell demonstrated that
-    speech could be transmitted electrically.
-    This was a major milestone in communication engineering:
-    information carried by sound waves could be represented
-    by a continuously varying electrical signal.
-  </p>
-
-  <div class="grid">
-
-    <div class="tile tile-dark">
-
-      <b class="tag">The Physical World</b>
-
-      <h3>Speech as a Signal</h3>
-
-      <p>
-        When we speak, our vocal cords and vocal tract
-        produce variations in air pressure.
-        These variations propagate through the air
-        as sound waves.
-      </p>
-
-      <p>
-        A microphone converts these pressure variations
-        into a corresponding electrical signal.
-      </p>
-
-      <div class="eq-box">
-        \[
-        p(t)
-        \;\longrightarrow\;
-        x(t)
-        \]
-      </div>
-
-      <p class="demo-note">
-        Here, \(p(t)\) represents acoustic pressure
-        variations and \(x(t)\) represents the
-        corresponding electrical signal.
-      </p>
-
-    </div>
-
-    <div class="tile tile-dark">
-
-      <b class="tag">The Engineering View</b>
-
-      <h3>From Speech to Mathematics</h3>
-
-      <p>
-        A speech waveform is generally complicated.
-        It changes continuously and does not repeat
-        exactly over time.
-      </p>
-
-      <p>
-        However, engineers can analyze such signals
-        using simpler mathematical building blocks.
-      </p>
-
-      <ul>
-        <li>
-          <b>Sinusoids:</b>
-          Describe oscillations and frequency components.
-        </li>
-
-        <li>
-          <b>Rectangular pulses:</b>
-          Model signals of finite duration and switching.
-        </li>
-
-        <li>
-          <b>Step signals:</b>
-          Model sudden changes and the activation of systems.
-        </li>
-
-        <li>
-          <b>Impulses:</b>
-          Model idealized short-duration events
-          and characterize system responses.
-        </li>
-
-      </ul>
-
-    </div>
-
-  </div>
-
-  <div class="insight-box">
-
-    <h3>Engineering Insight:
-        Why Study Simple Signals?</h3>
-
-    <p>
-      Real-world signals, such as speech, can be extremely
-      complicated. Rather than analyzing every possible
-      waveform independently, engineers study a small
-      collection of fundamental mathematical signals.
-    </p>
-
-    <p>
-      These signals help us understand how communication
-      systems transmit, transform, filter, and recover
-      information.
-    </p>
-
-    <p>
-      In particular, sinusoids are fundamental to
-      frequency-domain analysis, while impulses are
-      fundamental to the analysis of
-      linear time-invariant systems.
-    </p>
-
-  </div>
-
-  <div class="quiz-card">
-
-    <h3>Think About It</h3>
-
-    <p>
-      A speech waveform looks nothing like a simple
-      sinusoid. Why, then, are sinusoids so important
-      in communication engineering?
-    </p>
-
-    <details>
-      <summary>Reveal Explanation</summary>
-
-      <p>
-        Many signals can be represented or approximated
-        as combinations of sinusoidal components.
-      </p>
-
-      <p>
-        This is the central idea behind Fourier analysis,
-        which allows engineers to study complicated
-        signals in terms of their frequency components.
-      </p>
-
-    </details>
-
-  </div>
-
-  <div class="real-world-box">
-
-    <h3>From Bell's Telephone to Modern Communications</h3>
-
-    <p>
-      Bell's telephone established an important principle:
-      physical information can be converted into an
-      electrical signal, transmitted, and reconstructed.
-    </p>
-
-    <p>
-      The same fundamental principle remains central
-      to modern communication systems, although
-      today's technologies often digitize and process
-      the signals before transmission.
-    </p>
-
-  </div>
-
-</div>
 
 
 <div class="insight-box">
