@@ -722,35 +722,78 @@ header{align-items:center}
 <div class="stage"><b>Output</b><span class="symbol">$y(t)$</span><br><small>response</small></div>
 </div>
 -->
-<div class="flow-diagram">
-  <div class="flow-stage">
-    <b>Input</b>
-    <span class="symbol">\(x(t)\)</span>
-    <small>Excitation</small>
-  </div>
+<div class="card">
+  <h3>Continuous-Time System</h3>
+  <p class="sub">A system maps an input excitation signal to an output response signal.</p>
+  <div class="grid">
+    <div class="tile">
+      <p>A <b>system</b> operates on an input signal to produce an output:</p>
+    </div>
+    <div class="tile">
+      <svg class="mod" viewBox="0 0 540 120"
+           xmlns="http://www.w3.org/2000/svg"
+           role="img" aria-label="System block diagram from input x(t) through system T[·] to output y(t)"
+           style="display:block;width:100%;max-width:540px;height:auto;margin:0 auto;">
 
-  <div class="flow-arrow">
-    <span></span>
-    <i>→</i>
-  </div>
+        <defs>
+          <marker id="sysArrow" viewBox="0 0 10 8"
+                  refX="8.5" refY="4" markerWidth="7" markerHeight="6"
+                  orient="auto">
+            <path class="hd" d="M0 0.8L9 4L0 7.2L2.2 4Z"/>
+          </marker>
+        </defs>
 
-  <div class="flow-stage system-stage">
-    <b>System</b>
-    <span class="symbol">\(\mathcal{T}[\cdot]\)</span>
-    <small>The operation performed</small>
-  </div>
+        <!-- Input signal -->
+        <foreignObject x="0" y="39" width="90" height="38">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+            \(x(t)\)
+          </div>
+        </foreignObject>
+        <foreignObject x="0" y="76" width="90" height="24">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+               style="font-size:12px;">
+            Excitation
+          </div>
+        </foreignObject>
 
-  <div class="flow-arrow">
-    <span></span>
-    <i>→</i>
-  </div>
+        <!-- Input path -->
+        <path class="ln" d="M90 58H165" marker-end="url(#sysArrow)"/>
 
-  <div class="flow-stage output-stage">
-    <b>Output</b>
-    <span class="symbol">\(y(t)\)</span>
-    <small>Response</small>
+        <!-- System block -->
+        <rect class="node" x="165" y="32" width="140" height="52" rx="5"/>
+        <foreignObject x="165" y="32" width="140" height="52">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+               style="font-size:18px;">
+            \(\mathcal{T}[\cdot]\)
+          </div>
+        </foreignObject>
+        <foreignObject x="155" y="87" width="160" height="24">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+               style="font-size:12px;">
+            The operation performed
+          </div>
+        </foreignObject>
+
+        <!-- Output path -->
+        <path class="ln" d="M305 58H380" marker-end="url(#sysArrow)"/>
+
+        <!-- Output signal -->
+        <foreignObject x="380" y="39" width="90" height="38">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl">
+            \(y(t)\)
+          </div>
+        </foreignObject>
+        <foreignObject x="380" y="76" width="90" height="24">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="lbl"
+               style="font-size:12px;">
+            Response
+          </div>
+        </foreignObject>
+      </svg>
+    </div>
   </div>
 </div>
+
 
 <!--
 <div class="callout"><b>Motivating question:</b> How does the cup (the system) affect the signal from the speaker? Place a speaker inside a mug and the recording changes: short clicks become a sustained, ringing oscillation. The cup is acting as a system.</div>
