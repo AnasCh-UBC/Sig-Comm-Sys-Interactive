@@ -241,24 +241,23 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <section id="what-is-a-signal"><h2 id="what-is-a-signal"><small>1</small>What is a signal?</h2>
 <p class="sub">A signal is a quantity that varies as a function of an independent variable.</p>
 <div class="grid">
-<div class="tile tile-dark">
-<b class="tag">Definition</b>
-<h3>Signal</h3>
-<p>A signal is a quantity (e.g., voltage, current, electric field, etc.) that varies as a function of an independent variable (e.g., time).</p>
-<div class="eq-box">\[x(t)\quad \text{with } t\in\mathbb{R}\]</div>
-<p class="demo-note">For a time-dependent signal, the independent variable is time and the signal is commonly written as \(x(t)\).</p>
-</div>
-<div class="tile tile-dark">
-<b class="tag">Examples</b>
-<h3>Signals in everyday life</h3>
-<ul>
-<li>Audio signal</li>
-<li>Electrocardiogram (ECG) signal</li>
-<li>Brightness of an image</li>
-<li>Language (spoken, sign, or written)</li>
-<li>Count of customers in a coffee shop</li>
-</ul>
-</div>
+  <div class="tile tile-dark">
+    <b class="tag">Definition</b>
+    <h3>Signal</h3>
+    <p>A signal is a quantity (e.g., voltage, current, electric field, etc.) that varies as a function of an independent variable (e.g., time).</p>
+    <div class="eq-box">\[x(t)\quad \text{with } t\in\mathbb{R}\]</div>
+  </div>
+  <div class="tile tile-dark">
+    <b class="tag">Examples</b>
+    <h3>Signals in everyday life</h3>
+    <ul>
+    <li>Audio signal</li>
+    <li>Electrocardiogram (ECG) signal</li>
+    <li>Brightness of an image</li>
+    <li>Language (spoken, sign, or written)</li>
+    <li>Count of customers in a coffee shop</li>
+    </ul>
+  </div>
 </div>
 
 
@@ -274,7 +273,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 
   <div class="grid">
     <div class="tile">
-      <b class="tag">The Physical World: Speech signal</b>
+      <b class="tag">Physical World: Speech signal</b>
       <p>
         When we speak, our vocal cords and vocal tract
         produce variations in air pressure, which propagate through the air
@@ -285,7 +284,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
     </div>
 
     <div class="tile">
-      <b class="tag">The Engineering View: From Speech to Math</b>
+      <b class="tag">Engineering insight: From Speech to Math</b>
 
       <p>
         A speech waveform is generally complicated.
@@ -293,27 +292,14 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
         exactly over time.
       </p>
 
-      <p>
-        Engineers can analyze such signals
+      <p><b>&#128161 Engineering insight:</b> Engineers analyze such signals
         using simpler mathematical building blocks: Sinusoids, rectangular pulses, step signals, impulses, etc.</p>
     </div>
-  </div>
-  <div class="eq"><b>&#128161 Engineering Insight</b>
-    <p>Real-world signals, can be extremely complicated \(\rightarrow\) Engineers study a small
-      collection of fundamental mathematical signals which are building blocks of more general signals.
   </div>
   <p class="sub">
     In particular, sinusoids are fundamental to frequency-domain analysis, while impulses are fundamental to the 
     analysis of linear time-invariant systems.
   </p>
-  <div class="tile"><h3>From Bell's Telephone to Modern Communications</h3>
-    <p>
-      Bell's telephone established an important principle:
-      Physical information can be converted into an electrical signal, transmitted, and reconstructed. 
-      The same fundamental principle remains central to modern communication systems, although
-      today's technologies often digitize and process the signals before transmission.
-    </p>
-  </div>
 </div>
 
 <div class="quiz-card"><h3>Think About It</h3>
@@ -331,6 +317,14 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
       signals in terms of their frequency components (Lecture 4).
     </p>
   </details>
+</div>
+
+<div class="callout"><h3>Is this releveant in modern communications?</h3>
+  <p>Bell's telephone established an important principle: Physical information can be converted into an electrical signal, transmitted, and reconstructed.</p>
+  
+  <div class="tile">The same fundamental principle remains central to modern communication systems, although
+    today's technologies often digitize and process the signals before transmission.
+  </div>
 </div>
 
 <div class="card"><h3>So why do we study signals?</h3>
