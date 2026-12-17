@@ -1516,8 +1516,8 @@ const LA=t=>Math.max(0,1-Math.abs(t));
   */
 
 W('test',{
-  cap:'Interactive 2.1',
-  title:'Test a system: time invariance (left) and linearity (right):',
+  cap:'Interactive 3.2',
+  title:'Test a system: Time invariance (left) and linearity (right):',
   h:190,
 
   ctl:[
@@ -1778,9 +1778,9 @@ for(let n=Math.ceil(-maxY/yStep-1e-9);n<=Math.floor(maxY/yStep+1e-9);n++){
 
 // ---- 3. output built from impulses
 W('imp',{
-  cap:'Interactive 3.1',
+  cap:'Interactive 3.3',
   title:'Building the output from rectangular pulses. Input (left) and output (right)',
-  h:220,
+  h:210,
 
   ctl:[
     {k:'D',l:'Pulse width Δ<sub>τ</sub>(s)',min:.01,max:1,step:.01,v:.5}
@@ -1923,7 +1923,7 @@ const SG=[
 SN=SG.map(s=>s[0]);
 
 W('conv',{
-  cap:'Interactive 4.1',
+  cap:'Interactive 3.4',
   title:'Convolution y(t) = x(t) ⊛ h(t): flip, shift, multiply, integrate',
   h:220,
 
