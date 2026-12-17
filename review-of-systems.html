@@ -1132,10 +1132,140 @@ h2 { scroll-margin-top: 78px; }
 
 <div data-w="test"></div>
 
+
+
+
 <h2 id="lti"><small>3</small> LTI systems and convolution</h2>
 <p class="sub">Many systems in communications are modeled as linear time-invariant systems</p>
 
 <div class="eq-box">A <b>linear time-invariant (LTI) system</b> is a system that is <b>both</b> linear and time-invariant.</div> 
+
+In the study of LTI systems, the unit impulse (also known as Dirac impulse) is an important signal. Let us see why.
+
+
+<div class="card" id="dirac-history"><b class="tag">Historical Perspective · 1930</b>
+  
+  <div style="display: flex; gap: 20px;">
+    <div style="width: 70%;"><h3>Paul Dirac: The impulse that changed engineering!</h3>
+        British physicist <b>Paul Dirac (1902–1984)</b> introduced the delta function in his work on
+        quantum mechanics.
+      <p>Although it originated in theoretical physics, the Dirac delta became one of the most useful
+        mathematical tools in signals and systems.
+      </p>
+    </div>
+    <div class="tile" style="width: 30%;">
+      <img alt="Portrait of Dirac" src="images/Dirac.jpeg" style="width: 100%; height: auto; display: block;"/>
+    </div> 
+  </div>
+</div>  
+
+<div class="grid">
+  <div class="tile"><b class="tag">Mathematical Idea</b>
+      <h3>From a Pulse to an Impulse</h3>
+      <p>
+        Consider a rectangular pulse of width
+        \(\varepsilon\) and height \(1/\varepsilon\):
+      </p>
+      <div class="eq-box">
+        \[
+        \delta_\varepsilon(t)=
+        \begin{cases}
+        \frac{1}{\varepsilon},
+        & |t|\lt\frac{\varepsilon}{2}\\
+        0,&\text{otherwise}
+        \end{cases}
+        \]
+      </div>
+      <p class="sub">
+        Note: Its area is always equal to one.
+      </p>
+
+      <p>
+        As \(\varepsilon\to 0^+\), \(\delta_{\varepsilon}(t)\) becomes infinitely narrow and tall,
+        approaching the Dirac impulse (in distributional).
+      </p>
+  </div>
+
+  <div class="tile">
+    <b class="tag">Interactive 3.3</b>
+      <h3>Approaching the Dirac Impulse</h3>
+      <label for="diracWidth">
+        Pulse width:
+        <strong id="diracWidthValue">1.00</strong>
+      </label>
+
+      <input
+        type="range"
+        id="diracWidth"
+        min="0.05"
+        max="2"
+        step="0.05"
+        value="1"
+        style="width:100%;"
+      >
+
+      <svg
+        id="diracPlot"
+        viewBox="0 0 500 300"
+        role="img"
+        aria-label="Rectangular pulse approaching an impulse"
+        style="width:100%;background:white;border-radius:10px;"
+      >
+        <line x1="35" y1="265" x2="475" y2="265"
+              stroke="#64748b" stroke-width="2"/>
+
+        <line x1="250" y1="20" x2="250" y2="280"
+              stroke="#64748b" stroke-width="2"/>
+
+        <path id="diracPulse"
+              fill="rgba(37,99,235,0.2)"
+              stroke="#2563eb"
+              stroke-width="3"/>
+
+        <text x="460" y="285" fill="#334155">t</text>
+        <text x="260" y="25" fill="#334155">δ(t)</text>
+        <text x="242" y="285" fill="#334155">0</text>
+      </svg>
+
+      <p class="demo-note" aria-live="polite">
+        Height:
+        <strong id="diracHeight">1.00</strong>
+        &nbsp;|&nbsp;
+        Area:
+        <strong>1.00</strong>
+      </p>
+  </div>
+</div>
+
+  <div class="insight-box">
+
+    <h3>Engineering Connection: Why Is the Impulse Important?</h3>
+
+    <p>
+      The response of an LTI system to an impulse
+      is called its <b>impulse response</b>,
+      denoted \(h(t)\).
+    </p>
+
+    <p>
+      Knowing \(h(t)\) allows us to determine
+      the response to a general input \(x(t)\)
+      using convolution:
+    </p>
+
+    <div class="eq-box">
+      \[
+      y(t)=x(t)*h(t)
+      \]
+    </div>
+
+  </div>
+
+
+
+
+
+
 <div class="card"><b>Impulse response</b>
   <div class="grid">
     <div class="tile">
@@ -2296,5 +2426,51 @@ W('eig',{
 })();
 
 })(); // Close the main interactive-widgets IIFE
+
+
+
+(function () {
+
+const slider = document.getElementById("diracWidth");
+const widthLabel = document.getElementById("diracWidthValue");
+const heightLabel = document.getElementById("diracHeight");
+const pulse = document.getElementById("diracPulse");
+
+function updateDirac() {
+
+  const epsilon = Number(slider.value);
+  const height = 1 / epsilon;
+
+  widthLabel.textContent = epsilon.toFixed(2);
+  heightLabel.textContent = height.toFixed(2);
+
+  const center = 250;
+  const baseline = 265;
+
+  // Horizontal scale: 100 pixels per time unit
+  const halfWidth = epsilon * 50;
+
+  // Normalize height to fit the plotting area
+  const plotHeight = 220 * height / 20;
+
+  const top = baseline - plotHeight;
+
+  const left = center - halfWidth;
+  const right = center + halfWidth;
+
+  pulse.setAttribute(
+    "d",
+    `M ${left} ${baseline}
+     L ${left} ${top}
+     L ${right} ${top}
+     L ${right} ${baseline} Z`
+  );
+
+}
+
+slider.addEventListener("input", updateDirac);
+updateDirac();
+
+})();
 </script>
 </body></html>
