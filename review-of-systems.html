@@ -74,6 +74,47 @@ header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-betwee
 .section-kicker{color:#7dd3fc;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:5px}
 .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 
+.question-callout {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0;
+    padding: 18px 24px;
+    border: 1px solid rgba(48, 190, 220, 0.65);
+    border-left: 5px solid #29c5df;
+    border-radius: 12px;
+    background: linear-gradient(
+        110deg,
+        rgba(20, 105, 155, 0.22),
+        rgba(15, 40, 75, 0.55)
+    );
+    box-shadow: 0 0 18px rgba(35, 180, 220, 0.12);
+}
+
+.question-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(41, 197, 223, 0.15);
+    border: 1px solid #113941;
+    color: #101213;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.question-callout p {
+    margin: 0;
+    color: #090a0a;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+
 @media(max-width:700px){.signal-grid,.eq-grid,.quiz-grid,.two-col{grid-template-columns:1fr}.demo-controls label{width:100%;justify-content:space-between}.demo-controls input[type=range]{width:48%}}
 
 .euler-portrait {
@@ -1237,7 +1278,7 @@ In the study of LTI systems, the unit impulse (also known as Dirac impulse) is a
     </div>
 </div>
 <p class="sub">
-  An LTI system is causal if and only if its impulse response $h(t)$ is a causal signal, i.e., $h(t)=0$ for $t\lt 0$.
+  An LTI system is causal if and only if its impulse response $h(t)$ is a causal signal, i.e., $h(t)=0$ for $t\lt 0.$
 </div>
 
 <div class="question-callout">
