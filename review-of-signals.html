@@ -287,36 +287,16 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
       <b class="tag">Engineering insight: From Speech to Math</b>
 
       <p>
-        A speech waveform is generally complicated.
-        It changes continuously and does not repeat
-        exactly over time.
+        A speech waveform is generally complicated. It changes continuously and does not repeat exactly over time.
       </p>
 
       <p><b>&#128161 Engineering insight:</b> Engineers analyze such signals
-        using simpler mathematical building blocks: Sinusoids, rectangular pulses, step signals, impulses, etc.</p>
+        using simpler mathematical building blocks: Sinusoids, rectangular pulses, impulses, etc.</p>
     </div>
   </div>
   <p class="sub">
-    In particular, sinusoids are fundamental to frequency-domain analysis, while impulses are fundamental to the 
-    analysis of linear time-invariant systems.
+    In particular, impulses are fundamental to the analysis of systems (Lecture 3), while sinusoids are fundamental to frequency-domain analysis (Lectures 4-5).
   </p>
-</div>
-
-<div class="quiz-card"><h3>Think About It</h3>
-  <p> A speech waveform looks nothing like a simple sinusoid. Why, then, are sinusoids so important
-    in communication engineering?
-  </p>
-
-  <details><summary>Reveal Explanation</summary>
-    <p>
-      Many signals can be represented or approximated as combinations of sinusoidal components.
-    </p>
-
-    <p>
-      This is the central idea behind Fourier analysis, which allows engineers to study complicated
-      signals in terms of their frequency components (Lecture 4).
-    </p>
-  </details>
 </div>
 
 <div class="callout"><h3>Is this releveant in modern communications?</h3>
@@ -337,6 +317,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
   <p>The lecture covers signals, signal operations, their properties, and special signals frequently encountered in communications.</p>
 </div>
 </section>
+
 
 
 
@@ -478,13 +459,24 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <div class="readout"><span id="transformFormula">\(y(t)=A x(a(t-t_0))\)</span><span id="transformDescription">Positive shift: delayed to the right.</span></div>
 <p class="demo-note">The reference signal is \(x(t)=t\) for \(0 \lt t \lt 1\), and zero otherwise. The transformed signal is \(y(t)=A\,x(a(t-t_0))\). Negative \(a\) produces time reversal as well as scaling.</p>
 </div>
+
+
 <div class="callout">
 <h3>Example: Combining signal operations</h3>
-<p>Consider \(x(t)=2\Pi\!\left(\frac{t-1}{2}\right)\). Starting from the unit rectangular pulse \(\Pi(t)\), the signal is shifted right by 1, expanded in time by a factor of 2, and scaled in amplitude by 2.</p>
-\[x(t)=\begin{cases}2,&amp;0\leq t\leq 2\\0,&amp;\text{otherwise}\end{cases}\]
-<p>The pulse therefore has height 2, width 2, and is centered at \(t=1\).</p>
+<p>Consider \(x(t)=2\Pi\!\left(\frac{t-1}{2}\right)\). Sketch or describe this signal. 
+  
+  <details><summary>Show solution</summary>
+    Starting from the unit rectangular pulse \(\Pi(t)\), the signal is shifted right by 1, expanded in time by a factor of 2, and scaled in amplitude by 2.</p>
+    \[x(t)=\begin{cases}2,&amp;0\leq t\leq 2\\0,&amp;\text{otherwise}\end{cases}\]
+    <p>The pulse therefore has height 2, width 2, and is centered at \(t=1\).</p>
+  </details>
 </div>
-</section><section id="classification"><h2 id="classification"><small>4</small>Classification of signals</h2>
+</section>
+
+
+
+
+<section id="classification"><h2 id="classification"><small>4</small>Classification of signals</h2>
 <p class="sub">Signals can be classified according to their independent variable, predictability, periodicity, time support, symmetry, and energy or power.</p>
 <div class="demo-card" id="classificationExplorer">
 <div class="cap">Interactive 2.4</div><h3>Classification of signals</h3>
