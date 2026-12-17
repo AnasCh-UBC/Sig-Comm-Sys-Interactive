@@ -12,7 +12,11 @@
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px max(20px,calc((100vw - 880px)/2));background:var(--hd);color:white;font-weight:600}
-.site-title{min-width:0}
+.site-title{flex:1;min-width:0}
+.header-right{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0}
+.lecture-nav-label{font-size:.72rem;font-weight:600;color:#c8e5f2;white-space:nowrap}
+.lecture-nav{max-width:240px;min-width:145px;padding:6px 28px 6px 9px;border:1px solid rgba(255,255,255,.35);border-radius:7px;background:#102b46;color:#f4fbff;font:600 .78rem system-ui,sans-serif;cursor:pointer}
+.lecture-nav option{background:#102b46;color:#f4fbff}
 .header-label{font-size:.78rem;color:#c8e5f2;white-space:nowrap}
 .wrap{max-width:880px;margin:auto;padding:0 20px 40px}
 .over{margin:34px 0 4px;color:var(--acc);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
@@ -36,14 +40,29 @@ h2 small{color:var(--acc);margin-right:.4em;font:700 .8em system-ui}
 .arrow{font-size:1.2rem;transition:transform .18s ease}
 .page:hover .arrow{transform:translateX(4px)}
 footer{border-top:1px solid var(--ln);padding:20px;text-align:center;color:var(--mut);font-size:.85rem;margin-top:35px}
-@media(max-width:700px){header{font-size:.85rem}.header-label{font-size:.72rem}.pages{grid-template-columns:1fr}.page{min-height:0}.over{margin-top:26px}}
+@media(max-width:700px){header{font-size:.85rem;align-items:flex-start;flex-wrap:wrap}.site-title{flex-basis:100%}.header-right{width:100%;justify-content:flex-start;flex-wrap:wrap}.pages{grid-template-columns:1fr}.page{min-height:0}.over{margin-top:26px}}
+@media(max-width:430px){.header-right{gap:7px}.lecture-nav{flex:1;min-width:130px;max-width:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
   <div class="site-title">APSC 270 · Signals &amp; Communication Systems</div>
-  <div class="header-label">Course home</div>
+  <div class="header-right">
+    <label class="lecture-nav-label" for="lectureNav">Go to</label>
+    <select id="lectureNav" class="lecture-nav" aria-label="Navigate to another course page" onchange="if(this.value) window.location.href=this.value">
+      <option value="index.html" selected>Course home</option>
+      <option value="introduction.html">Lec 1 · Introduction</option>
+      <option value="review-of-signals.html">Lec 2 · Review of Signals</option>
+      <option value="review-of-systems.html">Lec 3 · Review of Systems</option>
+      <option value="fourier-series.html">Lec 4 · Fourier Series</option>
+      <option value="fourier-transform.html">Lec 5 · Fourier Transform</option>
+      <option value="double-sideband-am.html">Lec 6 · Double Side Band AM</option>
+      <option value="frequency-modulation.html">Lec 7 · FM</option>
+      <option value="sampling.html">Lec 8 · Sampling</option>
+      <option value="ssb-am-broadcasting.html">Lec 9 · SSB AM and Broadcasting</option>
+    </select>
+  </div>
 </header>
 <main class="wrap">
   <div class="over">APSC 270 · Course learning portal</div>
@@ -57,41 +76,41 @@ footer{border-top:1px solid var(--ln);padding:20px;text-align:center;color:var(-
   </div>
 
   <section aria-labelledby="lecture-heading">
-    <h2 id="lecture-heading"><small>01–09</small> Lecture materials</h2>
+    <h2 id="lecture-heading"><small>1–9</small> Lecture materials</h2>
     <p class="section-intro">Choose a lecture to open its notes, examples, and interactive demonstrations.</p>
     <nav class="pages" aria-label="Course lectures">
         <a class="page" href="introduction.html">
-          <span class="number">01 · COURSE INTRODUCTION</span>
+          <span class="number">1 · COURSE INTRODUCTION</span>
           <h3>Introduction</h3>
           <p>Learn about communication systems, their history, applications, and course structure.</p>
           <span class="open">Explore introduction <span class="arrow" aria-hidden="true">→</span></span>
         </a>
         <a class="page" href="review-of-signals.html">
-          <span class="number">02 · SIGNAL FUNDAMENTALS</span>
+          <span class="number">2 · SIGNAL FUNDAMENTALS</span>
           <h3>Review of Signals</h3>
           <p>Revisit the key signals, basic operations, and signal classifications, including energy, power, and complex-valued signals.</p>
           <span class="open">Explore review of signals <span class="arrow" aria-hidden="true">→</span></span>
         </a>
         <a class="page" href="review-of-systems.html">
-          <span class="number">03 · SYSTEM FUNDAMENTALS</span>
+          <span class="number">3 · SYSTEM FUNDAMENTALS</span>
           <h3>Review of Systems</h3>
           <p>Review the fundamental concepts of systems, including system properties, linearity, time invariance, causality, and input-output relationships.</p>
           <span class="open">Explore review of systems <span class="arrow" aria-hidden="true">→</span></span>
         </a>
         <a class="page" href="fourier-series.html">
-          <span class="number">04 · FOURIER ANALYSIS</span>
+          <span class="number">4 · FOURIER ANALYSIS</span>
           <h3>Fourier Series</h3>
           <p>Explore the representation of periodic signals using Fourier series, including harmonic synthesis, Fourier coefficients, magnitude and phase spectra, the Gibbs phenomenon, and the response of LTI systems.</p>
           <span class="open">Explore Fourier series <span class="arrow" aria-hidden="true">→</span></span>
         </a>
         <a class="page" href="fourier-transform.html">
-          <span class="number">05 · FOURIER ANALYSIS</span>
+          <span class="number">5 · FOURIER ANALYSIS</span>
           <h3>Fourier Transform</h3>
           <p>Explore the Fourier transform and its properties, including time and frequency-domain representations, common transform pairs, convolution, Parseval’s relation, and the frequency response of LTI systems.</p>
           <span class="open">Explore Fourier transform <span class="arrow" aria-hidden="true">→</span></span>
         </a>
         <a class="page" href="double-sideband-am.html">
-          <span class="number">06 · ANALOG MODULATION</span>
+          <span class="number">6 · ANALOG MODULATION</span>
           <h3>Double Side Band AM</h3>
           <p>Explore amplitude modulation, including double-sideband suppressed-carrier (DSB-SC) and conventional AM, 
             their time- and frequency-domain representations, power analysis, coherent demodulation, 
@@ -99,14 +118,14 @@ footer{border-top:1px solid var(--ln);padding:20px;text-align:center;color:var(-
           <span class="open">Explore double sideband AM <span class="arrow" aria-hidden="true">→</span></span>
         </a>
         <a class="page" href="frequency-modulation.html">
-          <span class="number">07 · ANALOG MODULATION</span>
+          <span class="number">7 · ANALOG MODULATION</span>
           <h3>Frequency Modulation (FM)</h3>
           <p>Explore FM, including instantaneous frequency and phase, FM signal generation and analysis using Bessel functions, 
             narrowband and wideband FM, Carson’s bandwidth rule, and practical FM modulation and demodulation techniques.</p>
           <span class="open">Explore frequency modulation <span class="arrow" aria-hidden="true">→</span></span>
         </a>
         <a class="page" href="sampling.html">
-          <span class="number">08 · ANALOG TO DIGITAL</span>
+          <span class="number">8 · ANALOG TO DIGITAL</span>
           <h3>Sampling and Reconstruction</h3>
           <p>Explore analog-to-digital conversion, uniform sampling and the Nyquist sampling theorem, 
             signal reconstruction using sinc interpolation, aliasing and antialiasing filters, 
@@ -114,7 +133,7 @@ footer{border-top:1px solid var(--ln);padding:20px;text-align:center;color:var(-
           <span class="open">Explore sampling and reconstruction <span class="arrow" aria-hidden="true">→</span></span>
         </a>
         <a class="page" href="ssb-am-broadcasting.html">
-          <span class="number">09 · ANALOG MODULATION</span>
+          <span class="number">9 · ANALOG MODULATION</span>
           <h3>SSB AM and Broadcasting</h3>
           <p>Explore single-sideband (SSB) and vestigial-sideband (VSB) modulation, 
             AM superheterodyne receivers, and FM radio 
