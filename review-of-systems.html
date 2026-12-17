@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Review of Systems · APSC 270 – Signals and Communication Systems</title>
+<title>Review of Systems · APSC 270</title>
 <style>
 
 
@@ -522,6 +522,96 @@ header{align-items:center}
   .header-right{gap:7px}
   .lecture-nav{flex:1;min-width:130px;max-width:none}
 }
+
+
+/* ---------------------------------------------------------
+   Lecture 3 visual alignment with Lecture 6 (DSB AM)
+   Preserve the original systems content and interactions.
+   --------------------------------------------------------- */
+
+/* Consistent section and card rhythm */
+.lecture-section { margin: 0; }
+h2 { scroll-margin-top: 78px; }
+.card, .wd, .quiz-card, .ex {
+  box-shadow: 0 6px 18px rgba(0,0,0,.10);
+}
+
+/* System flow diagram: use the course blue/cyan palette */
+.flow-diagram {
+  background: var(--card);
+  border: 1px solid var(--ln);
+  box-shadow: 0 5px 16px rgba(0,0,0,.07);
+}
+.flow-stage {
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--blue) 42%, var(--ln));
+  box-shadow: none;
+}
+.flow-stage b { color: var(--fg); }
+.flow-stage .symbol { color: var(--blue); }
+.flow-stage small { color: var(--mut); }
+.system-stage {
+  background: color-mix(in srgb, #62d99a 10%, var(--bg));
+  border-color: #62d99a;
+}
+.system-stage .symbol { color: #16845a; }
+.output-stage {
+  border-color: color-mix(in srgb, #f3b45f 65%, var(--ln));
+}
+.output-stage .symbol { color: #bd741c; }
+.flow-arrow { color: var(--blue); }
+
+/* Classification selector and property panels */
+.system-selector {
+  border-bottom-color: var(--ln);
+}
+.system-selector label { color: var(--fg); }
+.system-selector select {
+  color: var(--fg);
+  background: var(--bg);
+  border-color: var(--ln);
+}
+.system-property-content h3 { color: var(--acc); }
+
+/* Classification cards */
+.classification-item {
+  border-color: var(--ln);
+  background: var(--bg);
+}
+.classification-number,
+.classification-item strong,
+.classification-item .or { color: var(--acc); }
+.classification-item p { color: var(--fg); }
+
+/* Plot headings above the dark plotting surfaces */
+.test-plot-titles > div {
+  color: var(--fg);
+  border-bottom-color: var(--ln);
+}
+.test-plot-titles span { color: var(--mut); }
+
+/* Convolution plot labels */
+.conv-plot-titles { color: var(--fg); }
+.conv-plot-titles b { color: var(--acc); }
+.conv-plot-titles span { color: var(--mut); }
+
+/* Keep plot canvases dark, with the same cyan border as Lecture 6 */
+.demo-canvas, .wd canvas {
+  background: #05090f;
+  border-color: rgba(85,200,242,.38);
+}
+
+/* Responsive layout refinements */
+@media(max-width:700px) {
+  .flow-diagram { padding: 9px; }
+  .classification-grid { gap: 9px; }
+}
+
+@media(prefers-color-scheme:dark) {
+  .system-stage .symbol { color: #62d99a; }
+  .output-stage .symbol { color: #f3b45f; }
+}
+
 </style>
 
 <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
@@ -563,7 +653,7 @@ header{align-items:center}
 <li><b>6</b><a href="#self-assessment">Self-assessment quizzes</a></li>
 </ol></div>
 
-<h2 id="system"><small>1</small>What is a system?</h2>
+<h2 id="system"><small>1</small> What is a system?</h2>
 <div class="card"><h3>Definition</h3><p>A system is an interconnection of elements or devices that, when excited by an input signal, responds by producing an output signal.</p>
 </div>
 <div class="card">
@@ -843,7 +933,7 @@ header{align-items:center}
 <div data-w="play"></div>
 
 <!--
-<h2 id="classification"><small>2</small>Classifying systems</h2>
+<h2 id="classification"><small>2</small> Classifying systems</h2>
 <p class="sub">Like signals, systems are classified according to their properties</p>
 <div class="grid">
 <div class="tile"><b class="tag">Discrete vs. continuous time</b><p>A <b>discrete-time</b> system processes discrete-time signals; a <b>continuous-time</b> system processes continuous-time signals.</p></div>
@@ -863,7 +953,7 @@ header{align-items:center}
 <p>A system is causal if $y(t_0)=\mathcal{T}[x(t):t\le t_0]$; otherwise it is noncausal. The modulator is causal, but $y(t)=x(t-2)+x(t+2)$ is noncausal because it needs the input two seconds into the future.</p>
 -->
 
-<h2 id="classification"><small>2</small>Classifying systems</h2>
+<h2 id="classification"><small>2</small> Classifying systems</h2>
 
 <p class="sub">A system can be discrete-time or continuous-time, linear or nonlinear, time invariant or time variant, causal or noncausal. 
   Select a property to explore its definition and examples.</p>
@@ -1042,7 +1132,7 @@ header{align-items:center}
 
 <div data-w="test"></div>
 
-<h2 id="lti"><small>3</small>LTI systems and convolution</h2>
+<h2 id="lti"><small>3</small> LTI systems and convolution</h2>
 <p class="sub">Many systems in communications are modeled as linear time-invariant systems</p>
 
 <div class="eq-box">A <b>linear time-invariant (LTI) system</b> is a system that is <b>both</b> linear and time-invariant.</div> 
@@ -1120,7 +1210,7 @@ header{align-items:center}
 
 
 
-<h2 id="convolution"><small>4</small>Properties of convolution</h2>
+<h2 id="convolution"><small>4</small> Properties of convolution</h2>
 
 <h3>Properties of convolution</h3>
 <div class="classification-grid">
@@ -1129,7 +1219,7 @@ header{align-items:center}
 <div class="tile"><b class="tag">Distributivity</b><p>\[x(t)\circledast(y_1(t)+y_2(t))=x(t)\circledast y_1(t)+x(t)\circledast y_2(t)\]</p></div>
 <div class="tile"><b class="tag">Identity element</b><p>\[x(t)\circledast\delta(t)=x(t)\]</p></div></div>
 
-<h2 id="eigen"><small>5</small>Eigenfunctions of LTI systems</h2>
+<h2 id="eigen"><small>5</small> Eigenfunctions of LTI systems</h2>
 <p class="sub">Complex sinusoids pass through LTI systems unchanged in shape</p>
 <p>Let \(H(f_0)=\int_{-\infty}^{\infty}h(\tau)e^{-j2\pi f_0\tau}d\tau.\)</p>
 <div class="card">
@@ -1148,7 +1238,7 @@ header{align-items:center}
 <div data-w="eig"></div>
 
 
-<h2 id="self-assessment"><small>6</small>Self-assessment quizzes</h2>
+<h2 id="self-assessment"><small>6</small> Self-assessment quizzes</h2>
 <p class="sub">Check your understanding of the main ideas in this lecture</p>
 <p class="quiz-intro">Select your answers and check your results. You can retry each quiz as many times as you like.</p>
 <div class="quiz-grid">
