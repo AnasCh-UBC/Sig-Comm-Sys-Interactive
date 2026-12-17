@@ -713,8 +713,6 @@ header{align-items:center}
   </p>
 </div>
 
-<p>To characterize a system we model the relation between its input and output, called the <b>input–output relation</b>: $$y(t)=\mathcal{T}[x(t)].$$</p>
-
 <!--
 <div class="flow" style="grid-template-columns:repeat(3,1fr)">
 <div class="stage"><b>Input</b><span class="symbol">$x(t)$</span><br><small>excitation</small></div>
@@ -823,6 +821,8 @@ header{align-items:center}
 </div>
 
 
+<p class="sub">To characterize a system, we model its <b>input–output relation</b>: \(y(t)=\mathcal{T}[x(t)].\)</p>
+
 
 
 <!--
@@ -839,6 +839,7 @@ header{align-items:center}
       x(t),& f_0\lt f_c\\ 0, &f_0\geq f_c\end{cases}\]</div>
   </div>
 </div>
+
 <div data-w="play"></div>
 
 <!--
@@ -1444,9 +1445,9 @@ const up=()=>{
 */
   // ---- 1. simple systems
   W('play',{
-  cap:'Interactive 1.1',
+  cap:'Interactive 3.1',
   title:'The three simple systems acting on x(t) = cos(2πf₀t)',
-  h:240,
+  h:220,
 
   ctl:[
     {t:'s',k:'s',l:'System',o:[
