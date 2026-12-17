@@ -1154,7 +1154,7 @@ In the study of LTI systems, the unit impulse (also known as Dirac impulse) is a
       </p>
     </div>
     <div class="tile" style="width: 30%;">
-      <img alt="Portrait of Dirac" src="images/Dirac.jpeg" style="width: 100%; height: auto; display: block;"/>
+      <img alt="Portrait of Dirac" src="images/Dirac.jpg" style="width: 100%; height: auto; display: block;"/>
     </div> 
   </div>
 </div>  
@@ -1163,25 +1163,19 @@ In the study of LTI systems, the unit impulse (also known as Dirac impulse) is a
   <div class="tile"><b class="tag">Mathematical Idea</b>
       <h3>From a Pulse to an Impulse</h3>
       <p>
-        Consider a rectangular pulse of width
-        \(\varepsilon\) and height \(1/\varepsilon\):
+        Consider the following rectangular pulse:
       </p>
       <div class="eq-box">
         \[
-        \delta_\varepsilon(t)=
-        \begin{cases}
-        \frac{1}{\varepsilon},
-        & |t|\lt\frac{\varepsilon}{2}\\
-        0,&\text{otherwise}
-        \end{cases}
+        \delta_\varepsilon(t)=\frac{1}{\varepsilon}\Pi\left(\frac{t}{\varepsilon}\right)
         \]
       </div>
       <p class="sub">
-        Note: Its area is always equal to one.
+        Note: It has width \(\varepsilon\), height \(1/\varepsilon\), and area 1.
       </p>
 
       <p>
-        As \(\varepsilon\to 0^+\), \(\delta_{\varepsilon}(t)\) becomes infinitely narrow and tall,
+        As \(\varepsilon\to 0^+\), \(\Pi_{\varepsilon}(t)\) becomes infinitely narrow and tall,
         approaching the Dirac impulse (in distributional).
       </p>
   </div>
