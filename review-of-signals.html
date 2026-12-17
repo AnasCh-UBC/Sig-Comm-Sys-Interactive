@@ -519,9 +519,8 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 
 
 <section id="complex"><h2 id="complex"><small>5</small>Complex-valued signals</h2>
-<p class="sub">Complex numbers provide a compact representation of rotating sinusoids and are central to many signal-processing tools.</p>
+<p class="sub">Complex numbers provide a compact representation of sinusoids and are central to many signal-processing tools.</p>
 
-<div class="card"><h3>Complex numbers</h3>
   <div class="two-col">
     <div class="eq-box">
       <b>Rectangular form:</b> A complex number \(z\in\mathbb{C}\) can be written as
@@ -532,23 +531,24 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
       is its magnitude and \(\theta=\angle z\) is its phase.
     </div>
   </div>    
-  <p class="sub">Thus: \(r=\sqrt{a^2+b^2}\), \(a=r\cos(\theta)\), and \(b=r\sin(\theta)\).</p>
-</div>
 
-<div class="card">
-  <h3>Real-valued and complex-valued signals</h3>
-  A <b>real-valued signal</b> takes values in \(\mathbb R\): \(x(t)\in\mathbb R\) for all \(t\). 
-  A <b>complex-valued signal</b> takes values in \(\mathbb C\): \(x(t)\in\mathbb C\).
-</div>
-
-<div class="card"><h3>Euler's formula </h3>
   <div class="two-col">
-    <div class="tile"><b class="tag">Historical Perspective · 1748</b>
-      Connecting Exponentials and Oscillations: In 1748, Swiss mathematician
+    <div class="tile">
+      A <b>real-valued signal</b> takes values in \(\mathbb R\): \(x(t)\in\mathbb R\) for all \(t\). 
+    </div>
+    <div class="tile">
+      A <b>complex-valued signal</b> takes values in \(\mathbb C\): \(x(t)\in\mathbb C\).
+    </div>
+  </div>
+
+<div class="card"><b class="tag">Historical Perspective</b>
+  <h3>Euler's formula: Connecting Exponentials and Oscillations</h3>
+  <div class="two-col">
+    <div class="tile"> 
+       In 1748, Swiss mathematician
         <b>Leonhard Euler</b> published his influential work
-        <i>Introductio in analysin infinitorum</i> (Introduction to the Analysis of the Infinite). 
-        His work included a remarkable relationship connecting
-          exponential functions with sine and cosine:
+        <i>Introductio in analysin infinitorum</i> (Introduction to the Analysis of the Infinite), including 
+        a remarkable relationship connecting exponential functions with sine and cosine:
         <div class="eq-box">
           \[
             e^{j\theta}
