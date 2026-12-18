@@ -1191,12 +1191,7 @@ Then, we have the following properties.
     \end{cases}
     \]
   </p>
-  <button class="toggle-derivation" type="button"
-          onclick="toggleDerivation('sincLTIDerivation',this)">
-    Show derivation
-  </button>
-
-  <div class="eq" id="sincLTIDerivation" style="display:none;">
+  <details><summary>Show derivation</summary>
     <p>
       Instead of calculating the output \(y(t)=x(t)\circledast h(t)\), let us use frequency-domain analysis. 
       From the convolution property:
@@ -1223,7 +1218,7 @@ Then, we have the following properties.
       \end{cases}
       \]
     </p>
-  </div>
+  </details>
 </div>
 
 <div class="card"><h3>Ideal filters</h3>
@@ -2119,7 +2114,7 @@ updateExamples();
       reasoning:String.raw`<p><b>Step 1: Recognize the signal.</b> The signal is 1 on \(-1\lt t\lt 0\), -1 on \(0\lt t\lt 1\), and zero elsewhere.</p>
       <p><b>Step 2: Recognize a derivative.</b> It is the derivative of the triangular pulse \(\Lambda(t)\).</p>
       <p><b>Step 3: Apply time differentiation.</b> Since \(\Lambda(t)\longleftrightarrow\operatorname{sinc}^2(f)\), we have \(x(t)\longleftrightarrow j2\pi f\operatorname{sinc}^2(f)\).</p>`,
-      result:String.raw`\[X(f)=j2\pi f\operatorname{sinc}^2(f)\]`
+      result:String.raw`<small>\[X(f)=j2\pi f\operatorname{sinc}^2(f)\]</small>`
     },
     ramp: {
       time:t=>t,
@@ -2141,7 +2136,7 @@ updateExamples();
       reasoning:String.raw`<p><b>Step 1: Recognize the signal.</b> \(x(t)=t\).</p>
       <p><b>Step 2: Use a known transform.</b> \(1\longleftrightarrow\delta(f)\).</p>
       <p><b>Step 3: Differentiate in frequency.</b> Multiplication by \(t\) gives \(\frac{j}{2\pi}\frac{d}{df}\delta(f)\).</p>`,
-      result:String.raw`\[X(f)=\frac{j}{2\pi}\delta'(f)\]`
+      result:String.raw`<small>\[X(f)=\frac{j}{2\pi}\delta'(f)\]</small>`
     },
     integral: {
       time:t=>t<-.5?0:t<=.5?t+.5:1,
@@ -2151,7 +2146,7 @@ updateExamples();
       <p><b>Step 2: Express it as an integral.</b> \(x(t)=\int_{-\infty}^{t}\Pi(\tau)\,d\tau\).</p>
       <p><b>Step 3: Apply time integration.</b> Transform of \(\Pi(t)\) is \(\operatorname{sinc}(f)\) \(\Rightarrow\)
         transform of \(x(t)\) is \(\frac{\operatorname{sinc}(f)}{j2\pi f}+\frac12\delta(f)\).</p>`,
-      result:String.raw`\[X(f)=\frac{\operatorname{sinc}(f)}{j2\pi f}+\frac12\delta(f)\]`
+      result:String.raw`<small>\[X(f)=\frac{\operatorname{sinc}(f)}{j2\pi f}+\frac12\delta(f)\]</small>`
     }
   };
 
