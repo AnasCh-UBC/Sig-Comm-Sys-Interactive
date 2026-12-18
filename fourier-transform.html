@@ -91,6 +91,11 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
   display:block;text-align:center;color:var(--acc);
   font-size:.83rem;line-height:1.35;font-weight:600;margin:0 0 5px;
 }
+.ft-panel > b {
+    white-space: nowrap;
+    margin-bottom: 10px;
+}
+
 /* Keep inline MathJax labels inside plot panels at the same compact size. */
 .ft-panel>b mjx-container,
 .ft-panel>b mjx-container[jax="SVG"]{
@@ -101,6 +106,13 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
   max-height:1.25em;
   width:auto !important;
 }
+
+@media (max-width: 600px) {
+    .ft-panel > b {
+        font-size: 0.85rem;
+    }
+}
+
 .ft-panel svg{display:block;width:100%;height:auto;background:var(--bg)}
 .ft-canvas{display:block;width:100%;height:auto;border:1px solid rgba(85,200,242,.38);border-radius:8px;background:#05090f}
 .ft-readout{font-size:.88rem;color:var(--mut);margin:9px 0 0}
@@ -709,7 +721,7 @@ if (document.readyState === "loading") {
 <div class="tile"><h3>Engineering Insight: From discrete to continuous spectrum</h3>
   <ul>
     <li>Discrete spectrum: The Fourier series describes a periodic signal using discrete harmonic frequencies.</li>
-    <li>Continuous spectrum: The Fourier transform describes a signal using a continuous range of frequency components.</li>
+    <li>Continuous spectrum: The Fourier transform describes a signal using a continuous range of frequencies.</li>
   </ul>
   <p>This distinction is fundamental in communication engineering, where signals
     such as pulses, speech, and transmitted messages are often nonperiodic.
@@ -720,10 +732,10 @@ if (document.readyState === "loading") {
 <div class="card">
   <h3>Fourier transform and inverse transform</h3>
   <div class="grid">
-    <div class="eq"><h3>Analysis: Fourier transform</h3>
+    <div class="eq"><h4>Analysis: Fourier transform</h4>
       \[X(f)=\mathcal{F}\{x(t)\}=\int_{-\infty}^{\infty}x(t)e^{-j2\pi ft}\,dt.\]
     </div>
-    <div class="eq"><h3>Synthesis: Inverse Fourier transform</h3>
+    <div class="eq"><h4>Synthesis: Inverse Fourier transform</h4>
       \[x(t)=\mathcal{F}^{-1}\{X(f)\}=\int_{-\infty}^{\infty}X(f)e^{j2\pi ft}\,df.\]
     </div>
   </div>
@@ -743,7 +755,7 @@ if (document.readyState === "loading") {
   <p class="sub">The spectrum is generally complex-valued. An amplitude spectrum may also be displayed on a decibel scale as \(10\log_{10}|X(f)|\).</p>
 </div>
 <div class="ft-demo" id="ftExplorer">
-  <h3>Interactive 1.1: Explore the Fourier transform</h3>
+  <h3>Interactive 5.2: Explore the Fourier transform</h3>
   <p class="ft-readout">Choose a signal and vary its parameter. The numerical Fourier transform is evaluated from the defining integral.</p>
   <div class="ft-controls">
   <label>Signal 
