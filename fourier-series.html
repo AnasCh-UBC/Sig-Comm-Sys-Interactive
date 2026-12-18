@@ -629,7 +629,7 @@ header{align-items:center}
 <!--<div class="fs-demo" id="phasorDemo"><h3>Interactive: rotating complex sinusoid</h3><div class="fs-controls"><label>Frequency \(f_0\) <input id="phFreq" type="range" min="0.2" max="2" step="0.1" value="0.5"><b id="phFreqVal">0.5 Hz</b></label><label>Time \(t\) <input id="phTime" type="range" min="0" max="2" step="0.01" value="0.35"><b id="phTimeVal">0.35 s</b></label></div><div class="fs-two"><div class="fs-panel"><b>Complex plane</b><canvas id="phasorPlane" class="fs-canvas" width="600" height="270"></canvas></div><div class="fs-panel"><b>Real and imaginary parts versus time</b><canvas id="phasorTime" class="fs-canvas" width="600" height="270"></canvas></div></div><p class="fs-readout" id="phReadout"></p></div>
 -->
 <div class="fs-demo" id="phasorDemo">
-  <h3>Interactive 1.1: Rotating complex sinusoid</h3>
+  <b class="tag">Interactive 4.1: Rotating complex sinusoid</b>
 
   <div class="fs-controls">
     <label>
@@ -722,7 +722,7 @@ header{align-items:center}
 <p class="sub">What is the shape of \(\sum_{k=-\infty}^{\infty}x_k e^{j2\pi kf_0 t}\) for some <b>fundamental frequency</b> \(f_0\) and complex \(x_k\)?</p>
 <!-- signal synthesis explorer-->
 <div class="fs-demo" id="fourierSynthesisDemo">
-  <b class="tag">Interactive 4.1: Synthesizing a signal using Sinusoids</b>
+  <b class="tag">Interactive 4.2: Synthesizing a signal using Sinusoids</b>
   <p class="fs-readout">
     <b>Assumption:</b> \(f_0=1\); all coefficients are real and
     \(x_{-k}=x_k\) (this is not required in general).</p>
@@ -781,7 +781,7 @@ header{align-items:center}
 </div>
 
 <div class="fs-demo" id="synthesisDemo">
-  <b class="tag">Interactive 4.2: Synthesize a square wave</b>
+  <b class="tag">Interactive 4.3: Synthesize a square wave</b>
   <p class="fs-readout">
     Select the number of harmonics to add. Values of \(x_k\) have been pre-loaded.
   </p>
@@ -896,7 +896,7 @@ header{align-items:center}
   </p>
 </div>
 <div class="fs-demo" id="spectrumDemo">
-  <b class="tag">Interactive 3.1: Magnitude and phase spectra of a periodic pulse train</b>
+  <b class="tag">Interactive 4.4: Magnitude and phase spectra of a periodic pulse train</b>
 
   <div class="fs-controls">
     <label>
@@ -996,8 +996,9 @@ header{align-items:center}
   The selected system is a filter with impulse response \(h(t)=e^{-at}u(t)\). The input is a square wave with frequency \(f_0\).</p>
 <p class="sub"> Select the number of odd harmonics: The demo shows the Fourier series approximation of the input and output
   using the selected number of harmonics.</p>
-<div class="fs-demo" id="ltiDemo">
-  <b class="tag">Interactive 5.1: An LTI system filters a periodic square wave</b>
+
+  <div class="fs-demo" id="ltiDemo">
+  <b class="tag">Interactive 4.5: An LTI system filters a periodic square wave</b>
   <div class="fs-controls">
     <label>Fundamental frequency \(f_0\) <input id="ltiFreq" type="range" min="0.2" max="3" step="0.1" value="1"><b id="ltiFreqVal">1.0 Hz</b></label>
     <label>Decay rate \(a\) <input id="ltiA" type="range" min="0.5" max="8" step="0.5" value="2"><b id="ltiAVal">2</b></label>
