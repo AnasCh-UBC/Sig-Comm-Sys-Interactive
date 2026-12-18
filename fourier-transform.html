@@ -1745,8 +1745,14 @@ function drawExamplePlot(canvas,fn,xMin,xMax,yMin,yMax,color,
 
   ctx.clearRect(0,0,W,H);
 
-  const L=55,R=15,T=18,B=38;
-  const pw=W-L-R,ph=H-T-B;
+  // Margins with room for axis titles and tick labels
+  const L = 60;
+  const R = 20;
+  const T = 32;
+  const B = 50;
+
+  const pw = W - L - R;
+  const ph = H - T - B;
 
   const X=x=>L+(x-xMin)/(xMax-xMin)*pw;
   const Y=y=>T+(yMax-y)/(yMax-yMin)*ph;
@@ -1800,14 +1806,16 @@ function drawExamplePlot(canvas,fn,xMin,xMax,yMin,yMax,color,
 
   for(let i=0;i<=4;i++){
     let x=xMin+i*(xMax-xMin)/4;
-    ctx.fillText(x.toFixed(1),X(x),H-19);
+    ctx.textBaseline = 'top';
+    ctx.fillText(x.toFixed(1), X(x), H - B + 8);
   }
 
   ctx.textAlign='right';
 
   for(let i=0;i<=4;i++){
     let y=yMin+i*(yMax-yMin)/4;
-    ctx.fillText(y.toFixed(2),L-7,Y(y)+4);
+    ctx.textBaseline = 'middle';
+    ctx.fillText(y.toFixed(2), L - 10, Y(y));
   }
 
   // Signal curve
@@ -2002,7 +2010,7 @@ drawExamplePlot(
   timeFn,
   ...timeRange,
   '#55c8f2',
-  't',
+  'Time (s)',
   'x(t)',
   timeImpulse
 );
@@ -2013,7 +2021,7 @@ drawExamplePlot(
   freqFn,
   ...freqRange,
   '#ffb454',
-  'f (Hz)',
+  'Frequency (Hz)',
   'X(f)',
   null
 );
@@ -2115,14 +2123,16 @@ function drawPlot(canvas,fn,xMin,xMax,yMin,yMax,color,
 
   for(let i=0;i<=4;i++){
     let x=xMin+i*(xMax-xMin)/4;
-    ctx.fillText(x.toFixed(1),X(x),H-19);
+    ctx.textBaseline = 'top';
+    ctx.fillText(x.toFixed(1), X(x), H - B + 8);
   }
 
   ctx.textAlign='right';
 
   for(let i=0;i<=4;i++){
     let y=yMin+i*(yMax-yMin)/4;
-    ctx.fillText(y.toFixed(2),L-7,Y(y)+4);
+    ctx.textBaseline = 'middle';
+    ctx.fillText(y.toFixed(2), L - 10, Y(y));
   }
 
   // Curve
@@ -2194,16 +2204,35 @@ function drawPlot(canvas,fn,xMin,xMax,yMin,yMax,color,
 
   ctx.restore();
 
-  // Axis labels
-  ctx.fillStyle='#eaf2f8';
-  ctx.font='12px Arial';
-  ctx.textAlign='center';
-  ctx.fillText(xLabel,L+pw/2,H-3);
+  // ======================================
+  // Axis labels (Interactive 5.1 style)
+  // ======================================
 
   ctx.save();
-  ctx.translate(14,T+ph/2);
-  ctx.rotate(-Math.PI/2);
-  ctx.fillText(yLabel,0,0);
+
+  ctx.fillStyle = '#d5deeb';
+  ctx.font = 'bold 13px Arial';
+
+  // X-axis title: centered below tick labels
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'bottom';
+
+  ctx.fillText(
+    xLabel,
+    L + pw / 2,
+    H - 3
+  );
+
+  // Y-axis title: upper-left, above plot
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+
+  ctx.fillText(
+    yLabel,
+    L,
+    6
+  );
+
   ctx.restore();
 
   if(options.annotation){
