@@ -226,7 +226,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
       \(f_0=1/T_0\) decreases, and the periodic signal starts to resemble a nonperiodic signal.
     </p>
     <p>In the limit \(T_0\to\infty\), the discrete frequency spacing in the spectrum approaches zero, 
-      leading to an integral a continuous frequency representation.
+      leading to a continuous frequency representation.
     </p>
         \[
         x(t)=
@@ -339,6 +339,334 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </div>
 
 
+  <script>
+//////////////////////////////
+// Interactive 5.1
+// Fourier Series to Fourier Transform
+//////////////////////////////
+
+(function () {
+
+function initFourierTransition() {
+
+  const slider = document.getElementById("ftPeriod");
+  const periodValue = document.getElementById("ftPeriodValue");
+  const frequencyValue = document.getElementById("ftFrequency");
+  const spacingValue = document.getElementById("ftSpacing");
+
+  const timeSVG = document.getElementById("ftTimePlot");
+  const freqSVG = document.getElementById("ftSpectrumPlot");
+  const resetButton = document.getElementById("ftReset");
+
+  // Stop safely if this demo is not present on the current page.
+  if (
+    !slider || !periodValue || !frequencyValue ||
+    !spacingValue || !timeSVG || !freqSVG
+  ) return;
+
+  const NS = "http://www.w3.org/2000/svg";
+
+  const tau = 1;
+  const amplitude = 1;
+
+  const W = 600;
+  const H = 300;
+
+  const left = 58;
+  const right = 22;
+  const top = 22;
+  const bottom = 48;
+
+  const plotW = W - left - right;
+  const plotH = H - top - bottom;
+
+  const colors = {
+    background: "#05090f",
+    grid: "#263449",
+    axis: "#9aa9bd",
+    labels: "#d5deeb",
+    pulse: "#55c8f2",
+    pulseFill: "#55c8f2",
+    discrete: "#55c8f2",
+    continuous: "#ffb454"
+  };
+
+  function sinc(x) {
+    return Math.abs(x) < 1e-10
+      ? 1
+      : Math.sin(Math.PI * x) / (Math.PI * x);
+  }
+
+  function element(type, attributes, parent) {
+
+    const el = document.createElementNS(NS, type);
+
+    Object.entries(attributes).forEach(([key, value]) => {
+      el.setAttribute(key, value);
+    });
+
+    parent.appendChild(el);
+    return el;
+  }
+
+  function text(svg, x, y, value, size = 11, anchor = "middle") {
+
+    return element("text", {
+      x,
+      y,
+      fill: colors.labels,
+      "font-size": size,
+      "font-family": "Arial, sans-serif",
+      "text-anchor": anchor
+    }, svg).appendChild(document.createTextNode(value));
+  }
+
+  function line(svg, x1, y1, x2, y2, color, width = 1) {
+
+    return element("line", {
+      x1, y1, x2, y2,
+      stroke: color,
+      "stroke-width": width
+    }, svg);
+  }
+
+  function setupSVG(svg) {
+
+    svg.replaceChildren();
+
+    element("rect", {
+      x: 0,
+      y: 0,
+      width: W,
+      height: H,
+      fill: colors.background,
+      rx: 7
+    }, svg);
+  }
+
+  function axes(svg, xMin, xMax, yMin, yMax, xLabel, yLabel) {
+
+    const X = x =>
+      left + (x - xMin) / (xMax - xMin) * plotW;
+
+    const Y = y =>
+      top + (yMax - y) / (yMax - yMin) * plotH;
+
+    // Gridlines and tick labels.
+    for (let i = 0; i <= 4; i++) {
+
+      const xv = xMin + (xMax - xMin) * i / 4;
+      const yv = yMin + (yMax - yMin) * i / 4;
+
+      line(
+        svg,
+        X(xv), top,
+        X(xv), H - bottom,
+        colors.grid,
+        1
+      );
+
+      line(
+        svg,
+        left, Y(yv),
+        W - right, Y(yv),
+        colors.grid,
+        1
+      );
+
+      text(svg, X(xv), H - bottom + 19, xv.toFixed(1), 11);
+      text(svg, left - 10, Y(yv) + 4, yv.toFixed(1), 11, "end");
+    }
+
+    // Main axes.
+    line(
+      svg, left, top,
+      left, H - bottom,
+      colors.axis, 1.4
+    );
+
+    line(
+      svg, left, H - bottom,
+      W - right, H - bottom,
+      colors.axis, 1.4
+    );
+
+    // Zero reference lines.
+    if (xMin < 0 && xMax > 0) {
+      line(
+        svg, X(0), top,
+        X(0), H - bottom,
+        "#64748b", 1.2
+      );
+    }
+
+    if (yMin < 0 && yMax > 0) {
+      line(
+        svg, left, Y(0),
+        W - right, Y(0),
+        "#64748b", 1.2
+      );
+    }
+
+    text(svg, W / 2, H - 8, xLabel, 12);
+    text(svg, left, 13, yLabel, 12, "start");
+
+    return { X, Y };
+  }
+
+  function drawTime(T) {
+
+    setupSVG(timeSVG);
+
+    const tMin = -10;
+    const tMax = 10;
+
+    const { X, Y } = axes(
+      timeSVG,
+      tMin, tMax,
+      -0.1, 1.3,
+      "Time (s)",
+      "x(t)"
+    );
+
+    // Draw the rectangular pulses exactly.
+    const kMin = Math.ceil((tMin - tau / 2) / T);
+    const kMax = Math.floor((tMax + tau / 2) / T);
+
+    for (let k = kMin; k <= kMax; k++) {
+
+      const center = k * T;
+
+      const start = Math.max(tMin, center - tau / 2);
+      const end = Math.min(tMax, center + tau / 2);
+
+      if (end <= start) continue;
+
+      element("rect", {
+        x: X(start),
+        y: Y(amplitude),
+        width: X(end) - X(start),
+        height: Y(0) - Y(amplitude),
+        fill: colors.pulseFill,
+        "fill-opacity": 0.16,
+        stroke: colors.pulse,
+        "stroke-width": 2
+      }, timeSVG);
+    }
+  }
+
+  function drawSpectrum(T) {
+
+    setupSVG(freqSVG);
+
+    const fMin = -5;
+    const fMax = 5;
+
+    const { X, Y } = axes(
+      freqSVG,
+      fMin, fMax,
+      -0.3, 1.2,
+      "Frequency (Hz)",
+      "X(f)"
+    );
+
+    // Continuous Fourier transform:
+    // X(f) = A tau sinc(f tau)
+
+    let path = "";
+
+    for (let i = 0; i <= 1000; i++) {
+
+      const f = fMin + (fMax - fMin) * i / 1000;
+      const value = amplitude * tau * sinc(f * tau);
+
+      path +=
+        (i === 0 ? "M" : "L") +
+        X(f).toFixed(2) + "," +
+        Y(value).toFixed(2) + " ";
+    }
+
+    element("path", {
+      d: path,
+      fill: "none",
+      stroke: colors.continuous,
+      "stroke-width": 2.5,
+      "stroke-linejoin": "round"
+    }, freqSVG);
+
+    // Discrete Fourier-series harmonics.
+    const f0 = 1 / T;
+
+    const kMin = Math.ceil(fMin / f0);
+    const kMax = Math.floor(fMax / f0);
+
+    for (let k = kMin; k <= kMax; k++) {
+
+      const f = k * f0;
+
+      const ck = amplitude * tau / T * sinc(f * tau);
+      const scaled = ck / f0;
+
+      const px = X(f);
+      const py = Y(scaled);
+
+      line(
+        freqSVG,
+        px, Y(0),
+        px, py,
+        colors.discrete,
+        1.5
+      );
+
+      element("circle", {
+        cx: px,
+        cy: py,
+        r: 3,
+        fill: colors.discrete
+      }, freqSVG);
+    }
+  }
+
+  function update() {
+
+    const T = Number(slider.value);
+    const f0 = 1 / T;
+
+    periodValue.textContent = T.toFixed(1);
+    frequencyValue.textContent = f0.toFixed(3);
+    spacingValue.textContent = f0.toFixed(3);
+
+    drawTime(T);
+    drawSpectrum(T);
+  }
+
+  slider.addEventListener("input", update);
+
+  if (resetButton) {
+    resetButton.addEventListener("click", function () {
+      slider.value = 4;
+      update();
+    });
+  }
+
+  update();
+}
+
+// Support scripts placed either before or after the demo HTML.
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initFourierTransition,
+    { once: true }
+  );
+} else {
+  initFourierTransition();
+}
+
+})();
+
+
+  </script>
 <div class="tile"><h3>Engineering Insight: From discrete to continuous spectrum</h3>
   <ul>
     <li>Discrete spectrum: The Fourier series describes a periodic signal using discrete harmonic frequencies.</li>
@@ -1825,330 +2153,5 @@ function toggleDerivation(id, button) {
     button.textContent = 'Show derivation';
   }
 }
-
-//////////////////////////////
-// Interactive 5.1
-// Fourier Series to Fourier Transform
-//////////////////////////////
-
-(function () {
-
-function initFourierTransition() {
-
-  const slider = document.getElementById("ftPeriod");
-  const periodValue = document.getElementById("ftPeriodValue");
-  const frequencyValue = document.getElementById("ftFrequency");
-  const spacingValue = document.getElementById("ftSpacing");
-
-  const timeSVG = document.getElementById("ftTimePlot");
-  const freqSVG = document.getElementById("ftSpectrumPlot");
-  const resetButton = document.getElementById("ftReset");
-
-  // Stop safely if this demo is not present on the current page.
-  if (
-    !slider || !periodValue || !frequencyValue ||
-    !spacingValue || !timeSVG || !freqSVG
-  ) return;
-
-  const NS = "http://www.w3.org/2000/svg";
-
-  const tau = 1;
-  const amplitude = 1;
-
-  const W = 600;
-  const H = 300;
-
-  const left = 58;
-  const right = 22;
-  const top = 22;
-  const bottom = 48;
-
-  const plotW = W - left - right;
-  const plotH = H - top - bottom;
-
-  const colors = {
-    background: "#05090f",
-    grid: "#263449",
-    axis: "#9aa9bd",
-    labels: "#d5deeb",
-    pulse: "#55c8f2",
-    pulseFill: "#55c8f2",
-    discrete: "#55c8f2",
-    continuous: "#ffb454"
-  };
-
-  function sinc(x) {
-    return Math.abs(x) < 1e-10
-      ? 1
-      : Math.sin(Math.PI * x) / (Math.PI * x);
-  }
-
-  function element(type, attributes, parent) {
-
-    const el = document.createElementNS(NS, type);
-
-    Object.entries(attributes).forEach(([key, value]) => {
-      el.setAttribute(key, value);
-    });
-
-    parent.appendChild(el);
-    return el;
-  }
-
-  function text(svg, x, y, value, size = 11, anchor = "middle") {
-
-    return element("text", {
-      x,
-      y,
-      fill: colors.labels,
-      "font-size": size,
-      "font-family": "Arial, sans-serif",
-      "text-anchor": anchor
-    }, svg).appendChild(document.createTextNode(value));
-  }
-
-  function line(svg, x1, y1, x2, y2, color, width = 1) {
-
-    return element("line", {
-      x1, y1, x2, y2,
-      stroke: color,
-      "stroke-width": width
-    }, svg);
-  }
-
-  function setupSVG(svg) {
-
-    svg.replaceChildren();
-
-    element("rect", {
-      x: 0,
-      y: 0,
-      width: W,
-      height: H,
-      fill: colors.background,
-      rx: 7
-    }, svg);
-  }
-
-  function axes(svg, xMin, xMax, yMin, yMax, xLabel, yLabel) {
-
-    const X = x =>
-      left + (x - xMin) / (xMax - xMin) * plotW;
-
-    const Y = y =>
-      top + (yMax - y) / (yMax - yMin) * plotH;
-
-    // Gridlines and tick labels.
-    for (let i = 0; i <= 4; i++) {
-
-      const xv = xMin + (xMax - xMin) * i / 4;
-      const yv = yMin + (yMax - yMin) * i / 4;
-
-      line(
-        svg,
-        X(xv), top,
-        X(xv), H - bottom,
-        colors.grid,
-        1
-      );
-
-      line(
-        svg,
-        left, Y(yv),
-        W - right, Y(yv),
-        colors.grid,
-        1
-      );
-
-      text(svg, X(xv), H - bottom + 19, xv.toFixed(1), 11);
-      text(svg, left - 10, Y(yv) + 4, yv.toFixed(1), 11, "end");
-    }
-
-    // Main axes.
-    line(
-      svg, left, top,
-      left, H - bottom,
-      colors.axis, 1.4
-    );
-
-    line(
-      svg, left, H - bottom,
-      W - right, H - bottom,
-      colors.axis, 1.4
-    );
-
-    // Zero reference lines.
-    if (xMin < 0 && xMax > 0) {
-      line(
-        svg, X(0), top,
-        X(0), H - bottom,
-        "#64748b", 1.2
-      );
-    }
-
-    if (yMin < 0 && yMax > 0) {
-      line(
-        svg, left, Y(0),
-        W - right, Y(0),
-        "#64748b", 1.2
-      );
-    }
-
-    text(svg, W / 2, H - 8, xLabel, 12);
-    text(svg, left, 13, yLabel, 12, "start");
-
-    return { X, Y };
-  }
-
-  function drawTime(T) {
-
-    setupSVG(timeSVG);
-
-    const tMin = -10;
-    const tMax = 10;
-
-    const { X, Y } = axes(
-      timeSVG,
-      tMin, tMax,
-      -0.1, 1.3,
-      "Time (s)",
-      "x(t)"
-    );
-
-    // Draw the rectangular pulses exactly.
-    const kMin = Math.ceil((tMin - tau / 2) / T);
-    const kMax = Math.floor((tMax + tau / 2) / T);
-
-    for (let k = kMin; k <= kMax; k++) {
-
-      const center = k * T;
-
-      const start = Math.max(tMin, center - tau / 2);
-      const end = Math.min(tMax, center + tau / 2);
-
-      if (end <= start) continue;
-
-      element("rect", {
-        x: X(start),
-        y: Y(amplitude),
-        width: X(end) - X(start),
-        height: Y(0) - Y(amplitude),
-        fill: colors.pulseFill,
-        "fill-opacity": 0.16,
-        stroke: colors.pulse,
-        "stroke-width": 2
-      }, timeSVG);
-    }
-  }
-
-  function drawSpectrum(T) {
-
-    setupSVG(freqSVG);
-
-    const fMin = -5;
-    const fMax = 5;
-
-    const { X, Y } = axes(
-      freqSVG,
-      fMin, fMax,
-      -0.3, 1.2,
-      "Frequency (Hz)",
-      "X(f)"
-    );
-
-    // Continuous Fourier transform:
-    // X(f) = A tau sinc(f tau)
-
-    let path = "";
-
-    for (let i = 0; i <= 1000; i++) {
-
-      const f = fMin + (fMax - fMin) * i / 1000;
-      const value = amplitude * tau * sinc(f * tau);
-
-      path +=
-        (i === 0 ? "M" : "L") +
-        X(f).toFixed(2) + "," +
-        Y(value).toFixed(2) + " ";
-    }
-
-    element("path", {
-      d: path,
-      fill: "none",
-      stroke: colors.continuous,
-      "stroke-width": 2.5,
-      "stroke-linejoin": "round"
-    }, freqSVG);
-
-    // Discrete Fourier-series harmonics.
-    const f0 = 1 / T;
-
-    const kMin = Math.ceil(fMin / f0);
-    const kMax = Math.floor(fMax / f0);
-
-    for (let k = kMin; k <= kMax; k++) {
-
-      const f = k * f0;
-
-      const ck = amplitude * tau / T * sinc(f * tau);
-      const scaled = ck / f0;
-
-      const px = X(f);
-      const py = Y(scaled);
-
-      line(
-        freqSVG,
-        px, Y(0),
-        px, py,
-        colors.discrete,
-        1.5
-      );
-
-      element("circle", {
-        cx: px,
-        cy: py,
-        r: 3,
-        fill: colors.discrete
-      }, freqSVG);
-    }
-  }
-
-  function update() {
-
-    const T = Number(slider.value);
-    const f0 = 1 / T;
-
-    periodValue.textContent = T.toFixed(1);
-    frequencyValue.textContent = f0.toFixed(3);
-    spacingValue.textContent = f0.toFixed(3);
-
-    drawTime(T);
-    drawSpectrum(T);
-  }
-
-  slider.addEventListener("input", update);
-
-  if (resetButton) {
-    resetButton.addEventListener("click", function () {
-      slider.value = 4;
-      update();
-    });
-  }
-
-  update();
-}
-
-// Support scripts placed either before or after the demo HTML.
-if (document.readyState === "loading") {
-  document.addEventListener(
-    "DOMContentLoaded",
-    initFourierTransition,
-    { once: true }
-  );
-} else {
-  initFourierTransition();
-}
-
-})();
 
 </script></body></html>
