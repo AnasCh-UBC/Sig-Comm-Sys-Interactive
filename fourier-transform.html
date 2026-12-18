@@ -1436,7 +1436,6 @@ let m = plot(
   'x(t)'
 );
 
-drawYLabel(ctx, 'x(t)');
 m.xmin=-3;m.xmax=3;curve(c.getContext('2d'),c.width,c.height,m,sig,'#55c8f2');
  let freqs=Array.from({length:161},(_,i)=>-8+i*.1),
     spec=freqs.map(f=>{
@@ -1460,10 +1459,6 @@ m.xmin=-3;m.xmax=3;curve(c.getContext('2d'),c.width,c.height,m,sig,'#55c8f2');
   mode === 'mag' ? '|X(f)|' : 'Phase (rad)'
 );
 
-drawYLabel(
-  ctx,
-  mode === 'mag' ? '|X(f)|' : 'Phase (rad)'
-);
 mm.xmin=-8;mm.xmax=8;ctx.strokeStyle=mode==='mag'?'#55c8f2':'#ff6b78';ctx.lineWidth=2;ctx.beginPath();freqs.forEach((f,i)=>{let y=vals[i];if(mode==='phase'&&spec[i].mag<.015)return;let x=mm.X(f),py=mm.Y(y);if(i===0)ctx.moveTo(x,py);else ctx.lineTo(x,py);});ctx.stroke();}
  $('ftReadout').textContent=type==='rect'?`A centered rectangular pulse of width τ = ${tau.toFixed(2)} has a real, even sinc-shaped transform.`:type==='exp'?`The causal exponential has X(f) = τ/(1 + j2πτf): a lowpass-like magnitude and a negative phase for positive frequencies.`:`The windowed sine is real and odd, so its Fourier transform is imaginary and odd.`;
 }
