@@ -113,7 +113,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
     }
 }
 
-.ft-panel svg{display:block;width:100%;height:auto;background:var(--bg)}
+.ft-panel > svg[id="ftTimePlot"], .ft-panel > svg[id="ftSpectrumPlot"]{display:block;width:100%;height:auto;background:var(--bg)}
 .ft-canvas{display:block;width:100%;height:auto;border:1px solid rgba(85,200,242,.38);border-radius:8px;background:#05090f}
 .ft-readout{font-size:.88rem;color:var(--mut);margin:9px 0 0}
 .ft-legend,.legend-row{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--mut);margin:7px 0}
@@ -209,6 +209,31 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
     font-weight: 600;
     line-height: 1.5;
 }
+
+/* Inline MathJax must remain part of the sentence, not a full-width plot. */
+#exampleReasoning mjx-container:not([display="true"]),
+#diffReasoning mjx-container:not([display="true"]){
+  display:inline-block !important;
+  width:auto !important;
+  max-width:100%;
+  margin:0 .08em !important;
+  vertical-align:middle;
+  font-size:1em !important;
+}
+#exampleReasoning mjx-container svg,
+#diffReasoning mjx-container svg,
+#exampleResult mjx-container svg,
+#diffResult mjx-container svg{
+  display:inline !important;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  background:transparent;
+}
+#exampleReasoning p,#diffReasoning p{font-size:1rem;line-height:1.75;margin:.6em 0;}
+#exampleResult,#diffResult{font-size:1rem;overflow-x:auto;}
+#exampleResult mjx-container[display="true"],
+#diffResult mjx-container[display="true"]{font-size:1.08em !important;margin:.5em 0 !important;}
 </style>
 <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
@@ -1794,140 +1819,174 @@ function drawExamplePlot(canvas,fn,xMin,xMax,yMin,yMax,color,
 
 
 // Update selected example
+function updateExamples() {
 
-function updateExamples(){
+const type = $ex('exampleSignal').value;
 
-  let type=$ex('exampleSignal').value;
+const timeCanvas = $ex('exampleTime');
+const freqCanvas = $ex('exampleFreq');
 
-  let timeCanvas=$ex('exampleTime');
-  let freqCanvas=$ex('exampleFreq');
+let timeFn, freqFn;
+let timeRange, freqRange;
+let timeImpulse = null;
 
-  let timeFn, freqFn;
-  let timeRange, freqRange;
-  let timeImpulse=null;
+let reasoning = '';
+let result = '';
 
-  let reasoning='';
-  let result='';
+if (type === 'linearity') {
 
+  timeFn = t => rect(t);
+  freqFn = f => sincF(f) + 0.5;
 
-  if(type==='linearity'){
+  timeRange = [-2, 2, -0.2, 1.3];
+  freqRange = [-4, 4, -0.5, 1.8];
 
-    timeFn=t=>rect(t);
-    freqFn=f=>sincF(f)+.5;
+  timeImpulse = 0.5;
 
-    timeRange=[-2,2,-.2,1.3];
-    freqRange=[-4,4,-.5,1.8];
-    timeImpulse=.5;
+  reasoning = String.raw`
+    <p>
+      <b>Step 1: Identify the individual signals.</b>
+      The signal is a sum of two components:
+      \(\Pi(t)\) and \(\frac{1}{2}\delta(t)\).
+    </p>
 
-    reasoning=`
-      <p><b>Step 1: Identify the individual signals.</b> 
-        The signal is a sum of two components:
-      \\(\\Pi(t)\\) and \\(\\frac12\\delta(t)\\).</p>
+    <p>
+      <b>Step 2: Use the known Fourier transform pairs.</b>
+      We know that
+      \(\Pi(t)\longleftrightarrow\operatorname{sinc}(f)\)
+      and
+      \(\delta(t)\longleftrightarrow 1\).
+    </p>
 
-      <p><b>Step 2: Use the known Fourier transform pairs.</b> \\(
-      \\Pi(t)\\longrightarrow\\operatorname{sinc}(f)\\) and \\(
-      \\delta(t)\\longrightarrow 1\\)
-      </p>
+    <p>
+      <b>Step 3: Apply linearity.</b>
+      The Fourier transform of a sum is the sum
+      of the individual transforms.
+      Constant scaling factors are preserved.
+    </p>
+  `;
 
-      <p><b>Step 3: Apply linearity.</b> The Fourier transform of a sum is the sum of the individual transforms, and constants are preserved.</p>
-      </p>
-    `;
+  result = String.raw`
+    \[
+      X(f)=\operatorname{sinc}(f)+\frac{1}{2}
+    \]
+  `;
+}
 
-    result=`
-      \\(
-      X(f)=\\operatorname{sinc}(f)+\\frac12
-      \\)
-    `;
-  }
+else if (type === 'duality') {
 
+  timeFn = t => sinc(t);
+  freqFn = f => rect(f);
 
-  else if(type==='duality'){
+  timeRange = [-5, 5, -0.3, 1.2];
+  freqRange = [-2, 2, -0.2, 1.3];
 
-    timeFn=t=>sinc(t);
-    freqFn=f=>rect(f);
+  reasoning = String.raw`
+    <p>
+      <b>Step 1: Start with a known transform pair.</b>
+      \(\Pi(t)\longleftrightarrow\operatorname{sinc}(f)\).
+    </p>
 
-    timeRange=[-5,5,-.3,1.2];
-    freqRange=[-2,2,-.2,1.3];
+    <p>
+      <b>Step 2: Apply the duality property.</b>
+      If
+      \(x(t)\longleftrightarrow X(f)\),
+      then
+      \(X(t)\longleftrightarrow x(-f)\).
+    </p>
 
-    reasoning=`
-      <p><b>Step 1: Start with a known transform pair.</b> 
-      \\(
-      \\Pi(t)\\longrightarrow\\operatorname{sinc}(f)
-      \\)
-      </p>
+    <p>
+      <b>Step 3: Apply it to this pair.</b>
+      The Fourier transform of
+      \(\operatorname{sinc}(t)\)
+      is \(\Pi(-f)\), which equals
+      \(\Pi(f)\) because the rectangular
+      function is even.
+    </p>
+  `;
 
-      <p><b>Step 2: Apply the duality property.</b> 
-        If \\(x(t)\\longrightarrow X(f)\\), then
-      \\(X(t)\\longrightarrow x(-f)\\).</p>
+  result = String.raw`
+    \[
+      \operatorname{sinc}(t)
+      \longleftrightarrow
+      \Pi(f)
+    \]
+  `;
+}
 
-      <p><b>Step 3: Apply it to this pair.</b> This implies that Fourier transform of \\(\\operatorname{sinc}(t)\\) is 
-      \\(\\Pi(-f)\\) which equals \\(\\Pi(f)\\) since \\(\\Pi(f)\\) is even.</p>
-    `;
+else if (type === 'convolution') {
 
-    result=`
-      \\(
-      \\operatorname{sinc}(t)\\longrightarrow\\Pi(f)
-      \\)
-    `;
-  }
+  timeFn = t => tri(t);
+  freqFn = f => sincF(f) * sincF(f);
 
+  timeRange = [-2, 2, -0.2, 1.3];
+  freqRange = [-4, 4, -0.2, 1.3];
 
-  else if(type==='convolution'){
+  reasoning = String.raw`
+    <p>
+      <b>Step 1: Express the triangular pulse
+      as a convolution.</b>
+      \(\Lambda(t)=\Pi(t)\ast\Pi(t)\).
+    </p>
 
-    timeFn=t=>tri(t);
-    freqFn=f=>sincF(f)*sincF(f);
+    <p>
+      <b>Step 2: Use the known transform pair.</b>
+      \(\Pi(t)\longleftrightarrow\operatorname{sinc}(f)\).
+    </p>
 
-    timeRange=[-2,2,-.2,1.3];
-    freqRange=[-4,4,-.2,1.3];
+    <p>
+      <b>Step 3: Apply the convolution property.</b>
+      Convolution in time corresponds to
+      multiplication in frequency.
+    </p>
+  `;
 
-    reasoning=`
-      <p><b>Step 1: Express the triangular pulse as a convolution.</b> \\(
-      \\Lambda(t)=\\Pi(t)\\circledast\\Pi(t)
-      \\)
-      </p>
+  result = String.raw`
+    \[
+      X(f)=\operatorname{sinc}^{2}(f)
+    \]
+  `;
+}
 
-      <p><b>Step 2: Use the known transform pair.</b> 
-        \\(
-      \\Pi(t)\\longrightarrow\\operatorname{sinc}(f)
-      \\)
-      </p>
+// Draw time-domain signal
+drawExamplePlot(
+  timeCanvas,
+  timeFn,
+  ...timeRange,
+  '#55c8f2',
+  't',
+  'x(t)',
+  timeImpulse
+);
 
-      <p><b>Step 3: Apply the convolution property.</b> 
-        Convolution in time corresponds to multiplication in frequency.</p>
-    `;
+// Draw frequency-domain signal
+drawExamplePlot(
+  freqCanvas,
+  freqFn,
+  ...freqRange,
+  '#ffb454',
+  'f (Hz)',
+  'X(f)',
+  null
+);
 
-    result=`
-    \\(
-      X(f)=\\operatorname{sinc}^2(f)
-      \\)
-    `;
-  }
+const reasoningElement = $ex('exampleReasoning');
+const resultElement = $ex('exampleResult');
 
+if (window.MathJax?.typesetClear) {
+  MathJax.typesetClear([reasoningElement,resultElement]);
+}
+reasoningElement.innerHTML = reasoning;
+resultElement.innerHTML = result;
 
-  // Draw time-domain and frequency-domain signals
+// Re-render only the updated equations
+if (window.MathJax && MathJax.typesetPromise) {
 
-  drawExamplePlot(
-    timeCanvas,timeFn,
-    ...timeRange,
-    '#55c8f2','t','x(t)',timeImpulse
-  );
-
-  drawExamplePlot(
-    freqCanvas,freqFn,
-    ...freqRange,
-    '#ffb454','f (Hz)','X(f)',null
-  );
-
-  $ex('exampleReasoning').innerHTML=reasoning;
-  $ex('exampleResult').innerHTML=result;
-
-  // Render MathJax if available
-  if(window.MathJax && window.MathJax.typesetPromise){
-    MathJax.typesetPromise([
-      $ex('exampleReasoning'),
-      $ex('exampleResult')
-    ]);
-  }
+  MathJax.typesetPromise([
+    reasoningElement,
+    resultElement
+  ]).catch(err => console.error(err));
+}
 }
 
 
@@ -2142,22 +2201,22 @@ function updateDiffExamples(){
 
     freqLabel='Im{X(f)}';
 
-    reasoning=`
-      <p><b>Step 1: Recognize the signal.</b> The signal \\(x(t)\\) is 1 for \\(-1\\leq t\\leq 0\\), -1 for \\(0\\lt t\\leq 1\\) and 0 elsewhere.</p>
+    reasoning=String.raw`
+      <p><b>Step 1: Recognize the signal.</b> The signal \(x(t)\) is 1 for \(-1\leq t\leq 0\), -1 for \(0\lt t\leq 1\) and 0 elsewhere.</p>
 
-      <p><b>Step 2: Compare with a known signal.</b> The triangular pulse \\(\\Lambda(t)\\) is \\(1+t\\) for \\(-1\\leq t\\leq0\\), 
-        \\(1-t\\) for \\(0\\lt t\\leq 1\\), and 0 elsewhere. Thus, \\(x(t)=\\frac{d}{dt}\\Lambda(t)\\)</p>
+      <p><b>Step 2: Compare with a known signal.</b> The triangular pulse \(\Lambda(t)\) is \(1+t\) for \(-1\leq t\leq0\), 
+        \(1-t\) for \(0\lt t\leq 1\), and 0 elsewhere. Thus, \(x(t)=\frac{d}{dt}\Lambda(t)\)</p>
 
       <p><b>Step 3: Apply the time-differentiation property.</b> 
-        \\(\\Lambda(t)\\longrightarrow\\operatorname{sinc}^2(f)\\) implies that 
-        \\(\\frac{d}{dt}\\Lambda(t)\\longrightarrow j2\\pi f \\operatorname{sinc}^2(f)\\).
+        \(\Lambda(t)\longrightarrow\operatorname{sinc}^2(f)\) implies that 
+        \(\frac{d}{dt}\Lambda(t)\longrightarrow j2\pi f \operatorname{sinc}^2(f)\).
       </p>
     `;
 
-    result=`
-      \\(
-      X(f)=j2\\pi f\\operatorname{sinc}^2(f)
-      \\)
+    result=String.raw`
+      \(
+      X(f)=j2\pi f\operatorname{sinc}^2(f)
+      \)
     `;
   }
 
@@ -2181,23 +2240,23 @@ function updateDiffExamples(){
       annotation:" "
     };
 
-    reasoning=`
-      <p><b>Step 1: Recognize the signal.</b> The signal is \\(x(t)=t\\).</p>
+    reasoning=String.raw`
+      <p><b>Step 1: Recognize the signal.</b> The signal is \(x(t)=t\).</p>
 
       <p><b>Step 2: Relate to a known signal.</b>
-        We can write \\(x(t)=t\\times 1\\). This helps since we know that transform \\(1\\longrightarrow\\delta(f)\\), 
+        We can write \(x(t)=t\times 1\). This helps since we know that transform \(1\longrightarrow\delta(f)\), 
         and since multiplication by time corresponds to differentiation with respect to frequency.</p>
 
       <p><b>Step 3: Apply the frequency-differentiation property.</b> 
-      \\(1\\longrightarrow\\delta(f)\\). Therefore,
-      \\(t\\times 1\\longrightarrow \\frac{j}{2\\pi}\\frac{d}{df}\\delta(f)\\)
+      \(1\longrightarrow\delta(f)\). Therefore,
+      \(t\times 1\longrightarrow \frac{j}{2\pi}\frac{d}{df}\delta(f)\)
       </p>
     `;
 
-    result=`
-      \\(
-      X(f)=\\frac{j}{2\\pi}\\frac{d}{df}\\delta(f)
-      \\)
+    result=String.raw`
+      \(
+      X(f)=\frac{j}{2\pi}\frac{d}{df}\delta(f)
+      \)
     `;
   }
 
@@ -2231,26 +2290,26 @@ function updateDiffExamples(){
       annotation: "Im{X(f)}                    ."
     };
 
-    reasoning=`
+    reasoning=String.raw`
       <p><b>Step 1: Recognize the signal.</b>
-      The signal is \\(x(t)=0\\) for \\(t<-\\frac{1}{2}\\), \\(x(t)=t+\\frac{1}{2}\\) for \\(-\\frac{1}{2}\\leq t\\leq \\frac{1}{2}\\),
-       and \\(x(t)=1\\) otherwise.</p>
+      The signal is \(x(t)=0\) for \(t<-\frac{1}{2}\), \(x(t)=t+\frac{1}{2}\) for \(-\frac{1}{2}\leq t\leq \frac{1}{2}\),
+       and \(x(t)=1\) otherwise.</p>
       
       <p><b>Step 2: Relate to a known signal.</b>
        This signal is the accumulated area under a rectangular pulse: 
-       \\(x(t)=\\int_{-\\infty}^{t}\\Pi(\\tau)\\,d\\tau\\). This helps since we know that 
-       \\(\\Pi(t)\\longrightarrow\\operatorname{sinc}(f)\\)</p>
+       \(x(t)=\int_{-\infty}^{t}\Pi(\tau)\,d\tau\). This helps since we know that 
+       \(\Pi(t)\longrightarrow\operatorname{sinc}(f)\)</p>
 
-      <p><b>Step 3: Apply the time-integration property.</b> \\(x(t)=\\int_{-\\infty}^{t}\\Pi(\\tau)d\\tau\\) implies that 
-        \\(X(f)=\\frac{\\operatorname{sinc}(f)}{j2\\pi f}+\\frac{\\operatorname{sinc}(0)}{2}\\delta(f)\\)</p>
+      <p><b>Step 3: Apply the time-integration property.</b> \(x(t)=\int_{-\infty}^{t}\Pi(\tau)d\tau\) implies that 
+        \(X(f)=\frac{\operatorname{sinc}(f)}{j2\pi f}+\frac{\operatorname{sinc}(0)}{2}\delta(f)\)</p>
     `;
 
-    result=`
-      \\(
+    result=String.raw`
+      \(
       X(f)=
-      \\frac{\\operatorname{sinc}(f)}{j2\\pi f}
-      +\\frac12\\delta(f)
-      \\)
+      \frac{\operatorname{sinc}(f)}{j2\pi f}
+      +\frac12\delta(f)
+      \)
     `;
   }
 
