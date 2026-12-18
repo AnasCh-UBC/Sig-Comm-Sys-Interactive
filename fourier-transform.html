@@ -1344,12 +1344,64 @@ Then, we have the following properties.
 (()=>{
 const $=id=>document.getElementById(id), PI=Math.PI, TAU=2*Math.PI;
 function plot(ctx,W,H,xmin,xmax,ymin,ymax,xstep,ystep,xlabel='t',ylabel='Amplitude'){
- const L=48,R=16,T=18,B=30,pw=W-L-R,ph=H-T-B;
+ const L = 58;
+const R = 20;
+const T = 30;
+const B = 45;
+const pw = W - L - R;
+const ph = H - T - B;
  const X=x=>L+(x-xmin)/(xmax-xmin)*pw,Y=y=>T+(ymax-y)/(ymax-ymin)*ph;
  ctx.fillStyle='#05090f';ctx.fillRect(0,0,W,H);ctx.font='11px system-ui';ctx.lineWidth=1;ctx.strokeStyle='rgba(145,195,225,.25)';ctx.fillStyle='#d7e7f1';ctx.textAlign='center';
- for(let x=Math.ceil(xmin/xstep-1e-9)*xstep;x<=xmax+1e-9;x+=xstep){let px=X(x);ctx.beginPath();ctx.moveTo(px,T);ctx.lineTo(px,H-B);ctx.stroke();ctx.fillText(Number(x.toFixed(2)).toString(),px,H-9);}
- for(let y=Math.ceil(ymin/ystep-1e-9)*ystep;y<=ymax+1e-9;y+=ystep){let py=Y(y);ctx.beginPath();ctx.moveTo(L,py);ctx.lineTo(W-R,py);ctx.stroke();ctx.textAlign='right';ctx.fillText(Number(y.toFixed(2)).toString(),L-6,py-3);}
- ctx.strokeStyle='#f0f9ff';ctx.lineWidth=1.4;ctx.beginPath();if(ymin<=0&&ymax>=0){ctx.moveTo(L,Y(0));ctx.lineTo(W-R,Y(0));}if(xmin<=0&&xmax>=0){ctx.moveTo(X(0),T);ctx.lineTo(X(0),H-B);}ctx.stroke();ctx.fillStyle='#e2f0f8';ctx.font='italic 12px Georgia';ctx.textAlign='right';ctx.fillText(xlabel,W-R,H-2);ctx.textAlign='left';ctx.fillText(ylabel,5,13);return {X,Y,L,R,T,B};
+ for(let x=Math.ceil(xmin/xstep-1e-9)*xstep;x<=xmax+1e-9;x+=xstep){let px=X(x);ctx.beginPath();ctx.moveTo(px,T);ctx.lineTo(px,H-B);ctx.stroke();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+
+  ctx.fillText(
+    Number(x.toFixed(2)).toString(),
+    px,
+    H - B + 7
+  );
+ }
+ for(let y=Math.ceil(ymin/ystep-1e-9)*ystep;y<=ymax+1e-9;y+=ystep){let py=Y(y);ctx.beginPath();ctx.moveTo(L,py);ctx.lineTo(W-R,py);ctx.stroke();ctx.textAlign='right';
+ ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+
+  ctx.fillText(
+    Number(y.toFixed(2)).toString(),
+    L - 10,
+    py
+  );
+ }
+ ctx.strokeStyle='#f0f9ff';ctx.lineWidth=1.4;ctx.beginPath();if(ymin<=0&&ymax>=0){ctx.moveTo(L,Y(0));ctx.lineTo(W-R,Y(0));}if(xmin<=0&&xmax>=0){ctx.moveTo(X(0),T);ctx.lineTo(X(0),H-B);}ctx.stroke();
+ 
+ ctx.save();
+
+ctx.fillStyle = '#d5deeb';
+ctx.font = 'bold 13px Arial';
+
+// X-axis label: centered below tick labels
+ctx.textAlign = 'center';
+ctx.textBaseline = 'bottom';
+
+ctx.fillText(
+  xlabel,
+  L + pw / 2,
+  H - 2
+);
+
+// Y-axis label: upper-left, above plotting area
+ctx.textAlign = 'left';
+ctx.textBaseline = 'top';
+
+ctx.fillText(
+  ylabel,
+  L,
+  5
+);
+
+ctx.restore();
+
+ return {X,Y,L,R,T,B};
 }
 function curve(ctx,W,H,m,fn,color,dash=[]){ctx.save();ctx.beginPath();ctx.rect(m.L,m.T,W-m.L-m.R,H-m.T-m.B);ctx.clip();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash(dash);ctx.beginPath();let n=1200;for(let i=0;i<=n;i++){let x=m.xmin+(m.xmax-m.xmin)*i/n;let y=fn(x);if(!Number.isFinite(y))continue;let px=m.X(x),py=m.Y(y);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}ctx.stroke();ctx.restore();}
 function drawFn(canvas,xmin,xmax,ymin,ymax,xstep,ystep,fn,color='#55c8f2',ylabel='Amplitude'){let c=canvas.getContext('2d'),m=plot(c,canvas.width,canvas.height,xmin,xmax,ymin,ymax,xstep,ystep,'t',ylabel);m.xmin=xmin;m.xmax=xmax;curve(c,canvas.width,canvas.height,m,fn,color);return m;}
@@ -1380,7 +1432,8 @@ let m = plot(
   c.width, c.height,
   -3, 3, -1.2, 1.2,
   .5, .5,
-  't (s)', ''
+  'Time (s)',
+  'x(t)'
 );
 
 drawYLabel(ctx, 'x(t)');
@@ -1403,8 +1456,8 @@ m.xmin=-3;m.xmax=3;curve(c.getContext('2d'),c.width,c.height,m,sig,'#55c8f2');
   -8, 8, lo, hi,
   2,
   mode === 'mag' ? max/4 : PI/2,
-  'f (Hz)',
-  ''
+  'Frequency (Hz)',
+  mode === 'mag' ? '|X(f)|' : 'Phase (rad)'
 );
 
 drawYLabel(
