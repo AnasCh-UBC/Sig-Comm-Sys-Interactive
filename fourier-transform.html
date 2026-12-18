@@ -2471,12 +2471,12 @@ function updateDiffExamples(){
   }
 
 
-  $d('diffExample').addEventListener('change',updateDiffExamples);
-
-  updateDiffExamples();
 }
 
-function toggleDerivation(id, button) {
+  $d('diffExample').addEventListener('change',updateDiffExamples);
+  updateDiffExamples();
+
+window.toggleDerivation = function toggleDerivation(id, button) {
   const derivation = document.getElementById(id);
 
   if (derivation.style.display === 'none') {
@@ -2492,5 +2492,5 @@ function toggleDerivation(id, button) {
   }
 }
 
-});
+})();
 </script></body></html>
