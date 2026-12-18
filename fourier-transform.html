@@ -555,8 +555,103 @@ header{align-items:center}
 .legend-row{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--mut);margin:7px 0}
 .legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 @media(max-width:650px){.ft-two{grid-template-columns:1fr}#shiftScaleDemo .ft-panel:first-child{grid-row:auto}.ft-controls label{width:100%;justify-content:space-between}.ft-controls input[type=range]{width:45%}.pair-table{font-size:.78rem}.pair-table th,.pair-table td{padding:6px}}
+
+
+.ft-controls {
+  background: #f1f5f9;
+  padding: 22px;
+  border-radius: 14px;
+  margin: 22px 0;
+}
+
+.ft-controls label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.ft-controls input[type="range"] {
+  width: 100%;
+  accent-color: #2563eb;
+}
+
+.ft-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 15px 0;
+  font-size: 0.95rem;
+}
+
+.ft-controls button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.ft-controls button:hover {
+  background: #1d4ed8;
+}
+
+.ft-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ft-panel {
+  min-width: 0;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.ft-panel h4 {
+  color: #1e40af;
+  margin: 0 0 8px;
+}
+
+.ft-panel p {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.ft-panel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+.ft-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 0.85rem;
+}
+
+.ft-blue {
+  color: #2563eb;
+}
+
+.ft-orange {
+  color: #ea580c;
+}
+
+@media (max-width: 900px) {
+  .ft-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 </head>
 <body>
   <header><span class="site-title">APSC 270 – Signals and Communication Systems</span>
@@ -672,11 +767,21 @@ header{align-items:center}
   </div>
   <div style="display: flex; gap: 20px;">
     <div style="width: 70%;">
-      Interestingly, Fourier's ideas were initially controversial. When he presented his work in 1807, 
-      prominent mathematicians <b>Joseph-Louis Lagrange</b> (1736-1813) and <b>Pierre-Simon Laplace</b> (1749-1827) questioned 
-      the mathematical justification for representing general functions as sums of sinusoids.
+      <p>
+        Interestingly, Fourier's ideas were initially controversial.
+        When he presented his work in 1807,
+        prominent mathematicians <b>Joseph-Louis Lagrange</b> (1736–1813)
+        and <b>Pierre-Simon Laplace</b> (1749–1827)
+        questioned the mathematical justification for representing
+        functions as sums of sinusoids, an approach now known as
+        <b>Fourier series</b>, which later provided the mathematical
+        foundation for the <b>Fourier transform</b>.
+      </p>
     
-      <p><b>Controversial ideas settled!</b> What was once debated eventually became a cornerstone of modern signal processing.</p>
+      <p><b>Historical Insight:</b> Even some of the greatest mathematicians initially
+          questioned the mathematical foundations of Fourier analysis. 
+          But what was once debated eventually became a cornerstone of modern signal processing and communications engineering.
+      </p>
     </div>  
     <div style="width: 30%;">
       <img alt="Portrait of Lagrange and Laplace" src="images/Lagrange_and_Laplace.png" style="width: 100%; height: auto; display: block;"/>
@@ -693,6 +798,78 @@ header{align-items:center}
       such as pulses, speech, and transmitted messages are often nonperiodic.
     </p>
 </div>
+
+<p class="sub"> Explore this using the follwing demo.</p>
+
+<div class="card" id="fourier-transition">
+  <b class="tag">Interactive 5.1: Historical Demonstration</b>
+  <h3>From Fourier Series to Fourier Transform</h3>
+
+  <p class="sub"> What happens to the Fourier series when the period becomes
+    increasingly large? Adjust the period of the rectangular pulse train, and observe how it 
+    approaches a single pulse, while its
+    discrete spectrum approaches a continuous one.
+  </p>
+  <div class="ft-controls">
+    <label for="ftPeriod">
+      Period:
+      <strong id="ftPeriodValue">4.0</strong> s
+    </label>
+
+    <input
+      id="ftPeriod"
+      type="range"
+      min="2"
+      max="40"
+      step="0.5"
+      value="4"
+    >
+
+    <div class="ft-stats">
+      <span>
+        Fundamental frequency:
+        <strong id="ftFrequency">0.250</strong> Hz
+      </span>
+
+      <span>
+        Harmonic spacing:
+        <strong id="ftSpacing">0.250</strong> Hz
+      </span>
+    </div>
+
+    <button id="ftReset" type="button">
+      Reset
+    </button>
+  </div>
+
+  <div class="ft-grid">
+    <div class="ft-panel">
+      <h4>Time Domain</h4>
+      <p>Periodic rectangular pulse train</p>
+      <svg
+        id="ftTimePlot"
+        viewBox="0 0 600 300"
+        role="img"
+        aria-label="Periodic rectangular pulse train"
+      ></svg>
+    </div>
+    <div class="ft-panel">
+      <h4>Frequency Domain</h4>
+      <p>Discrete harmonics and continuous spectrum</p>
+      <svg
+        id="ftSpectrumPlot"
+        viewBox="0 0 600 300"
+        role="img"
+        aria-label="Fourier series spectral lines and Fourier transform"
+      ></svg>
+      <div class="ft-legend">
+        <span class="ft-blue">● Discrete harmonics</span>
+        <span class="ft-orange">━ Continuous transform</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 
 <div class="card">
@@ -2172,4 +2349,250 @@ function toggleDerivation(id, button) {
     button.textContent = 'Show derivation';
   }
 }
+
+//////////////////
+// This is the script for FS to FT demo
+////////////////
+(function () {
+
+const slider = document.getElementById("ftPeriod");
+const periodValue = document.getElementById("ftPeriodValue");
+const frequencyValue = document.getElementById("ftFrequency");
+const spacingValue = document.getElementById("ftSpacing");
+
+const timeSVG = document.getElementById("ftTimePlot");
+const freqSVG = document.getElementById("ftSpectrumPlot");
+
+const NS = "http://www.w3.org/2000/svg";
+
+const tau = 1;
+const amplitude = 1;
+
+const W = 600;
+const H = 300;
+
+const left = 55;
+const right = 20;
+const top = 25;
+const bottom = 45;
+
+const plotW = W - left - right;
+const plotH = H - top - bottom;
+
+function sinc(x) {
+  if (Math.abs(x) < 1e-10) return 1;
+  return Math.sin(Math.PI * x) / (Math.PI * x);
+}
+
+function element(type, attributes, parent) {
+  const el = document.createElementNS(NS, type);
+
+  for (const [key, value] of Object.entries(attributes)) {
+    el.setAttribute(key, value);
+  }
+
+  parent.appendChild(el);
+  return el;
+}
+
+function text(svg, x, y, value, size = 12) {
+  const el = element("text", {
+    x, y,
+    fill: "#475569",
+    "font-size": size,
+    "font-family": "Arial, sans-serif"
+  }, svg);
+
+  el.textContent = value;
+  return el;
+}
+
+function line(svg, x1, y1, x2, y2, color, width = 1) {
+  return element("line", {
+    x1, y1, x2, y2,
+    stroke: color,
+    "stroke-width": width
+  }, svg);
+}
+
+function axes(svg, xMin, xMax, yMin, yMax, xLabel, yLabel) {
+
+  const X = x =>
+    left + (x - xMin) / (xMax - xMin) * plotW;
+
+  const Y = y =>
+    top + (yMax - y) / (yMax - yMin) * plotH;
+
+  line(svg, left, top, left, H-bottom, "#64748b", 1.5);
+  line(svg, left, H-bottom, W-right, H-bottom, "#64748b", 1.5);
+
+  if (xMin < 0 && xMax > 0) {
+    line(svg, X(0), top, X(0), H-bottom, "#cbd5e1");
+  }
+
+  if (yMin < 0 && yMax > 0) {
+    line(svg, left, Y(0), W-right, Y(0), "#cbd5e1");
+  }
+
+  for (let i = 0; i <= 4; i++) {
+
+    const xv = xMin + (xMax-xMin)*i/4;
+    const yv = yMin + (yMax-yMin)*i/4;
+
+    text(svg, X(xv)-12, H-bottom+20, xv.toFixed(1), 11);
+    text(svg, 8, Y(yv)+4, yv.toFixed(1), 11);
+  }
+
+  text(svg, W/2-35, H-8, xLabel, 13);
+  text(svg, 7, 16, yLabel, 13);
+
+  return {X, Y};
+}
+
+function drawTime(T) {
+
+  timeSVG.replaceChildren();
+
+  const tMin = -10;
+  const tMax = 10;
+
+  const {X,Y} = axes(
+    timeSVG, tMin, tMax,
+    -0.1, 1.3,
+    "Time (s)", "x(t)"
+  );
+
+  // Draw exact rectangular pulses.
+  // This avoids sampling artifacts at narrow widths.
+
+  const kMin = Math.ceil((tMin-tau/2)/T);
+  const kMax = Math.floor((tMax+tau/2)/T);
+
+  for (let k = kMin; k <= kMax; k++) {
+
+    const center = k*T;
+
+    const start = Math.max(tMin, center-tau/2);
+    const end = Math.min(tMax, center+tau/2);
+
+    if (end <= start) continue;
+
+    element("rect", {
+      x: X(start),
+      y: Y(amplitude),
+      width: X(end)-X(start),
+      height: Y(0)-Y(amplitude),
+      fill: "#dbeafe",
+      stroke: "#2563eb",
+      "stroke-width": 2
+    }, timeSVG);
+
+  }
+
+}
+
+function drawSpectrum(T) {
+
+  freqSVG.replaceChildren();
+
+  const fMin = -5;
+  const fMax = 5;
+
+  const {X,Y} = axes(
+    freqSVG, fMin, fMax,
+    -0.3, 1.2,
+    "Frequency (Hz)", "X(f)"
+  );
+
+  // Continuous Fourier transform of one pulse:
+  // X(f) = A*tau*sinc(f*tau)
+
+  let path = "";
+
+  for (let i = 0; i <= 1000; i++) {
+
+    const f = fMin + (fMax-fMin)*i/1000;
+    const value = amplitude*tau*sinc(f*tau);
+
+    path += (i === 0 ? "M" : "L")
+      + X(f).toFixed(2) + ","
+      + Y(value).toFixed(2) + " ";
+
+  }
+
+  element("path", {
+    d: path,
+    fill: "none",
+    stroke: "#ea580c",
+    "stroke-width": 3
+  }, freqSVG);
+
+  // Discrete Fourier series frequencies.
+  // Delta f = 1/T.
+  //
+  // ck = A*tau/T * sinc(k*tau/T)
+  //
+  // Display ck/Delta f = T*ck = X(k/T)
+
+  const f0 = 1/T;
+
+  const kMin = Math.ceil(fMin/f0);
+  const kMax = Math.floor(fMax/f0);
+
+  for (let k = kMin; k <= kMax; k++) {
+
+    const f = k*f0;
+
+    const ck = amplitude*tau/T*sinc(f*tau);
+    const scaled = ck/f0;
+
+    const px = X(f);
+    const py = Y(scaled);
+
+    line(
+      freqSVG,
+      px, Y(0),
+      px, py,
+      "#2563eb",
+      1.3
+    );
+
+    element("circle", {
+      cx: px,
+      cy: py,
+      r: 2.5,
+      fill: "#2563eb"
+    }, freqSVG);
+
+  }
+
+}
+
+function update() {
+
+  const T = Number(slider.value);
+  const f0 = 1/T;
+
+  periodValue.textContent = T.toFixed(1);
+  frequencyValue.textContent = f0.toFixed(3);
+  spacingValue.textContent = f0.toFixed(3);
+
+  drawTime(T);
+  drawSpectrum(T);
+
+}
+
+slider.addEventListener("input", update);
+
+document.getElementById("ftReset")
+  .addEventListener("click", function () {
+    slider.value = 4;
+    update();
+  });
+
+update();
+
+})();
+
+
 </script></body></html>
