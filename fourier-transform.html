@@ -757,7 +757,6 @@ if (document.readyState === "loading") {
 <div class="ft-demo" id="ftExplorer">
   <h3>Interactive 5.2: Explore the Fourier transform</h3>
   <p class="ft-readout">Choose a signal and vary its parameter. The numerical Fourier transform is evaluated from the defining integral.</p>
-  <div class="ft-controls">
   <label>Signal 
     <select id="ftSignal">
     <option value="rect">Rectangular pulse</option>
@@ -766,11 +765,10 @@ if (document.readyState === "loading") {
     </select>
   </label>
   <label>Width / time constant <input id="ftTau" type="range" min="0.25" max="1.5" step="0.05" value="0.6"><b id="ftTauVal">0.60</b></label>
-  </div>
-  <div class="ft-panel"><b>Time-domain signal \(x(t)\)</b><canvas id="ftTime" class="ft-canvas" width="900" height="210"></canvas></div>
+  <div class="ft-panel"><b>Time-domain signal \(x(t)\)</b><canvas id="ftTime" class="ft-canvas" width="900" height="170"></canvas></div>
   <div class="ft-two">
-    <div class="ft-panel"><b>Magnitude spectrum \(|X(f)|\)</b><canvas id="ftMag" class="ft-canvas" width="600" height="235"></canvas></div>
-    <div class="ft-panel"><b>Phase spectrum \(\angle X(f)\)</b><canvas id="ftPhase" class="ft-canvas" width="600" height="235"></canvas></div>
+    <div class="ft-panel"><b>Magnitude spectrum \(|X(f)|\)</b><canvas id="ftMag" class="ft-canvas" width="600" height="175"></canvas></div>
+    <div class="ft-panel"><b>Phase spectrum \(\angle X(f)\)</b><canvas id="ftPhase" class="ft-canvas" width="600" height="175"></canvas></div>
   </div>
   <p class="ft-readout" id="ftReadout"></p>
 </div>
