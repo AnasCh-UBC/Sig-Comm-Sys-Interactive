@@ -234,6 +234,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 #exampleResult,#diffResult{font-size:1rem;overflow-x:auto;}
 #exampleResult mjx-container[display="true"],
 #diffResult mjx-container[display="true"]{font-size:1.08em !important;margin:.5em 0 !important;}
+
 </style>
 <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
@@ -2118,7 +2119,7 @@ updateExamples();
       reasoning:String.raw`<p><b>Step 1: Recognize the signal.</b> The signal is 1 on \(-1\lt t\lt 0\), -1 on \(0\lt t\lt 1\), and zero elsewhere.</p>
       <p><b>Step 2: Recognize a derivative.</b> It is the derivative of the triangular pulse \(\Lambda(t)\).</p>
       <p><b>Step 3: Apply time differentiation.</b> Since \(\Lambda(t)\longleftrightarrow\operatorname{sinc}^2(f)\), we have \(x(t)\longleftrightarrow j2\pi f\operatorname{sinc}^2(f)\).</p>`,
-      result:String.raw`\(X(f)=j2\pi f\operatorname{sinc}^2(f)\)`
+      result:String.raw`\[X(f)=j2\pi f\operatorname{sinc}^2(f)\]`
     },
     ramp: {
       time:t=>t,
@@ -2140,7 +2141,7 @@ updateExamples();
       reasoning:String.raw`<p><b>Step 1: Recognize the signal.</b> \(x(t)=t\).</p>
       <p><b>Step 2: Use a known transform.</b> \(1\longleftrightarrow\delta(f)\).</p>
       <p><b>Step 3: Differentiate in frequency.</b> Multiplication by \(t\) gives \(\frac{j}{2\pi}\frac{d}{df}\delta(f)\).</p>`,
-      result:String.raw`\(X(f)=\frac{j}{2\pi}\delta'(f)\)`
+      result:String.raw`\[X(f)=\frac{j}{2\pi}\delta'(f)\]`
     },
     integral: {
       time:t=>t<-.5?0:t<=.5?t+.5:1,
@@ -2150,7 +2151,7 @@ updateExamples();
       <p><b>Step 2: Express it as an integral.</b> \(x(t)=\int_{-\infty}^{t}\Pi(\tau)\,d\tau\).</p>
       <p><b>Step 3: Apply time integration.</b> Transform of \(\Pi(t)\) is \(\operatorname{sinc}(f)\) \(\Rightarrow\)
         transform of \(x(t)\) is \(\frac{\operatorname{sinc}(f)}{j2\pi f}+\frac12\delta(f)\).</p>`,
-      result:String.raw`\(X(f)=\frac{\operatorname{sinc}(f)}{j2\pi f}+\frac12\delta(f)\)`
+      result:String.raw`\[X(f)=\frac{\operatorname{sinc}(f)}{j2\pi f}+\frac12\delta(f)\]`
     }
   };
 
