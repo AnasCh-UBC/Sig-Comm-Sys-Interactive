@@ -2123,7 +2123,7 @@ updateExamples();
     ramp: {
       time:t=>t,
       freq: f => {
-        const epsilon = 0.15;
+        const epsilon = 0.01;
         // Approximation of delta'(f)
         // Positive pulse on the left
         // Negative pulse on the right
@@ -2148,8 +2148,8 @@ updateExamples();
       tr:[-2,2,-.2,1.3],fr:[-4,4,-1.5,1.5],ylabel:'Im{X(f)}',marker:'½δ(f) (real part)',
       reasoning:String.raw`<p><b>Step 1: Recognize the signal.</b> The signal is zero for \(t\lt -\frac12\), rises linearly to one on \([-\frac12,\frac12]\).</p>
       <p><b>Step 2: Express it as an integral.</b> \(x(t)=\int_{-\infty}^{t}\Pi(\tau)\,d\tau\).</p>
-      <p><b>Step 3: Apply time integration.</b> Since the transform of \(\Pi(t)\) is \(\operatorname{sinc}(f)\),
-        the transfor of \(x(t)\) is \(\frac{\operatorname{sinc}(f)}{j2\pi f}+\frac12\delta(f)\).</p>`,
+      <p><b>Step 3: Apply time integration.</b> Transform of \(\Pi(t)\) is \(\operatorname{sinc}(f)\) \(\Rightarrow\)
+        transform of \(x(t)\) is \(\frac{\operatorname{sinc}(f)}{j2\pi f}+\frac12\delta(f)\).</p>`,
       result:String.raw`\(X(f)=\frac{\operatorname{sinc}(f)}{j2\pi f}+\frac12\delta(f)\)`
     }
   };
