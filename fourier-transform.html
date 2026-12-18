@@ -2054,443 +2054,114 @@ updateExamples();
 })();
 
 
-(function(){
+(function () {
+  'use strict';
+  const get = id => document.getElementById(id);
+  const PI = Math.PI;
+  const sinc = x => Math.abs(x) < 1e-10 ? 1 : Math.sin(PI*x)/(PI*x);
+  const select = get('diffExample');
+  const timeCanvas = get('diffTime');
+  const freqCanvas = get('diffFreq');
+  const reasoningNode = get('diffReasoning');
+  const resultNode = get('diffResult');
+  if (!select || !timeCanvas || !freqCanvas || !reasoningNode || !resultNode) return;
 
-const $d = id => document.getElementById(id);
-const PI = Math.PI;
-
-// Normalized sinc
-
-
-
-// Plotting helper
-function drawPlot(canvas,fn,xMin,xMax,yMin,yMax,color,
-                  xLabel,yLabel,options={}){
-
-  const ctx=canvas.getContext('2d');
-  const W=canvas.width,H=canvas.height;
-  
-  const L = 65;
-  const R = 20;
-  const T = 35;
-  const B = 52;
-
-  const pw = W - L - R;
-  const ph = H - T - B;
-
-  const X=x=>L+(x-xMin)/(xMax-xMin)*pw;
-  const Y=y=>T+(yMax-y)/(yMax-yMin)*ph;
-
-  ctx.clearRect(0,0,W,H);
-  ctx.fillStyle='#111d2b';
-  ctx.fillRect(0,0,W,H);
-
-  // Grid
-  ctx.strokeStyle='#34485b';
-  ctx.lineWidth=1;
-
-  for(let i=0;i<=8;i++){
-    let x=L+i*pw/8;
-    ctx.beginPath();
-    ctx.moveTo(x,T);
-    ctx.lineTo(x,T+ph);
-    ctx.stroke();
-  }
-
-  for(let i=0;i<=4;i++){
-    let y=T+i*ph/4;
-    ctx.beginPath();
-    ctx.moveTo(L,y);
-    ctx.lineTo(L+pw,y);
-    ctx.stroke();
-  }
-
-  // Axes
-  ctx.strokeStyle='#eaf2f8';
-  ctx.lineWidth=1.2;
-
-  if(xMin<=0 && xMax>=0){
-    ctx.beginPath();
-    ctx.moveTo(X(0),T);
-    ctx.lineTo(X(0),T+ph);
-    ctx.stroke();
-  }
-
-  if(yMin<=0 && yMax>=0){
-    ctx.beginPath();
-    ctx.moveTo(L,Y(0));
-    ctx.lineTo(L+pw,Y(0));
-    ctx.stroke();
-  }
-
-  // Tick labels
-  ctx.fillStyle='#eaf2f8';
-  ctx.font='11px Arial';
-  ctx.textAlign='center';
-
-  for(let i=0;i<=4;i++){
-    let x=xMin+i*(xMax-xMin)/4;
-    ctx.textBaseline = 'top';
-    ctx.fillText(x.toFixed(1), X(x), H - B + 8);
-  }
-
-  ctx.textAlign='right';
-
-  for(let i=0;i<=4;i++){
-    let y=yMin+i*(yMax-yMin)/4;
-    ctx.textBaseline = 'middle';
-    ctx.fillText(y.toFixed(2), L - 10, Y(y));
-  }
-
-  // Curve
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(L,T,pw,ph);
-  ctx.clip();
-
-  ctx.strokeStyle=color;
-  ctx.lineWidth=2.4;
-  ctx.beginPath();
-
-  const N=1200;
-  let drawing=false;
-
-  for(let i=0;i<=N;i++){
-    let x=xMin+(xMax-xMin)*i/N;
-    let y=fn(x);
-
-    // null values create a break in the curve
-    if(y===null || !Number.isFinite(y)){
-      drawing=false;
-      continue;
+  function draw(canvas, fn, range, color, xTitle, yTitle, marker) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const [xmin,xmax,ymin,ymax] = range;
+    const W=canvas.width,H=canvas.height,L=66,R=18,T=38,B=52;
+    const pw=W-L-R,ph=H-T-B;
+    const X=x=>L+(x-xmin)/(xmax-xmin)*pw;
+    const Y=y=>T+(ymax-y)/(ymax-ymin)*ph;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#111d2b';ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='#34485b';ctx.lineWidth=1;
+    ctx.fillStyle='#d5deeb';ctx.font='11px Arial';
+    for(let i=0;i<=4;i++){
+      const x=xmin+(xmax-xmin)*i/4,px=X(x);
+      const y=ymin+(ymax-ymin)*i/4,py=Y(y);
+      ctx.beginPath();ctx.moveTo(px,T);ctx.lineTo(px,T+ph);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(L,py);ctx.lineTo(L+pw,py);ctx.stroke();
+      ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(x.toFixed(1),px,H-B+8);
+      ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText(y.toFixed(2),L-9,py);
     }
-
-    if(!drawing){
-      ctx.moveTo(X(x),Y(y));
-      drawing=true;
-    }else{
-      ctx.lineTo(X(x),Y(y));
+    ctx.strokeStyle='#a5b4c8';ctx.lineWidth=1.2;
+    if(xmin<=0&&xmax>=0){ctx.beginPath();ctx.moveTo(X(0),T);ctx.lineTo(X(0),T+ph);ctx.stroke();}
+    if(ymin<=0&&ymax>=0){ctx.beginPath();ctx.moveTo(L,Y(0));ctx.lineTo(L+pw,Y(0));ctx.stroke();}
+    ctx.save();ctx.beginPath();ctx.rect(L,T,pw,ph);ctx.clip();
+    ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.beginPath();
+    let active=false;
+    for(let i=0;i<=1400;i++){
+      const x=xmin+(xmax-xmin)*i/1400,y=fn(x);
+      if(y===null || !Number.isFinite(y)){active=false;continue;}
+      if(!active){ctx.moveTo(X(x),Y(y));active=true;}else ctx.lineTo(X(x),Y(y));
     }
-  }
-
-  ctx.stroke();
-
-  // Real-part impulse marker (cyan); the continuous imaginary part is orange.
-  if(options.impulse){
-    const x = X(0);
-
-    ctx.strokeStyle = '#55c8f2';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(x,Y(0));
-    ctx.lineTo(x,T+8);
-    ctx.stroke();
-
-    ctx.fillStyle = '#55c8f2';
-    ctx.font = 'bold 13px Arial';
-    ctx.textAlign = 'left';
-    ctx.fillText('Re{X(f)} ' + options.impulse,x+7,T+15);
-  }
-
-  // Derivative of impulse marker
-  if(options.derivativeImpulse){
-    let x=X(0);
-
-    ctx.strokeStyle='#ffb454';
-    ctx.lineWidth=2.5;
-    ctx.beginPath();
-    ctx.moveTo(x,T+5);
-    ctx.lineTo(x,T+ph-5);
-    ctx.stroke();
-
-    ctx.fillStyle='#ffb454';
-    ctx.font='bold 13px Arial';
-    ctx.textAlign='left';
-    ctx.fillText(options.derivativeImpulse,x+7,T+15);
-  }
-
-  ctx.restore();
-
-  // ======================================
-  // Axis labels (Interactive 5.1 style)
-  // ======================================
-
-  ctx.save();
-
-  ctx.fillStyle = '#d5deeb';
-  ctx.font = 'bold 13px Arial';
-
-  // ======================================
-  // AXIS LABELS - INTERACTIVE 5.1 STYLE
-  // ======================================
-
-  ctx.save();
-
-  ctx.fillStyle = '#d5deeb';
-  ctx.font = 'bold 13px Arial';
-
-  // X-axis title
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'bottom';
-
-  ctx.fillText(
-    xLabel,
-    L + pw / 2,
-    H - 3
-  );
-
-  // Y-axis title
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'top';
-
-  ctx.fillText(
-    yLabel,
-    L,
-    6
-  );
-
-  ctx.restore();
-
-  if(options.annotation){
-    ctx.fillStyle='#ffb454';
-    ctx.font='12px Arial';
-    ctx.textAlign='center';
-    ctx.fillText(options.annotation,L+pw/2,T+13);
-  }
-}
-
-
-// Update selected example
-function updateDiffExamples(){
-
-  let type=$d('diffExample').value;
-
-  let timeFn,freqFn;
-  let timeRange,freqRange;
-  let freqOptions={};
-  let reasoning='',result='';
-  let freqLabel='X(f)';
-
-
-  // EXAMPLE 1: Derivative of triangular pulse
-  if(type==='derivative'){
-
-    // x(t) = -1 for -1 <= t < 0
-    //        +1 for 0 <= t < 1
-    //         0 otherwise
-
-    timeFn=t=>{
-      if(t>=-1 && t<0) return 1;
-      if(t>=0 && t<1) return -1;
-      return 0;
-    };
-
-    // X(f) = -j 2π f sinc²(f)
-    // Plot imaginary part
-    freqFn=f=>2*PI*f*sinc(f)*sinc(f);
-
-    timeRange=[-2,2,-1.4,1.4];
-    freqRange=[-4,4,-2.5,2.5];
-
-    freqLabel='Im{X(f)}';
-
-    reasoning=String.raw`
-      <p><b>Step 1: Recognize the signal.</b> The signal \(x(t)\) is 1 for \(-1\leq t\leq 0\), -1 for \(0\lt t\leq 1\) and 0 elsewhere.</p>
-
-      <p><b>Step 2: Compare with a known signal.</b> The triangular pulse \(\Lambda(t)\) is \(1+t\) for \(-1\leq t\leq0\), 
-        \(1-t\) for \(0\lt t\leq 1\), and 0 elsewhere. Thus, \(x(t)=\frac{d}{dt}\Lambda(t)\)</p>
-
-      <p><b>Step 3: Apply the time-differentiation property.</b> 
-        \(\Lambda(t)\longrightarrow\operatorname{sinc}^2(f)\) implies that 
-        \(\frac{d}{dt}\Lambda(t)\longrightarrow j2\pi f \operatorname{sinc}^2(f)\).
-      </p>
-    `;
-
-    result=String.raw`
-      \(
-      X(f)=j2\pi f\operatorname{sinc}^2(f)
-      \)
-    `;
-  }
-
-
-  // EXAMPLE 2: Fourier transform of x(t)=t
-  else if(type==='ramp'){
-
-    timeFn=t=>t;
-
-    // The transform is a derivative of a delta distribution.
-    // It cannot be represented as an ordinary curve.
-    freqFn=f=>0;
-
-    timeRange=[-3,3,-3.5,3.5];
-    freqRange=[-2,2,-1,1];
-
-    freqLabel='Im{X(f)}';
-
-    freqOptions={
-      derivativeImpulse:"δ′(f)",
-      annotation:" "
-    };
-
-    reasoning=String.raw`
-      <p><b>Step 1: Recognize the signal.</b> The signal is \(x(t)=t\).</p>
-
-      <p><b>Step 2: Relate to a known signal.</b>
-        We can write \(x(t)=t\times 1\). This helps since we know that transform \(1\longrightarrow\delta(f)\), 
-        and since multiplication by time corresponds to differentiation with respect to frequency.</p>
-
-      <p><b>Step 3: Apply the frequency-differentiation property.</b> 
-      \(1\longrightarrow\delta(f)\). Therefore,
-      \(t\times 1\longrightarrow \frac{j}{2\pi}\frac{d}{df}\delta(f)\)
-      </p>
-    `;
-
-    result=String.raw`
-      \(
-      X(f)=\frac{j}{2\pi}\frac{d}{df}\delta(f)
-      \)
-    `;
-  }
-
-
-  // EXAMPLE 3: Integral of rectangular pulse
-  else if(type==='integral'){
-
-    // x(t) = integral from -infinity to t of Pi(tau) d tau
-    timeFn=t=>{
-      if(t<-.5) return 0;
-      if(t<=.5) return t+.5;
-      return 1;
-    };
-
-    // Regular part of transform:
-    // sinc(f)/(j 2π f)
-    // This is purely imaginary.
-    // Exclude f=0 because of the singularity.
-    freqFn = f => {
-      if (Math.abs(f) < .015) return null;
-      return -sinc(f)/(2*PI*f);
-    };
-
-    timeRange = [-2,2,-.2,1.3];
-    freqRange = [-4,4,-1.5,1.5];
-
-    freqLabel = 'X(f)';
-
-    freqOptions = {
-      impulse: " ",
-      annotation: "Im{X(f)}                    ."
-    };
-
-    reasoning=String.raw`
-      <p><b>Step 1: Recognize the signal.</b>
-      The signal is \(x(t)=0\) for \(t<-\frac{1}{2}\), \(x(t)=t+\frac{1}{2}\) for \(-\frac{1}{2}\leq t\leq \frac{1}{2}\),
-       and \(x(t)=1\) otherwise.</p>
-      
-      <p><b>Step 2: Relate to a known signal.</b>
-       This signal is the accumulated area under a rectangular pulse: 
-       \(x(t)=\int_{-\infty}^{t}\Pi(\tau)\,d\tau\). This helps since we know that 
-       \(\Pi(t)\longrightarrow\operatorname{sinc}(f)\)</p>
-
-      <p><b>Step 3: Apply the time-integration property.</b> \(x(t)=\int_{-\infty}^{t}\Pi(\tau)d\tau\) implies that 
-        \(X(f)=\frac{\operatorname{sinc}(f)}{j2\pi f}+\frac{\operatorname{sinc}(0)}{2}\delta(f)\)</p>
-    `;
-
-    result=String.raw`
-      \(
-      X(f)=
-      \frac{\operatorname{sinc}(f)}{j2\pi f}
-      +\frac12\delta(f)
-      \)
-    `;
-  }
-
-
-  // ======================================
-  // TIME-DOMAIN SIGNAL
-  // ======================================
-
-  drawPlot(
-    $d('diffTime'),
-    timeFn,
-    ...timeRange,
-    '#55c8f2',
-    'Time (s)',
-    'x(t)'
-  );
-
-
-  // ======================================
-  // FOURIER TRANSFORM
-  // ======================================
-
-  drawPlot(
-    $d('diffFreq'),
-    freqFn,
-    ...freqRange,
-    '#ffb454',
-    'Frequency (Hz)',
-    freqLabel,
-    freqOptions
-  );
-
-
-  // ======================================
-  // UPDATE REASONING AND RESULTS
-  // ======================================
-
-  const reasoningElement = $d('diffReasoning');
-  const resultElement = $d('diffResult');
-
-  // Clear previously typeset mathematics
-  if (window.MathJax?.typesetClear) {
-    MathJax.typesetClear([
-      reasoningElement,
-      resultElement
-    ]);
-  }
-
-  // Insert the new explanation
-  reasoningElement.innerHTML = reasoning;
-  resultElement.innerHTML = result;
-
-  // Re-render the new mathematics
-  if (window.MathJax?.typesetPromise) {
-
-    MathJax.typesetPromise([
-      reasoningElement,
-      resultElement
-    ]).catch(error => {
-      console.error(
-        'MathJax rendering error:',
-        error
-      );
-    });
-
-  }
-
-
-}
-
-  $d('diffExample').addEventListener('change',updateDiffExamples);
-  updateDiffExamples();
-
-window.toggleDerivation = function toggleDerivation(id, button) {
-  const derivation = document.getElementById(id);
-
-  if (derivation.style.display === 'none') {
-    derivation.style.display = 'block';
-    button.textContent = 'Hide derivation';
-
-    if (window.MathJax) {
-      MathJax.typesetPromise([derivation]);
+    ctx.stroke();ctx.restore();
+    if(marker){
+      ctx.save();ctx.strokeStyle='#55c8f2';ctx.lineWidth=2.5;
+      ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(0),T+7);ctx.stroke();
+      ctx.fillStyle='#ffb454';ctx.font='bold 13px Arial';ctx.textAlign='left';
+      ctx.fillText(marker,X(0)+8,T+20);ctx.restore();
     }
-  } else {
-    derivation.style.display = 'none';
-    button.textContent = 'Show derivation';
+    ctx.save();ctx.fillStyle='#d5deeb';ctx.font='bold 13px Arial';
+    ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(yTitle,L,7);
+    ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText(xTitle,L+pw/2,H-3);
+    ctx.restore();
   }
-}
 
+  const examples = {
+    derivative: {
+      time:t=>t>=-1&&t<0?1:t>=0&&t<1?-1:0,
+      freq:f=>2*PI*f*sinc(f)**2,
+      tr:[-2,2,-1.4,1.4],fr:[-4,4,-2.5,2.5],ylabel:'Im{X(f)}',
+      reasoning:String.raw`<p><b>Step 1: Recognize the signal.</b> The signal is \(1\) on \(-1<t<0\), \(-1\) on \(0<t<1\), and zero elsewhere.</p>
+      <p><b>Step 2: Recognize a derivative.</b> It is the derivative of the triangular pulse \(\Lambda(t)\), apart from values at the corners.</p>
+      <p><b>Step 3: Apply time differentiation.</b> Since \(\Lambda(t)\longleftrightarrow\operatorname{sinc}^2(f)\), we have \(x(t)\longleftrightarrow j2\pi f\operatorname{sinc}^2(f)\).</p>`,
+      result:String.raw`\(X(f)=j2\pi f\operatorname{sinc}^2(f)\)`
+    },
+    ramp: {
+      time:t=>t,freq:f=>0,tr:[-3,3,-3.5,3.5],fr:[-2,2,-1,1],ylabel:'Im{X(f)}',marker:"δ′(f) (distribution)",
+      reasoning:String.raw`<p><b>Step 1: Recognize the signal.</b> \(x(t)=t\).</p>
+      <p><b>Step 2: Use a known transform.</b> \(1\longleftrightarrow\delta(f)\).</p>
+      <p><b>Step 3: Differentiate in frequency.</b> Multiplication by \(t\) gives \(\frac{j}{2\pi}\frac{d}{df}\delta(f)\). The marker represents a distribution, not an ordinary curve.</p>`,
+      result:String.raw`\(X(f)=\frac{j}{2\pi}\delta'(f)\)`
+    },
+    integral: {
+      time:t=>t<-.5?0:t<=.5?t+.5:1,
+      freq:f=>Math.abs(f)<.015?null:-sinc(f)/(2*PI*f),
+      tr:[-2,2,-.2,1.3],fr:[-4,4,-1.5,1.5],ylabel:'Im{X(f)}',marker:'½δ(f) (real part)',
+      reasoning:String.raw`<p><b>Step 1: Recognize the signal.</b> The signal is zero before \(t=-\frac12\), rises linearly to one on \([-\frac12,\frac12]\), and stays at one afterward.</p>
+      <p><b>Step 2: Express it as an integral.</b> \(x(t)=\int_{-\infty}^{t}\Pi(\tau)\,d\tau\).</p>
+      <p><b>Step 3: Apply time integration.</b> The regular imaginary part is \(\frac{\operatorname{sinc}(f)}{j2\pi f}\), with an additional real impulse \(\frac12\delta(f)\) at zero frequency.</p>`,
+      result:String.raw`\(X(f)=\frac{\operatorname{sinc}(f)}{j2\pi f}+\frac12\delta(f)\)`
+    }
+  };
+
+  let renderQueue=Promise.resolve();
+  function update() {
+    const ex=examples[select.value]||examples.derivative;
+    draw(timeCanvas,ex.time,ex.tr,'#55c8f2','Time (s)','x(t)');
+    draw(freqCanvas,ex.freq,ex.fr,'#ffb454','Frequency (Hz)',ex.ylabel,ex.marker);
+    // Text updates synchronously, regardless of MathJax loading or errors.
+    const nodes=[reasoningNode,resultNode];
+    const newReasoning=ex.reasoning,newResult=ex.result;
+    renderQueue=renderQueue.catch(()=>{}).then(async()=>{
+      if(window.MathJax?.typesetClear) MathJax.typesetClear(nodes);
+      reasoningNode.innerHTML=newReasoning;
+      resultNode.innerHTML=newResult;
+      if(window.MathJax?.typesetPromise) await MathJax.typesetPromise(nodes);
+    }).catch(err=>console.error('Interactive 5.6 MathJax:',err));
+    reasoningNode.innerHTML=newReasoning;
+    resultNode.innerHTML=newResult;
+  }
+  select.addEventListener('change',update);
+  update();
+  window.toggleDerivation=function(id,button){
+    const el=get(id);if(!el)return;
+    const show=el.style.display==='none';el.style.display=show?'block':'none';
+    if(button)button.textContent=show?'Hide derivation':'Show derivation';
+    if(show&&window.MathJax?.typesetPromise) MathJax.typesetPromise([el]).catch(console.error);
+  };
 })();
 </script></body></html>
