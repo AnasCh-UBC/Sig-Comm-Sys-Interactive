@@ -584,7 +584,7 @@ header{align-items:center}
   <p>Its real and imaginary parts are cosine and sine with frequency \(f_0\), period \(T_0=\frac{1}{f_0}\):</p>
   <div class="eq">\[e^{j2\pi f_0t}=\cos(2\pi f_0t)+j\sin(2\pi f_0t).\]</div>
   <p class="sub">A general complex sinusoid has the form \(x(t)=ce^{j2\pi f_0 t}\). It has amplitude \(|x(t)|=|c|\),
-    \(\angle x(t)=\angle c+2\pi f_0 t\), and power \(|c|^2\).</p>
+    phase \(\angle x(t)=\angle c+2\pi f_0 t\), and power \(|c|^2\).</p>
 </div>
 <!--<div class="fs-demo" id="phasorDemo"><h3>Interactive: rotating complex sinusoid</h3><div class="fs-controls"><label>Frequency \(f_0\) <input id="phFreq" type="range" min="0.2" max="2" step="0.1" value="0.5"><b id="phFreqVal">0.5 Hz</b></label><label>Time \(t\) <input id="phTime" type="range" min="0" max="2" step="0.01" value="0.35"><b id="phTimeVal">0.35 s</b></label></div><div class="fs-two"><div class="fs-panel"><b>Complex plane</b><canvas id="phasorPlane" class="fs-canvas" width="600" height="270"></canvas></div><div class="fs-panel"><b>Real and imaginary parts versus time</b><canvas id="phasorTime" class="fs-canvas" width="600" height="270"></canvas></div></div><p class="fs-readout" id="phReadout"></p></div>
 -->
@@ -631,14 +631,74 @@ header{align-items:center}
 
 
 <h2 id="what-is-fs"><small>2</small>What is Fourier series?</h2>
+
+
+
+
+
+<div class="card">
+  <b class="tag">Historical Perspective · 1807–1822</b>
+  <div style="display: flex; gap: 20px;">
+    <div style="width: 80%;"><h3>Joseph Fourier: Discovering the building blocks of signals</h3>
+      <p>French mathematician <b>Joseph Fourier (1768–1830)</b> developed his theory while 
+        studying how heat propagates through materials! 
+      </p>
+      <p>In 1807, Fourier presented the remarkable idea that
+        complicated functions could be represented using
+        combinations of simple sine and cosine functions.
+        His work was later published in
+        <i>Théorie analytique de la chaleur</i> (1822).
+      </p>
+    </div>
+    <div style="width: 20%;">
+      <img alt="Portrait of Dirac" src="images/jjfourier.png" style="width: 100%; height: auto; display: block;"/>
+    </div>
+  </div>
+  
+  <div class="eq-box">
+    \[
+    x(t)=
+    \sum_{k=-\infty}^{\infty}
+    x_k e^{j2\pi k f_0t}
+    \]
+  </div>
+</div>
+
+<div class="insight-box">
+    <h3>Engineering Connection</h3>
+    <p>
+      Fourier's idea became fundamental to signal processing:
+      a complicated periodic signal can be analyzed in terms
+      of simpler sinusoidal components called
+      <b>harmonics</b>.
+    </p>
+    <p>
+      This allows engineers to study signals in the
+      <b>frequency domain</b>, a perspective that is
+      essential for filtering, modulation, and
+      communication systems.
+    </p>
+</div>
+
+<div class="quiz-card">
+  <h3>Think About It</h3>
+  <p>
+      If a complicated periodic waveform can be constructed
+      from sinusoids, what determines which frequencies
+      appear in its Fourier series?
+  </p>
+  <p class="sub">Investigate this using the following demo.</p>
+
+</div>
+
 <p class="sub">What is the shape of \(\sum_{k=-\infty}^{\infty}x_k e^{j2\pi kf_0 t}\) for some <b>fundamental frequency</b> \(f_0\) and complex \(x_k\)?</p>
 <!-- signal synthesis explorer-->
 <div class="fs-demo" id="fourierSynthesisDemo">
-  <h3>Interactive 2.1: Synthesizing a signal using Sinusoids</h3>
+  <b class="tag">Interactive 4.1: Synthesizing a signal using Sinusoids</b>
   <p class="fs-readout">
-    <b>Assumption:</b> To simplify, all coefficients in this example are real and
-    \(x_{-k}=x_k\). This is not required in general!</p>
-  <p>
+    <b>Assumption:</b> \(f_0=1\); all coefficients are real and
+    \(x_{-k}=x_k\) (this is not required in general).</p>
+  <p class="sub">
     Select an index \(k\), enter a valued for \(x_k\), and click <b>Update coefficient</b>.
   </p>
 
@@ -669,19 +729,14 @@ header{align-items:center}
   </div>
 
   <div class="fs-panel">
-    <b>Fourier coefficients</b>
     <div id="fsCoeffTable" class="fs-readout"></div>
   </div>
-
   <div class="fs-panel">
-    <b>Synthesized signal</b>
-    <canvas id="fsSynthesisCanvas" class="fs-canvas"
-            width="760" height="310"></canvas>
-  </div>
-
-  <div class="fs-panel">
-    <b>Current synthesis equation</b>
     <p id="fsSynthesisEquation" class="fs-readout"></p>
+  </div>
+  <div class="fs-panel">
+    <canvas id="fsSynthesisCanvas" class="fs-canvas"
+            width="760" height="250"></canvas>
   </div>
 </div>
 
@@ -1704,7 +1759,7 @@ window.addEventListener('load',()=>{if(window.MathJax?.typesetPromise)window.Mat
   const coeff = Array(10).fill(0);
 
   // Fundamental angular frequency (rad/s).
-  const omega0 = 1;
+  const omega0 = 2*Math.PI;
 
   // Synthesis:
   // x(t) = x_0 + 2 sum_{k=1}^{5} x_k cos(k omega_0 t)
@@ -1772,8 +1827,8 @@ window.addEventListener('load',()=>{if(window.MathJax?.typesetPromise)window.Mat
     ctx.clearRect(0, 0, w, h);
 
     // Plot limits: one fundamental period, from -π to π.
-    const tMin = -2*Math.PI;
-    const tMax = 2*Math.PI;
+    const tMin = -2;
+    const tMax = 2;
 
     const left = 55;
     const right = w - 20;
@@ -1805,11 +1860,11 @@ window.addEventListener('load',()=>{if(window.MathJax?.typesetPromise)window.Mat
 
     // Vertical grid lines and time labels.
     const ticks = [
-      [-2 * Math.PI, '−2π'],
-      [-Math.PI, '−π'],
+      [-2 , '−2'],
+      [-1, '−1'],
       [0, '0'],
-      [Math.PI, 'π'],
-      [2 * Math.PI, '2π']
+      [1, '1'],
+      [2 , '2']
     ];
 
     ctx.font = '12px Arial';
