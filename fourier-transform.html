@@ -814,10 +814,10 @@ if (document.readyState === "loading") {
   <label>Width / time constant <input id="ftTau" type="range" min="0.25" max="1.5" step="0.05" value="0.6"><b id="ftTauVal">0.60</b></label>
   </div>
   <div class="ft-panel">
-    <b style="white-space: nowrap;">Time-domain signal \(x(t)\)</b><canvas id="ftTime" class="ft-canvas" width="900" height="170"></canvas></div>
+    <b>Time-domain signal</b><canvas id="ftTime" class="ft-canvas" width="900" height="170"></canvas></div>
   <div class="ft-two">
-    <div class="ft-panel"><b>Magnitude spectrum \(|X(f)|\)</b><canvas id="ftMag" class="ft-canvas" width="600" height="175"></canvas></div>
-    <div class="ft-panel"><b>Phase spectrum \(\angle X(f)\)</b><canvas id="ftPhase" class="ft-canvas" width="600" height="175"></canvas></div>
+    <div class="ft-panel"><b>Magnitude spectrum</b><canvas id="ftMag" class="ft-canvas" width="600" height="175"></canvas></div>
+    <div class="ft-panel"><b>Phase spectrum</b><canvas id="ftPhase" class="ft-canvas" width="600" height="175"></canvas></div>
   </div>
   <p class="ft-readout" id="ftReadout"></p>
 </div>
@@ -1330,8 +1330,36 @@ function curve(ctx,W,H,m,fn,color,dash=[]){ctx.save();ctx.beginPath();ctx.rect(m
 function drawFn(canvas,xmin,xmax,ymin,ymax,xstep,ystep,fn,color='#55c8f2',ylabel='Amplitude'){let c=canvas.getContext('2d'),m=plot(c,canvas.width,canvas.height,xmin,xmax,ymin,ymax,xstep,ystep,'t',ylabel);m.xmin=xmin;m.xmax=xmax;curve(c,canvas.width,canvas.height,m,fn,color);return m;}
 function numericFT(signal,f){let N=1000,t0=-5,t1=5,dt=(t1-t0)/N,re=0,im=0;for(let i=0;i<=N;i++){let t=t0+i*dt,w=(i===0||i===N)?0.5:1,v=signal(t),ang=TAU*f*t;re+=w*v*Math.cos(ang)*dt;im-=w*v*Math.sin(ang)*dt;}return {re,im,mag:Math.hypot(re,im),phase:Math.atan2(im,re)};}
 // 1.1 Numerical Fourier-transform explorer
+function drawYLabel(ctx, label) {
+
+ctx.save();
+
+ctx.fillStyle = '#d5deeb';
+ctx.font = 'bold 14px Arial';
+
+// Position near the upper-left corner
+ctx.textAlign = 'left';
+ctx.textBaseline = 'top';
+
+ctx.fillText(label, 55, 8);
+
+ctx.restore();
+}
+
 function updateFT(){let type=$('ftSignal').value,tau=+$('ftTau').value;$('ftTauVal').textContent=tau.toFixed(2);let sig=t=>{if(type==='rect')return Math.abs(t)<=tau/2?1:0;if(type==='exp')return t>=0?Math.exp(-t/tau):0;return Math.abs(t)<=tau/2?Math.sin(TAU*t):0;};
- let c=$('ftTime'),m=plot(c.getContext('2d'),c.width,c.height,-3,3,-1.2,1.2,.5,.5,'t (s)','x(t)');m.xmin=-3;m.xmax=3;curve(c.getContext('2d'),c.width,c.height,m,sig,'#55c8f2');
+let c = $('ftTime');
+let ctx = c.getContext('2d');
+
+let m = plot(
+  ctx,
+  c.width, c.height,
+  -3, 3, -1.2, 1.2,
+  .5, .5,
+  't (s)', ''
+);
+
+drawYLabel(ctx, 'x(t)');
+m.xmin=-3;m.xmax=3;curve(c.getContext('2d'),c.width,c.height,m,sig,'#55c8f2');
  let freqs=Array.from({length:161},(_,i)=>-8+i*.1),
     spec=freqs.map(f=>{
       let s=numericFT(sig,f);
@@ -1343,7 +1371,22 @@ function updateFT(){let type=$('ftSignal').value,tau=+$('ftTau').value;$('ftTauV
 
       return s;
     });
-     for(let [id,mode] of [['ftMag','mag'],['ftPhase','phase']]){let can=$(id),ctx=can.getContext('2d'),vals=spec.map(s=>mode==='mag'?s.mag:s.phase),max=mode==='mag'?Math.max(.1,...vals)*1.12:PI*1.1,lo=mode==='mag'?0:-max,hi=max,mm=plot(ctx,can.width,can.height,-8,8,lo,hi,2,mode==='mag'?max/4:PI/2,'f (Hz)',mode==='mag'?'|X(f)|':'phase');mm.xmin=-8;mm.xmax=8;ctx.strokeStyle=mode==='mag'?'#55c8f2':'#ff6b78';ctx.lineWidth=2;ctx.beginPath();freqs.forEach((f,i)=>{let y=vals[i];if(mode==='phase'&&spec[i].mag<.015)return;let x=mm.X(f),py=mm.Y(y);if(i===0)ctx.moveTo(x,py);else ctx.lineTo(x,py);});ctx.stroke();}
+     for(let [id,mode] of [['ftMag','mag'],['ftPhase','phase']]){let can=$(id),ctx=can.getContext('2d'),vals=spec.map(s=>mode==='mag'?s.mag:s.phase),max=mode==='mag'?Math.max(.1,...vals)*1.12:PI*1.1,lo=mode==='mag'?0:-max,hi=max,
+     mm = plot(
+  ctx,
+  can.width, can.height,
+  -8, 8, lo, hi,
+  2,
+  mode === 'mag' ? max/4 : PI/2,
+  'f (Hz)',
+  ''
+);
+
+drawYLabel(
+  ctx,
+  mode === 'mag' ? '|X(f)|' : 'Phase (rad)'
+);
+mm.xmin=-8;mm.xmax=8;ctx.strokeStyle=mode==='mag'?'#55c8f2':'#ff6b78';ctx.lineWidth=2;ctx.beginPath();freqs.forEach((f,i)=>{let y=vals[i];if(mode==='phase'&&spec[i].mag<.015)return;let x=mm.X(f),py=mm.Y(y);if(i===0)ctx.moveTo(x,py);else ctx.lineTo(x,py);});ctx.stroke();}
  $('ftReadout').textContent=type==='rect'?`A centered rectangular pulse of width τ = ${tau.toFixed(2)} has a real, even sinc-shaped transform.`:type==='exp'?`The causal exponential has X(f) = τ/(1 + j2πτf): a lowpass-like magnitude and a negative phase for positive frequencies.`:`The windowed sine is real and odd, so its Fourier transform is imaginary and odd.`;
 }
 $('ftSignal').addEventListener('change',updateFT);$('ftTau').addEventListener('input',updateFT);updateFT();
