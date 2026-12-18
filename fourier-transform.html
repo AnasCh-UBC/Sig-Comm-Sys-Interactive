@@ -185,28 +185,21 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <h2 id="fundamentals"><small>1</small>From Fourier series to Fourier transform</h2>
 
 
+<div class="card"><b>Periodic signals: </b>
+  Fourier series represents a periodic signal with period \(T_0\), frequency \(f_0=1/T_0\), 
+  as a sum of harmonically related complex sinusoids with frequencies \(k f_0\) with \(k\in\mathbb{Z}\).
+    <div class="eq-box">
+      \[
+      x(t)=\sum_{k=-\infty}^{\infty}x_k e^{j2\pi kf_0t}
+      \]
+    </div>
+</div>
+
 <div class="callout"><h3>Think About It</h3>
-  <p>
-    What happens to the spacing between
-    Fourier series harmonics as the
-    period \(T_0\) approaches infinity?
-  </p>
-  <details>
-    <summary>Reveal Explanation</summary>
-
     <p>
-      The harmonic spacing is
-      \(f_0=1/T_0\).
+      What happens to the spacing between Fourier series harmonics as the
+      period \(T_0\) approaches infinity?
     </p>
-
-    <p>
-      Therefore, as \(T_0\to\infty\),
-      the spacing approaches zero.
-      Under suitable conditions,
-      the discrete spectrum obtained using Fourier series
-      becomes a continuous spectrum.
-    </p>
-  </details>
 </div>
 
 <div class="card">
@@ -217,44 +210,22 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
   </p>
 
   <p>
-    The mathematical framework developed through
-    Fourier's work and subsequent advances
+    The mathematical framework developed through Fourier's work and subsequent advances
     provided an elegant answer.
   </p>
-
-  <div class="grid">
-    <div class="tile"><b class="tag">Fourier Series</b>
-      <h3>Periodic Signals</h3>
-        Fourier series represents a periodic signal with frequency \(f_0\) as a sum of harmonically related 
-        complex sinusoids with frequencies \(k f_0\) with \(k\in\mathbb{Z}\).
-
-      <div class="eq-box">
-        \[
-        x(t)=
-        \sum_{k=-\infty}^{\infty}
-        x_k e^{j2\pi kf_0t}
-        \]
-      </div>
-
-      <p class="sub"> The harmonic spacing is \(f_0\).</p>
-    </div>
-    <div class="tile">
-      <b class="tag">Fourier Transform</b>
-      <h3>Nonperiodic Signals</h3>
-        <p> As the period \(T_0\) increases, the fundamental frequency
-        \(f_0=1/T_0\) decreases. In the limit \(T_0\to\infty\), the discrete frequency spacing 
-          approaches zero, leading to a continuous frequency representation.
-        </p>
- 
-        <p> The Fourier transform represents a signal as an integral of complex sinusoids with frequencies \(f\in\mathbb{R}\).
-        </p>
-      <div class="eq-box">
+  <div class="tile"><b class="tag">Nonperiodic signals: </b>
+    <p>Given a periodic signal, as the period \(T_0\) increases, the fundamental frequency
+      \(f_0=1/T_0\) decreases. In the limit \(T_0\to\infty\), the discrete frequency spacing 
+      approaches zero, leading to a continuous frequency representation.
+    </p>
+    <p class="sub"> This leads to a frequency representation in the form of complex sinusoids with frequencies \(f\in\mathbb{R}\).
+    </p>
+    <div class="eq-box">
         \[
         x(t)=
         \int_{-\infty}^{\infty}
         X(f)e^{j2\pi ft}\,df
         \]
-      </div>
     </div>
   </div>
   <div style="display: flex; gap: 20px;">
