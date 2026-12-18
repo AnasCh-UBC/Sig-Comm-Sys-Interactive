@@ -1067,7 +1067,8 @@ Then, we have the following properties.
   </div>
 </div>
 <div class="ft-demo" id="differentiationExamples">
-  <h3>Interactive: Fourier transforms using differentiation and integration</h3>
+  <b class="tag">Interactive 5.6</b> 
+  <h3>Fourier transforms using differentiation and integration</h3>
 
   <div class="ft-controls">
     <label>Select an example
@@ -2068,8 +2069,14 @@ function drawPlot(canvas,fn,xMin,xMax,yMin,yMax,color,
 
   const ctx=canvas.getContext('2d');
   const W=canvas.width,H=canvas.height;
-  const L=58,R=16,T=18,B=38;
-  const pw=W-L-R,ph=H-T-B;
+  
+  const L = 65;
+  const R = 20;
+  const T = 35;
+  const B = 52;
+
+  const pw = W - L - R;
+  const ph = H - T - B;
 
   const X=x=>L+(x-xMin)/(xMax-xMin)*pw;
   const Y=y=>T+(yMax-y)/(yMax-yMin)*ph;
@@ -2213,7 +2220,16 @@ function drawPlot(canvas,fn,xMin,xMax,yMin,yMax,color,
   ctx.fillStyle = '#d5deeb';
   ctx.font = 'bold 13px Arial';
 
-  // X-axis title: centered below tick labels
+  // ======================================
+  // AXIS LABELS - INTERACTIVE 5.1 STYLE
+  // ======================================
+
+  ctx.save();
+
+  ctx.fillStyle = '#d5deeb';
+  ctx.font = 'bold 13px Arial';
+
+  // X-axis title
   ctx.textAlign = 'center';
   ctx.textBaseline = 'bottom';
 
@@ -2223,7 +2239,7 @@ function drawPlot(canvas,fn,xMin,xMax,yMin,yMax,color,
     H - 3
   );
 
-  // Y-axis title: upper-left, above plot
+  // Y-axis title
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
 
@@ -2391,46 +2407,74 @@ function updateDiffExamples(){
   }
 
 
-  // Draw both plots
+  // ======================================
+  // TIME-DOMAIN SIGNAL
+  // ======================================
 
   drawPlot(
     $d('diffTime'),
     timeFn,
     ...timeRange,
     '#55c8f2',
-    't',
+    'Time (s)',
     'x(t)'
   );
+
+
+  // ======================================
+  // FOURIER TRANSFORM
+  // ======================================
 
   drawPlot(
     $d('diffFreq'),
     freqFn,
     ...freqRange,
     '#ffb454',
-    'f (Hz)',
+    'Frequency (Hz)',
     freqLabel,
     freqOptions
   );
 
 
-  $d('diffReasoning').innerHTML=reasoning;
-  $d('diffResult').innerHTML=result;
+  // ======================================
+  // UPDATE REASONING AND RESULTS
+  // ======================================
 
-  // Typeset equations
-  if(window.MathJax && MathJax.typesetPromise){
-    MathJax.typesetPromise([
-      $d('diffReasoning'),
-      $d('diffResult')
+  const reasoningElement = $d('diffReasoning');
+  const resultElement = $d('diffResult');
+
+  // Clear previously typeset mathematics
+  if (window.MathJax?.typesetClear) {
+    MathJax.typesetClear([
+      reasoningElement,
+      resultElement
     ]);
   }
+
+  // Insert the new explanation
+  reasoningElement.innerHTML = reasoning;
+  resultElement.innerHTML = result;
+
+  // Re-render the new mathematics
+  if (window.MathJax?.typesetPromise) {
+
+    MathJax.typesetPromise([
+      reasoningElement,
+      resultElement
+    ]).catch(error => {
+      console.error(
+        'MathJax rendering error:',
+        error
+      );
+    });
+
+  }
+
+
+  $d('diffExample').addEventListener('change',updateDiffExamples);
+
+  updateDiffExamples();
 }
-
-
-$d('diffExample').addEventListener('change',updateDiffExamples);
-
-updateDiffExamples();
-
-})();
 
 function toggleDerivation(id, button) {
   const derivation = document.getElementById(id);
@@ -2448,4 +2492,5 @@ function toggleDerivation(id, button) {
   }
 }
 
+});
 </script></body></html>
