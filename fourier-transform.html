@@ -87,7 +87,20 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 }
 .ft-panel h4{color:var(--fg);margin:0 0 8px}
 .ft-panel p{color:var(--mut);font-size:.9rem;margin:4px 0 8px}
-.ft-panel>b{display:block;text-align:center;color:var(--acc);font-size:.83rem;margin:0 0 5px}
+.ft-panel>b{
+  display:block;text-align:center;color:var(--acc);
+  font-size:.83rem;line-height:1.35;font-weight:600;margin:0 0 5px;
+}
+/* Keep inline MathJax labels inside plot panels at the same compact size. */
+.ft-panel>b mjx-container,
+.ft-panel>b mjx-container[jax="SVG"]{
+  font-size:1em !important;
+  vertical-align:middle;
+}
+.ft-panel>b mjx-container svg{
+  max-height:1.25em;
+  width:auto !important;
+}
 .ft-panel svg{display:block;width:100%;height:auto;background:var(--bg)}
 .ft-canvas{display:block;width:100%;height:auto;border:1px solid rgba(85,200,242,.38);border-radius:8px;background:#05090f}
 .ft-readout{font-size:.88rem;color:var(--mut);margin:9px 0 0}
@@ -187,11 +200,9 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 
 <div class="card"><h3>Periodic signals: </h3>
   Fourier series represents a periodic signal with period \(T_0\), frequency \(f_0=1/T_0\), 
-  as a sum of harmonically related complex sinusoids with frequencies \(k f_0\) with \(k\in\mathbb{Z}\).
-      \[
-      x(t)=\sum_{k=-\infty}^{\infty}x_k e^{j2\pi kf_0t}
-      \]
-  </div>
+  as a sum of harmonically related complex sinusoids with frequencies \(k f_0\):
+  \(x(t)=\sum_{k=-\infty}^{\infty}x_k e^{j2\pi kf_0t}.\)
+</div>
 
 <div class="callout"><h3>Think About It</h3>
     <p>
@@ -257,6 +268,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </div>
 
 <p class="sub"> Explore this using the follwing demo.</p>
+
 
 <div class="card" id="fourier-transition">
   <b class="tag">Interactive 5.1: Historical Demonstration</b>
@@ -1818,10 +1830,18 @@ const spacingValue = document.getElementById("ftSpacing");
 const timeSVG = document.getElementById("ftTimePlot");
 const freqSVG = document.getElementById("ftSpectrumPlot");
 
+if (!slider || !periodValue || !frequencyValue || !spacingValue || !timeSVG || !freqSVG) return;
+
 const NS = "http://www.w3.org/2000/svg";
 
 const tau = 1;
 const amplitude = 1;
+
+// Keep this helper local to the SVG demonstration; the other lecture demos
+// are wrapped in a separate scope.
+function sinc(x) {
+  return Math.abs(x) < 1e-10 ? 1 : Math.sin(Math.PI*x)/(Math.PI*x);
+}
 
 const W = 600;
 const H = 300;
