@@ -239,15 +239,14 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
     <div style="width: 70%;">
       <p>
         Interestingly, when Fourier presented his work in 1807,
-        prominent mathematicians <b>Joseph-Louis Lagrange</b> (1736–1813)
-        and <b>Pierre-Simon Laplace</b> (1749–1827)
+        prominent mathematicians <b>Joseph-Louis Lagrange</b> (1736–1813) (left)
+        and <b>Pierre-Simon Laplace</b> (1749–1827) (right)
         questioned the mathematical justification for representing
         functions as sums of sinusoids.
       </p>
     </div>  
     <div style="width: 30%;">
       <img alt="Portrait of Lagrange and Laplace" src="images/Lagrange_and_Laplace.png" style="width: 100%; height: auto; display: block;"/>
-      <small>Lagrange (left) and Laplace (right)</small>
     </div>
   </div>
   <div class="tile"><b class="tag">Historical Insight</b> 
@@ -271,9 +270,6 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
     it approaches a single pulse, while its discrete spectrum approaches
     a continuous one.
   </p>
-
-  <div class="ft-controls">
-
     <label for="ftPeriod">
       Period:
       <strong id="ftPeriodValue">4.0</strong> s
@@ -302,8 +298,6 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 
     <button id="ftReset" type="button">Reset</button>
 
-  </div>
-
   <div class="ft-grid">
 
     <div class="ft-panel">
@@ -320,7 +314,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 
     <div class="ft-panel">
       <h4>Frequency Domain</h4>
-      <p>Discrete harmonics and continuous spectrum</p>
+      <p>Discrete (blue) and continuous (orange) spectra</p>
 
       <svg
         id="ftSpectrumPlot"
@@ -328,11 +322,6 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
         role="img"
         aria-label="Fourier series spectral lines and Fourier transform"
       ></svg>
-
-      <div class="ft-legend">
-        <span class="ft-blue">● Discrete harmonics</span>
-        <span class="ft-orange">━ Continuous transform</span>
-      </div>
     </div>
 
   </div>
@@ -516,44 +505,95 @@ function initFourierTransition() {
 
   function drawTime(T) {
 
-    setupSVG(timeSVG);
+setupSVG(timeSVG);
 
-    const tMin = -10;
-    const tMax = 10;
+const tMin = -10;
+const tMax = 10;
 
-    const { X, Y } = axes(
-      timeSVG,
-      tMin, tMax,
-      -0.1, 1.3,
-      "Time (s)",
-      "x(t)"
-    );
+const { X, Y } = axes(
+  timeSVG,
+  tMin, tMax,
+  -0.1, 1.3,
+  "Time (s)",
+  "x(t)"
+);
 
-    // Draw the rectangular pulses exactly.
-    const kMin = Math.ceil((tMin - tau / 2) / T);
-    const kMax = Math.floor((tMax + tau / 2) / T);
+// Rectangular pulse train parameters
+const halfWidth = tau / 2;
 
-    for (let k = kMin; k <= kMax; k++) {
+// Start the waveform at zero
+let path = `M ${X(tMin)} ${Y(0)}`;
 
-      const center = k * T;
+// Determine all pulses intersecting the visible interval
+const kMin = Math.ceil((tMin - halfWidth) / T);
+const kMax = Math.floor((tMax + halfWidth) / T);
 
-      const start = Math.max(tMin, center - tau / 2);
-      const end = Math.min(tMax, center + tau / 2);
+// Handle a pulse that is already active at the left boundary
+const nearest = Math.round(tMin / T);
+let currentLevel =
+  Math.abs(tMin - nearest * T) < halfWidth
+    ? amplitude
+    : 0;
 
-      if (end <= start) continue;
+if (currentLevel !== 0) {
+  path += ` L ${X(tMin)} ${Y(amplitude)}`;
+}
 
-      element("rect", {
-        x: X(start),
-        y: Y(amplitude),
-        width: X(end) - X(start),
-        height: Y(0) - Y(amplitude),
-        fill: colors.pulseFill,
-        "fill-opacity": 0.16,
-        stroke: colors.pulse,
-        "stroke-width": 2
-      }, timeSVG);
-    }
+// Draw the entire pulse train continuously
+for (let k = kMin; k <= kMax; k++) {
+
+  const center = k * T;
+
+  const start = Math.max(
+    tMin,
+    center - halfWidth
+  );
+
+  const end = Math.min(
+    tMax,
+    center + halfWidth
+  );
+
+  if (end <= start) continue;
+
+  // Horizontal segment at zero before the pulse
+  if (start > tMin) {
+    path += ` L ${X(start)} ${Y(0)}`;
   }
+
+  // Rising edge: 0 -> 1
+  path += ` L ${X(start)} ${Y(amplitude)}`;
+
+  // Pulse top: amplitude = 1
+  path += ` L ${X(end)} ${Y(amplitude)}`;
+
+  // Falling edge: 1 -> 0
+  if (end < tMax) {
+    path += ` L ${X(end)} ${Y(0)}`;
+  }
+}
+
+// Continue at zero to the right edge
+path += ` L ${X(tMax)} ${Y(0)}`;
+
+// Draw the continuous waveform
+element("path", {
+
+  d: path,
+
+  fill: "none",
+
+  stroke: colors.pulse,
+
+  "stroke-width": 2.8,
+
+  "stroke-linejoin": "round",
+
+  "stroke-linecap": "square"
+
+}, timeSVG);
+
+}
 
   function drawSpectrum(T) {
 
@@ -664,9 +704,8 @@ if (document.readyState === "loading") {
 }
 
 })();
+</script>
 
-
-  </script>
 <div class="tile"><h3>Engineering Insight: From discrete to continuous spectrum</h3>
   <ul>
     <li>Discrete spectrum: The Fourier series describes a periodic signal using discrete harmonic frequencies.</li>
