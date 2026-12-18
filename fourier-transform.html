@@ -586,7 +586,7 @@ header{align-items:center}
   <div><b>Focus</b>Fourier transform, properties, transform pairs, and filtering</div>
 </div>
 <div class="card"><h3>Contents</h3><ol class="toc">
-<li><b>1</b><a href="#fundamentals">Fourier series to Fourier transform</a></li><li><b>2</b><a href="#properties">Properties of the Fourier transform</a></li><li><b>3</b><a href="#pairs">Transform pairs and relations</a></li><li><b>4</b><a href="#lti">Fourier transform and LTI systems</a></li><li><b>5</b><a href="#self-check">Self-assessment</a></li>
+<li><b>1</b><a href="#fundamentals">From Fourier series to Fourier transform</a></li><li><b>2</b><a href="#properties">Properties of the Fourier transform</a></li><li><b>3</b><a href="#pairs">Transform pairs and relations</a></li><li><b>4</b><a href="#lti">Fourier transform and LTI systems</a></li><li><b>5</b><a href="#self-check">Self-assessment</a></li>
 </ol></div>
 
 
@@ -595,18 +595,108 @@ header{align-items:center}
   ----------------FS to FT-----------------------------------
   -----------------------------------------------------------
 -->
-<h2 id="fundamentals"><small>1</small>Fourier series to Fourier transform</h2>
+<h2 id="fundamentals"><small>1</small>From Fourier series to Fourier transform</h2>
+
+
+<div class="callout"><h3>Think About It</h3>
+  <p>
+    What happens to the spacing between
+    Fourier series harmonics as the
+    period \(T_0\) approaches infinity?
+  </p>
+  <details>
+    <summary>Reveal Explanation</summary>
+
+    <p>
+      The harmonic spacing is
+      \(f_0=1/T_0\).
+    </p>
+
+    <p>
+      Therefore, as \(T_0\to\infty\),
+      the spacing approaches zero.
+      Under suitable conditions,
+      the discrete spectrum obtained using Fourier series
+      becomes a continuous spectrum.
+    </p>
+  </details>
+</div>
+
 <div class="card">
-  <h3>From periodic to nonperiodic signals</h3>
+  <b class="tag">Historical Perspective · 19th Century</b>
+  <h3>From Discrete Harmonics to Continuous Spectra</h3>
+  <p> Joseph Fourier showed that periodic functions could be represented using
+    sums of sinusoids. But what about signals that do not repeat?
+  </p>
+
+  <p>
+    The mathematical framework developed through
+    Fourier's work and subsequent advances
+    provided an elegant answer.
+  </p>
+
   <div class="grid">
-    <div class="tile"><h3>Periodic signals</h3>
-      Fourier series represents a periodic signal with frequency \(f_0\) as a sum of harmonically related complex sinusoids with frequencies \(k f_0\) with \(k\in\mathbb{Z}\).
+    <div class="tile"><b class="tag">Fourier Series</b>
+      <h3>Periodic Signals</h3>
+        Fourier series represents a periodic signal with frequency \(f_0\) as a sum of harmonically related 
+        complex sinusoids with frequencies \(k f_0\) with \(k\in\mathbb{Z}\).
+
+      <div class="eq-box">
+        \[
+        x(t)=
+        \sum_{k=-\infty}^{\infty}
+        x_k e^{j2\pi kf_0t}
+        \]
+      </div>
+
+      <p class="sub"> The harmonic spacing is \(f_0\).</p>
     </div>
-    <div class="tile"><h3>General signals (periodic and nonperiodic)</h3>
-      Fourier transform represents a signal as an integral of complex sinusoids with frequencies \(f\in\mathbb{R}\).
+    <div class="tile">
+      <b class="tag">Fourier Transform</b>
+      <h3>Nonperiodic Signals</h3>
+        <p> As the period \(T_0\) increases, the fundamental frequency
+        \(f_0=1/T_0\) decreases. In the limit \(T_0\to\infty\), the discrete frequency spacing 
+          approaches zero, leading to a continuous frequency representation.
+        </p>
+ 
+        <p> The Fourier transform represents a signal as an integral of complex sinusoids with frequencies \(f\in\mathbb{R}\).
+        </p>
+      <div class="eq-box">
+        \[
+        x(t)=
+        \int_{-\infty}^{\infty}
+        X(f)e^{j2\pi ft}\,df
+        \]
+      </div>
     </div>
   </div>
-  <p class="sub">The frequency components in a Fourier transform are no longer restricted to discrete harmonics; they form a continuous spectrum.</p>
+  <div style="display: flex; gap: 20px;">
+    <div style="width: 70%;">
+      Interestingly, Fourier's ideas were initially controversial. When he presented his work in 1807, 
+      prominent mathematicians <b>Joseph-Louis Lagrange</b> (1736-1813) and <b>Pierre-Simon Laplace</b> (1749-1827) questioned 
+      the mathematical justification for representing general functions as sums of sinusoids.
+    
+      <p><b>Controversial ideas settled!</b> What was once debated eventually became a cornerstone of modern signal processing.</p>
+    </div>  
+    <div style="width: 30%;">
+      <img alt="Portrait of Lagrange and Laplace" src="images/Lagrange_and_Laplace.png" style="width: 100%; height: auto; display: block;"/>
+    </div>
+  </div>
+</div>
+
+<div class="tile"><h3>Engineering Insight: From discrete to continuous spectrum</h3>
+    <ul>
+      <li>Discrete spectrum: The Fourier series describes a periodic signal using discrete harmonic frequencies.</li>
+      <li>Continuous spectrum: The Fourier transform describes a signal using a continuous range of frequency components.</li>
+    </ul>
+    <p>This distinction is fundamental in communication engineering, where signals
+      such as pulses, speech, and transmitted messages are often nonperiodic.
+    </p>
+</div>
+
+
+<div class="card">
+  <h3>Fourier transform and inverse transform</h3>
   <div class="grid">
     <div class="eq"><h3>Analysis: Fourier transform</h3>
       \[X(f)=\mathcal{F}\{x(t)\}=\int_{-\infty}^{\infty}x(t)e^{-j2\pi ft}\,dt.\]
@@ -615,7 +705,8 @@ header{align-items:center}
       \[x(t)=\mathcal{F}^{-1}\{X(f)\}=\int_{-\infty}^{\infty}X(f)e^{j2\pi ft}\,df.\]
     </div>
   </div>
-  <p class="sub"> The Fourier transform produces the frequency domain representation of the signal. The inverse Fourier transform reconstructs the time-domain signal:</p>
+  <p class="sub"> The Fourier transform produces the frequency domain representation of the signal. 
+    The inverse Fourier transform reconstructs the time-domain signal:</p>
 </div>
 
 <div class="card"><h3>Angular-frequency form</h3>
