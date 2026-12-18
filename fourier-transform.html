@@ -282,6 +282,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
     it approaches a single pulse, while its discrete spectrum approaches
     a continuous one.
   </p>
+  <div class="ft-controls">
     <label for="ftPeriod">
       Period:
       <strong id="ftPeriodValue">4.0</strong> s
@@ -309,7 +310,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
     </div>
 
     <button id="ftReset" type="button">Reset</button>
-
+    </div>
   <div class="ft-grid">
 
     <div class="ft-panel">
@@ -755,8 +756,10 @@ if (document.readyState === "loading") {
   <p class="sub">The spectrum is generally complex-valued. An amplitude spectrum may also be displayed on a decibel scale as \(10\log_{10}|X(f)|\).</p>
 </div>
 <div class="ft-demo" id="ftExplorer">
-  <h3>Interactive 5.2: Explore the Fourier transform</h3>
+  <b class="tag">Interactive 5.2</b> 
+  <h3>Explore the Fourier transform</h3>
   <p class="ft-readout">Choose a signal and vary its parameter. The numerical Fourier transform is evaluated from the defining integral.</p>
+  <div class="ft-controls">
   <label>Signal 
     <select id="ftSignal">
     <option value="rect">Rectangular pulse</option>
@@ -765,6 +768,7 @@ if (document.readyState === "loading") {
     </select>
   </label>
   <label>Width / time constant <input id="ftTau" type="range" min="0.25" max="1.5" step="0.05" value="0.6"><b id="ftTauVal">0.60</b></label>
+  </div>
   <div class="ft-panel"><b>Time-domain signal \(x(t)\)</b><canvas id="ftTime" class="ft-canvas" width="900" height="170"></canvas></div>
   <div class="ft-two">
     <div class="ft-panel"><b>Magnitude spectrum \(|X(f)|\)</b><canvas id="ftMag" class="ft-canvas" width="600" height="175"></canvas></div>
