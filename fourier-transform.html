@@ -185,15 +185,13 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <h2 id="fundamentals"><small>1</small>From Fourier series to Fourier transform</h2>
 
 
-<div class="card"><b>Periodic signals: </b>
+<div class="card"><h3>Periodic signals: </h3>
   Fourier series represents a periodic signal with period \(T_0\), frequency \(f_0=1/T_0\), 
   as a sum of harmonically related complex sinusoids with frequencies \(k f_0\) with \(k\in\mathbb{Z}\).
-    <div class="eq-box">
       \[
       x(t)=\sum_{k=-\infty}^{\infty}x_k e^{j2\pi kf_0t}
       \]
-    </div>
-</div>
+  </div>
 
 <div class="callout"><h3>Think About It</h3>
     <p>
@@ -210,40 +208,36 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
   </p>
 
   <p>
-    The mathematical framework developed through Fourier's work and subsequent advances
-    provided an elegant answer.
+    Fourier's mathematical framework and subsequent advances provided an elegant answer.
   </p>
-  <div class="tile"><b class="tag">Nonperiodic signals: </b>
-    <p>Given a periodic signal, as the period \(T_0\) increases, the fundamental frequency
-      \(f_0=1/T_0\) decreases. In the limit \(T_0\to\infty\), the discrete frequency spacing 
-      approaches zero, leading to a continuous frequency representation.
+  <div class="tile"><h4>Nonperiodic signals</h4>
+    <p>As the period \(T_0\) of a periodic signal increases, the fundamental frequency
+      \(f_0=1/T_0\) decreases, and the periodic signal starts to resemble a nonperiodic signal.
     </p>
-    <p class="sub"> This leads to a frequency representation in the form of complex sinusoids with frequencies \(f\in\mathbb{R}\).
+    <p>In the limit \(T_0\to\infty\), the discrete frequency spacing in the spectrum approaches zero, 
+      leading to an integral a continuous frequency representation.
     </p>
-    <div class="eq-box">
         \[
         x(t)=
         \int_{-\infty}^{\infty}
         X(f)e^{j2\pi ft}\,df
         \]
-    </div>
   </div>
+
   <div style="display: flex; gap: 20px;">
     <div style="width: 70%;">
       <p>
-        Interestingly, Fourier's ideas were initially controversial.
-        When he presented his work in 1807,
+        Interestingly, when Fourier presented his work in 1807,
         prominent mathematicians <b>Joseph-Louis Lagrange</b> (1736–1813)
         and <b>Pierre-Simon Laplace</b> (1749–1827)
         questioned the mathematical justification for representing
-        functions as sums of sinusoids, an approach now known as
-        <b>Fourier series</b>, which later provided the mathematical
-        foundation for the <b>Fourier transform</b>.
+        functions as sums of sinusoids.
       </p>
     
       <p><b>Historical Insight:</b> Even some of the greatest mathematicians initially
-          questioned the mathematical foundations of Fourier analysis. 
-          But what was once debated eventually became a cornerstone of modern signal processing and communications engineering.
+          questioned the mathematical foundations of Fourier analysis. But the debated <b>Fourier series</b> 
+          which later provided the mathematical foundation for the <b>Fourier transform</b> 
+          eventually became a cornerstone of modern signal processing and communications engineering.
       </p>
     </div>  
     <div style="width: 30%;">
